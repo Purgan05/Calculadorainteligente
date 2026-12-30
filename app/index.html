@@ -106,7 +106,7 @@
 <body>
 
 <header>
-  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.4</span></h1>
+  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.5</span></h1>
   <button class="hbtn pend" id="btnPend" hidden>📤 <span id="pendN">0</span> por subir</button>
   <button class="hbtn" id="btnSitios">🏠 Sitios</button>
   <button class="hbtn" id="btnHist">🕘 Historial</button>
@@ -138,7 +138,7 @@
   <section id="viewSites" hidden>
     <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Mis páginas</div>
     <p class="note" style="margin:0 2px 14px">Elige qué página quieres editar. Cada página tiene su propio token,
-    su lista de cambios por subir y su historial: nada se mezcla entre páginas.</p>
+    su borrador y su historial: nada se mezcla entre páginas.</p>
     <div id="sitesList"></div>
     <div class="card" style="margin-top:16px">
       <div style="font-size:15.5px; font-weight:800; margin-bottom:4px">＋ Agregar otra página</div>
@@ -201,7 +201,7 @@
       </div>
       <p class="note">Interruptor encendido = sabor agotado. La ✕ quita el sabor de la lista.</p>
     </div>
-    <button class="bigbtn save" id="btnSave">Guardar en cambios por subir</button>
+    <button class="bigbtn save" id="btnSave">Guardar borrador</button>
     <button class="bigbtn ghost" id="btnCancel">Cancelar</button>
     <button class="bigbtn danger" id="btnDelProd">Eliminar producto</button>
   </section>
@@ -230,7 +230,7 @@
       </div>
       <input type="file" id="nFotoFile" accept="image/*" hidden>
       <p class="note" id="nFotoNota"></p>
-      <button class="bigbtn save" id="btnSaveNew">Guardar en cambios por subir</button>
+      <button class="bigbtn save" id="btnSaveNew">Guardar borrador</button>
       <button class="bigbtn ghost" id="btnCancelNew">Cancelar</button>
     </div>
   </section>
@@ -249,7 +249,7 @@
   <section id="viewHist" hidden>
     <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Historial de cambios</div>
     <p class="note" style="margin:0 2px 14px">Cambios que ya subiste desde este panel. Con <b>Revertir</b> deshaces un cambio
-    puntual: se crea el cambio contrario y queda en tu lista de “Cambios por subir”, para que lo revises antes de subirlo.</p>
+    puntual: se crea el cambio contrario y queda en tu borrador, para que lo revises antes de subirlo.</p>
     <div id="histList"></div>
     <div style="font-size:17px; font-weight:800; margin:20px 2px 4px">Restaurar a un punto</div>
     <p class="note" style="margin:0 2px 14px">Deja tu página <b>exactamente</b> como estaba en un momento pasado
@@ -266,8 +266,8 @@
 <script>
 "use strict";
 /* ════════════════════════════════════════════════════════════════
-   Mi Tienda — Panel Beta v0.0.4
-   Todo guardado se acumula primero en "Cambios por subir" (local).
+   Mi Tienda — Panel Beta v0.0.5
+   Todo guardado se acumula primero en "Borrador" (local).
    Nada sube a GitHub hasta que el usuario lo revisa y lo sube.
    ════════════════════════════════════════════════════════════════ */
 
@@ -1247,7 +1247,7 @@ function guardarNuevo(){
 function renderReview(){
   const cola = leerCola();
   if (!cola.length){
-    $('#revList').innerHTML = '<div class="empty">No tienes cambios por subir. 🎉</div>';
+    $('#revList').innerHTML = '<div class="empty">No tienes borrador pendiente. 🎉</div>';
   } else {
     $('#revList').innerHTML = cola.map((op, ix) => `
       <div class="revitem ${op.conflicto ? 'conf' : ''}">
@@ -1270,7 +1270,7 @@ window.descartarEnRevision = ix => {
 
 async function subirCambios(){
   const cola = leerCola();
-  if (!cola.length){ toast('No hay cambios por subir'); return; }
+  if (!cola.length){ toast('No tienes borrador guardado'); return; }
   if (!navigator.onLine){ toast('No tienes conexión. Tus cambios siguen guardados aquí.', 'err'); return; }
   const btn = $('#btnUpload');
   btn.disabled = true; btn.textContent = 'Subiendo...';
@@ -1386,7 +1386,7 @@ window.revertirDelHistorial = ix => {
   }
   const ops = opsInversas(reg);
   if (!ops){ toast('Ese cambio no se puede revertir automáticamente', 'err'); return; }
-  if (!confirm('¿Revertir este cambio?\n\n' + reg.resumen + '\n\nEl cambio contrario queda en tu lista de “Cambios por subir” para que lo revises antes de subirlo.')) return;
+  if (!confirm('¿Revertir este cambio?\n\n' + reg.resumen + '\n\nEl cambio contrario queda en tu borrador para que lo revises antes de subirlo.')) return;
   for (const op of ops) encolar(op);
   toast('✔ Cambio contrario en tu lista por subir', 'ok');
   renderReview();
@@ -1507,7 +1507,7 @@ $('#eFotoFile').onchange = async ev => {
     const nombre = limpio($('#eNombre').value) || editando.data.nombre;
     editFoto = { accion: 'cambiar', b64, path: rutaFotoNueva(editando.data.categoria, nombre) };
     $('#eImg').src = 'data:image/webp;base64,' + b64;
-    $('#eFotoNota').textContent = 'Foto nueva lista (ya optimizada a WebP). Queda en tus cambios por subir al guardar.';
+    $('#eFotoNota').textContent = 'Foto nueva lista (ya optimizada a WebP). Queda en tu borrador al guardar.';
   } catch (e){ toast(e.message, 'err'); }
 };
 $('#btnDelFoto').onclick = () => {
@@ -1585,10 +1585,10 @@ $('#btnSaveCfg').onclick = () => {
   location.reload();
 };
 window.addEventListener('online', () => {
-  toast('Volvió tu conexión 📶 Tus cambios por subir siguen guardados: revísalos y súbelos.');
+  toast('Volvió tu conexión 📶 Tu borrador sigue guardado: revísalo y súbelo.');
   actualizarPendientes();
 });
-window.addEventListener('offline', () => toast('Te quedaste sin conexión. Puedes seguir editando: todo queda en cambios por subir.'));
+window.addEventListener('offline', () => toast('Te quedaste sin conexión. Puedes seguir editando: todo queda en tu borrador.'));
 
 /* ---------- arranque ---------- */
 cargarSitios();
