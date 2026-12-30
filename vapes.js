@@ -1015,4 +1015,13 @@ let listaProductos = [
         { nombre: "Artic", disponible: true },
         { nombre: "Blue Lemium", disponible: true }
     ]},
+    { id: 112, categoria: 'vapes', activo: true, orden: 87, agotado: true, nombre: "Geek Bar Somax", modelo: "80000 Puffs", precio: 250, img: "img/vapes/geek_somax_80k.webp", sabores: [
+        { nombre: "México Mango", disponible: true },
+        { nombre: "Fcuking Fab", disponible: true },
+        { nombre: "Strawberry Watermelon", disponible: true },
+        { nombre: "Pina Colada Ice", disponible: true },
+        { nombre: "Watermelon Ice", disponible: true },
+        { nombre: "Mixed Berry", disponible: true },
+        { nombre: "Blue Razz Ice", disponible: true }
+    ]},
 ];
