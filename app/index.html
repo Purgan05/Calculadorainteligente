@@ -106,8 +106,9 @@
 <body>
 
 <header>
-  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.2</span></h1>
+  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.3</span></h1>
   <button class="hbtn pend" id="btnPend" hidden>📤 <span id="pendN">0</span> por subir</button>
+  <button class="hbtn" id="btnHist">🕘 Historial</button>
   <button class="hbtn" id="btnVer">Ver mi página</button>
   <button class="hbtn" id="btnCfg" title="Configuración">⚙️</button>
 </header>
@@ -223,6 +224,21 @@
     <button class="bigbtn save" id="btnUpload">⬆ Subir cambios</button>
     <button class="bigbtn ghost" id="btnSeguir">Seguir editando</button>
   </section>
+
+  <!-- HISTORIAL -->
+  <section id="viewHist" hidden>
+    <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Historial de cambios</div>
+    <p class="note" style="margin:0 2px 14px">Cambios que ya subiste desde este panel. Con <b>Revertir</b> deshaces un cambio
+    puntual: se crea el cambio contrario y queda en tu lista de “Cambios por subir”, para que lo revises antes de subirlo.</p>
+    <div id="histList"></div>
+    <div style="font-size:17px; font-weight:800; margin:20px 2px 4px">Restaurar a un punto</div>
+    <p class="note" style="margin:0 2px 14px">Deja tu página <b>exactamente</b> como estaba en un momento pasado
+    (según el historial de GitHub). Lo que se haya cambiado después se deshace, pero nada se borra del historial:
+    la restauración queda registrada como un cambio nuevo.</p>
+    <button class="bigbtn ghost" id="btnPuntos" style="margin:0 0 12px">Ver momentos disponibles</button>
+    <div id="puntosList"></div>
+    <button class="bigbtn ghost" id="btnBackHist">Volver</button>
+  </section>
 </main>
 
 <div id="toast"></div>
@@ -230,7 +246,7 @@
 <script>
 "use strict";
 /* ════════════════════════════════════════════════════════════════
-   Mi Tienda — Panel Beta v0.0.2
+   Mi Tienda — Panel Beta v0.0.3
    Todo guardado se acumula primero en "Cambios por subir" (local).
    Nada sube a GitHub hasta que el usuario lo revisa y lo sube.
    ════════════════════════════════════════════════════════════════ */
@@ -456,6 +472,7 @@ function opSaborDel(file, p, sabor){
   const op = baseOp('saborDel', file, p.id, p.nombre,
     'Sabor quitado de ' + p.nombre + ': ' + sabor);
   op.sabor = sabor; op.antes = s ? { nombre: s.nombre, disponible: s.disponible } : null;
+  op.antesIdx = (p.sabores || []).findIndex(x => x.nombre === sabor);
   return op;
 }
 function opFoto(file, p, rutaNueva, fotoB64){
@@ -502,8 +519,12 @@ function aplicarOpAData(lista, op){
   }
   else if (op.tipo === 'saborAdd'){
     p.sabores = p.sabores || [];
-    if (!p.sabores.some(x => x.nombre === op.sabor))
-      p.sabores.push({ nombre: op.sabor, disponible: true });
+    if (!p.sabores.some(x => x.nombre === op.sabor)){
+      const nuevo = { nombre: op.sabor, disponible: true };
+      if (typeof op.indice === 'number')
+        p.sabores.splice(Math.max(0, Math.min(op.indice, p.sabores.length)), 0, nuevo);
+      else p.sabores.push(nuevo);
+    }
   }
   else if (op.tipo === 'saborDel'){
     p.sabores = (p.sabores || []).filter(x => x.nombre !== op.sabor);
@@ -555,6 +576,12 @@ function aplicarOpATexto(text, op, ctx){
   }
   if (op.tipo === 'saborAdd'){
     if ((prod.sabores || []).some(x => x.nombre === op.sabor)) return { text, estado: 'ya' };
+    if (typeof op.indice === 'number'){
+      /* revertir un saborDel: el sabor vuelve a su posición original */
+      const sab = (saboresDesdeTexto(text, idReal) || []).slice();
+      sab.splice(Math.max(0, Math.min(op.indice, sab.length)), 0, { nombre: op.sabor, disponible: true });
+      return { text: reescribirSabores(text, idReal, sab), estado: 'aplicada' };
+    }
     return { text: agregarSaborTexto(text, idReal, op.sabor), estado: 'aplicada' };
   }
   if (op.tipo === 'saborDel'){
@@ -586,15 +613,174 @@ function aplicarColaAArchivo(text, ops, ctx){
   return { text: t, aplicadas, conflictos };
 }
 
-/* ---------- almacenamiento local (cola, historial, caché) ---------- */
+/* ---------- historial: revertir un cambio y restaurar a un punto ---------- */
+function opCampoSimple(file, id, nombreProd, campo, antes, despues){
+  const pseudo = { id, nombre: nombreProd };
+  pseudo[campo] = antes;
+  return opCampo(file, pseudo, campo, despues);
+}
+/* Devuelve la lista de operaciones INVERSAS de un registro del historial
+   (las que deshacen ese cambio), o null si no se puede revertir solo.
+   Las inversas se encolan como cualquier cambio: pasan por Revisar y subir.
+   Para registros 'nuevo', el llamador debe inyectar reg.datosProducto con
+   los datos ACTUALES del producto (para poder eliminarlo). */
+function opsInversas(reg){
+  const f = reg.file;
+  const pseudo = { id: reg.id, nombre: reg.nombreProd, sabores: [] };
+  const marca = op => { op.resumen = 'Revertir: ' + op.resumen; return op; };
+  if (reg.tipo === 'campo')
+    return [marca(opCampoSimple(f, reg.id, reg.nombreProd, reg.campo, reg.despues, reg.antes))];
+  if (reg.tipo === 'saborDisp'){
+    pseudo.sabores = [{ nombre: reg.sabor, disponible: reg.despues }];
+    return [marca(opSaborDisp(f, pseudo, reg.sabor, reg.antes))];
+  }
+  if (reg.tipo === 'saborAdd'){
+    pseudo.sabores = [{ nombre: reg.sabor, disponible: true }];
+    return [marca(opSaborDel(f, pseudo, reg.sabor))];
+  }
+  if (reg.tipo === 'saborDel'){
+    const add = opSaborAdd(f, pseudo, reg.sabor);
+    if (typeof reg.antesIdx === 'number') add.indice = reg.antesIdx;
+    const ops = [marca(add)];
+    if (reg.antes && reg.antes.disponible === false){
+      const p2 = { id: reg.id, nombre: reg.nombreProd,
+                   sabores: [{ nombre: reg.sabor, disponible: true }] };
+      ops.push(marca(opSaborDisp(f, p2, reg.sabor, false)));
+    }
+    return ops;
+  }
+  if (reg.tipo === 'foto' || reg.tipo === 'fotoDel'){
+    /* Solo cambia el puntero img (sin fotoB64 no se sube binario): la foto
+       anterior sigue en el repo salvo que se hubiera borrado por no usarse;
+       en ese caso la página cae al icono por defecto. */
+    const op = baseOp('foto', f, reg.id, reg.nombreProd,
+      'Revertir: la foto de ' + reg.nombreProd + ' vuelve a la anterior');
+    op.antes = reg.despues; op.despues = reg.antes;
+    return [op];
+  }
+  if (reg.tipo === 'nuevo'){
+    if (!reg.datosProducto) return null;
+    return [marca(opEliminar(f, reg.datosProducto))];
+  }
+  if (reg.tipo === 'eliminar'){
+    if (!reg.antes) return null;
+    const d = JSON.parse(JSON.stringify(reg.antes));
+    const datos = { categoria: d.categoria, nombre: d.nombre, modelo: d.modelo || '',
+      precio: d.precio, sabores: d.sabores || [], img: d.img,
+      activo: d.activo !== false, agotado: !!d.agotado, orden: d.orden || 0 };
+    if (f === 'wax.js') datos.cotizar = !!d.cotizar;
+    const op = opNuevo(d.categoria, datos, null);
+    op.resumen = 'Revertir: producto restaurado: ' + d.nombre;
+    const ops = [op];
+    /* el bloque nuevo nace activo y no agotado: se corrige con campos
+       referidos al id temporal, que al subir se remapea al id real */
+    if (d.agotado) ops.push(opCampoSimple(f, op.tempId, d.nombre, 'agotado', false, true));
+    if (d.activo === false) ops.push(opCampoSimple(f, op.tempId, d.nombre, 'activo', true, false));
+    if (f === 'wax.js' && d.cotizar) ops.push(opCampoSimple(f, op.tempId, d.nombre, 'cotizar', false, true));
+    return ops;
+  }
+  return null;
+}
+/* Qué archivos hay que subir para dejar la página como en un punto dado:
+   solo los que difieren de ese punto, byte a byte. */
+function planRestauracion(actuales, enPunto){
+  const plan = [];
+  for (const f of Object.keys(enPunto))
+    if (actuales[f] !== enPunto[f]) plan.push({ file: f, text: enPunto[f] });
+  return plan;
+}
+function parseCommits(json){
+  return (json || []).map(c => ({
+    sha: c.sha,
+    fecha: c.commit && c.commit.author ? c.commit.author.date : '',
+    mensaje: c.commit ? String(c.commit.message || '').split('\n')[0] : ''
+  }));
+}
+
+/* ---------- almacenamiento local (historial, caché) y cola en IndexedDB ---------- */
 const MEM = {};
 const store = {
   get(k){ try { return localStorage.getItem(k); } catch (e){ return (k in MEM) ? MEM[k] : null; } },
   set(k, v){ try { localStorage.setItem(k, v); } catch (e){ MEM[k] = v; } },
   del(k){ try { localStorage.removeItem(k); } catch (e){ delete MEM[k]; } }
 };
-const leerCola = () => JSON.parse(store.get('tienda_cola') || '[]');
-const guardarCola = c => store.set('tienda_cola', JSON.stringify(c));
+
+/* La cola de cambios vive en IndexedDB: en localStorage las fotos en
+   base64 se topaban con el límite de ~5 MB. En memoria se trabaja
+   síncrono (colaMem) y cada guardarCola persiste en segundo plano.
+   Migración: si IndexedDB aún no tiene cola pero localStorage sí
+   (panel v0.0.2), esa cola se traslada tal cual, sin perder cambios. */
+let colaMem = [];
+let colaBackend = 'idb';
+function idbAbrir(){
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined'){ reject(new Error('IndexedDB no disponible')); return; }
+    const req = indexedDB.open('mitienda', 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore('kv'); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function idbGet(clave){
+  const db = await idbAbrir();
+  return new Promise((resolve, reject) => {
+    const r = db.transaction('kv', 'readonly').objectStore('kv').get(clave);
+    r.onsuccess = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+  });
+}
+async function idbSet(clave, valor){
+  const db = await idbAbrir();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('kv', 'readwrite');
+    tx.objectStore('kv').put(valor, clave);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function idbDel(clave){
+  const db = await idbAbrir();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('kv', 'readwrite');
+    tx.objectStore('kv').delete(clave);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+function colaDesdeMigracion(enIdb, enLocal){
+  if (enIdb != null) return enIdb;
+  if (enLocal != null){ try { return JSON.parse(enLocal); } catch (e){ return []; } }
+  return [];
+}
+async function initCola(){
+  try {
+    const enIdb = await idbGet('cola');
+    const enLocal = store.get('tienda_cola');
+    colaMem = colaDesdeMigracion(enIdb, enLocal);
+    colaBackend = 'idb';
+    if (enIdb == null && enLocal != null){
+      await idbSet('cola', colaMem);
+      store.del('tienda_cola');
+    }
+  } catch (e) {
+    colaBackend = 'local';
+    colaMem = colaDesdeMigracion(null, store.get('tienda_cola'));
+  }
+  return colaMem;
+}
+function persistirCola(){
+  if (colaBackend === 'idb'){
+    const copia = JSON.parse(JSON.stringify(colaMem));
+    return idbSet('cola', copia).catch(() => {
+      colaBackend = 'local';
+      store.set('tienda_cola', JSON.stringify(colaMem));
+    });
+  }
+  store.set('tienda_cola', JSON.stringify(colaMem));
+  return Promise.resolve();
+}
+const leerCola = () => colaMem;
+const guardarCola = c => { colaMem = c; return persistirCola(); };
 const leerHistorial = () => JSON.parse(store.get('tienda_historial') || '[]');
 function agregarHistorial(registros){
   const h = leerHistorial().concat(registros);
@@ -626,7 +812,7 @@ function toast(msg, kind){
   clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 3600);
 }
 function show(view){
-  ['viewCfg','viewList','viewEdit','viewNew','viewReview'].forEach(v => $('#' + v).hidden = v !== view);
+  ['viewCfg','viewList','viewEdit','viewNew','viewReview','viewHist'].forEach(v => $('#' + v).hidden = v !== view);
   window.scrollTo(0, 0);
 }
 function actualizarPendientes(){
@@ -641,13 +827,20 @@ function ghHeaders(){
            'Accept': 'application/vnd.github+json',
            'X-GitHub-Api-Version': '2022-11-28' };
 }
-async function ghGetFile(path){
-  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path,
+async function ghGetFile(path, ref){
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path +
+                        (ref ? '?ref=' + encodeURIComponent(ref) : ''),
                         { headers: ghHeaders() });
   if (r.status === 401 || r.status === 403) throw new Error('Token inválido o sin permiso. Revisa la configuración ⚙️');
   if (!r.ok) throw new Error('GitHub respondió ' + r.status);
   const j = await r.json();
   return { text: b64decodeUtf8(j.content), sha: j.sha };
+}
+async function ghCommits(){
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/commits?per_page=30',
+                        { headers: ghHeaders() });
+  if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+  return parseCommits(await r.json());
 }
 async function ghPutFile(path, text, sha, message){
   const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path, {
@@ -994,6 +1187,101 @@ async function subirCambios(){
   }
 }
 
+/* ---------- historial: revertir y restaurar a un punto ---------- */
+function renderHistorial(){
+  const h = leerHistorial().slice().reverse();
+  if (!h.length){
+    $('#histList').innerHTML = '<div class="empty">Todavía no subes cambios desde este panel.</div>';
+    return;
+  }
+  $('#histList').innerHTML = h.map((reg, ix) => {
+    let revertible = false;
+    if (reg.tipo === 'nuevo'){
+      const prod = productos.find(x => x.file === reg.file && x.data.id > 0 && x.data.nombre === reg.nombreProd);
+      if (prod){ reg.datosProducto = JSON.parse(JSON.stringify(prod.data)); revertible = true; }
+    } else {
+      revertible = !!opsInversas(reg);
+    }
+    return `
+    <div class="revitem">
+      <div class="rs">${reg.resumen || reg.tipo}
+        <div class="rt">${new Date(reg.subidoEn || reg.ts || Date.now()).toLocaleString('es-MX')}</div>
+      </div>
+      ${revertible ? '<button class="ebtn" type="button" onclick="revertirDelHistorial(' + (h.length - 1 - ix) + ')">↩ Revertir</button>' : ''}
+    </div>`;
+  }).join('');
+}
+window.revertirDelHistorial = ix => {
+  const reg = leerHistorial()[ix];
+  if (!reg) return;
+  if (reg.tipo === 'nuevo'){
+    const prod = productos.find(x => x.file === reg.file && x.data.id > 0 && x.data.nombre === reg.nombreProd);
+    if (!prod){ toast('Ese producto ya no está en tu página', 'err'); return; }
+    reg.datosProducto = JSON.parse(JSON.stringify(prod.data));
+  }
+  const ops = opsInversas(reg);
+  if (!ops){ toast('Ese cambio no se puede revertir automáticamente', 'err'); return; }
+  if (!confirm('¿Revertir este cambio?\n\n' + reg.resumen + '\n\nEl cambio contrario queda en tu lista de “Cambios por subir” para que lo revises antes de subirlo.')) return;
+  for (const op of ops) encolar(op);
+  toast('✔ Cambio contrario en tu lista por subir', 'ok');
+  renderReview();
+  show('viewReview');
+};
+
+async function cargarPuntos(){
+  const btn = $('#btnPuntos');
+  btn.disabled = true; btn.textContent = 'Cargando momentos...';
+  try {
+    const commits = await ghCommits();
+    if (!commits.length){ $('#puntosList').innerHTML = '<div class="empty">GitHub no devolvió momentos.</div>'; return; }
+    $('#puntosList').innerHTML = commits.map((c, ix) => `
+      <div class="revitem">
+        <div class="rs">${c.mensaje || '(sin mensaje)'}
+          <div class="rt">${new Date(c.fecha).toLocaleString('es-MX')}</div>
+        </div>
+        <button class="ebtn" type="button" onclick="restaurarPunto(${ix})">Restaurar aquí</button>
+      </div>`).join('');
+    window._puntos = commits;
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Ver momentos disponibles';
+  }
+}
+window.restaurarPunto = async ix => {
+  const c = (window._puntos || [])[ix];
+  if (!c) return;
+  const fechaStr = new Date(c.fecha).toLocaleString('es-MX');
+  const pend = leerCola().length;
+  if (!confirm('¿Restaurar tu página al punto del ' + fechaStr + '?\n\n' +
+    'Tus archivos de productos quedan EXACTAMENTE como estaban en ese momento. ' +
+    'Lo cambiado después se deshace (queda en el historial, nada se borra).' +
+    (pend ? '\n\nOjo: tienes ' + pend + ' cambio(s) por subir; no se borran, pero podrían chocar con la restauración.' : ''))) return;
+  try {
+    toast('Restaurando...');
+    const actuales = {}, shas = {}, enPunto = {};
+    for (const f of ['vapes.js', 'wax.js']){
+      const a = await ghGetFile(f);
+      actuales[f] = a.text; shas[f] = a.sha;
+      const p = await ghGetFile(f, c.sha);
+      enPunto[f] = p.text;
+    }
+    const plan = planRestauracion(actuales, enPunto);
+    if (!plan.length){ toast('Tu página ya está exactamente como en ese punto'); return; }
+    for (const paso of plan)
+      await ghPutFile(paso.file, paso.text, shas[paso.file],
+        'Panel Mi Tienda: restaurar al punto del ' + fechaStr);
+    agregarHistorial([{ tipo: 'restauracion', file: null, id: null, nombreProd: '',
+      resumen: 'Página restaurada al punto del ' + fechaStr + ' (' + plan.length + ' archivo(s))',
+      ts: Date.now(), subidoEn: Date.now() }]);
+    toast('✅ Página restaurada al punto del ' + fechaStr + '. Se actualiza en ~1 minuto.', 'ok');
+    renderHistorial();
+    await cargar();
+  } catch (e) {
+    toast(e.message, 'err');
+  }
+};
+
 /* ---------- eventos ---------- */
 document.querySelectorAll('.tab').forEach(el => el.onclick = () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
@@ -1058,6 +1346,9 @@ $('#nFotoFile').onchange = async ev => {
 $('#btnSaveNew').onclick = guardarNuevo;
 $('#btnCancelNew').onclick = () => show('viewList');
 $('#btnPend').onclick = () => { renderReview(); show('viewReview'); };
+$('#btnHist').onclick = () => { renderHistorial(); $('#puntosList').innerHTML = ''; show('viewHist'); };
+$('#btnBackHist').onclick = () => show('viewList');
+$('#btnPuntos').onclick = cargarPuntos;
 $('#btnSeguir').onclick = () => show('viewList');
 $('#btnUpload').onclick = subirCambios;
 $('#btnVer').onclick = () => window.open('../index.html', '_blank');
@@ -1080,9 +1371,13 @@ window.addEventListener('online', () => {
 window.addEventListener('offline', () => toast('Te quedaste sin conexión. Puedes seguir editando: todo queda en cambios por subir.'));
 
 /* ---------- arranque ---------- */
-actualizarPendientes();
 if (!cfg){ show('viewCfg'); }
-else { show('viewList'); cargar(); }
+else {
+  show('viewList');
+  $('#list').innerHTML = '<div class="empty">Cargando productos...</div>';
+  /* primero se carga la cola (con su migración a IndexedDB) y luego los productos */
+  initCola().then(() => { actualizarPendientes(); cargar(); });
+}
 
 }
 </script>
