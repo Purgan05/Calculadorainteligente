@@ -16,12 +16,13 @@
     padding-bottom:env(safe-area-inset-bottom)}
   header{position:sticky; top:0; z-index:10; background:rgba(12,15,20,.92);
     backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
-    padding:12px 16px; display:flex; align-items:center; gap:10px}
-  header h1{font-size:18px; margin:0; flex:1; letter-spacing:.2px}
+    padding:12px 16px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  header h1{font-size:18px; margin:0; flex:1; letter-spacing:.2px; min-width:120px}
   header .ver{font-size:11px; color:var(--mut); display:block; font-weight:400}
   .hbtn{background:var(--card2); color:var(--txt); border:1px solid var(--line);
     border-radius:10px; padding:8px 12px; font-size:13px; cursor:pointer}
   .hbtn.acc{background:var(--acc); border-color:var(--acc); color:#04150a; font-weight:700}
+  .hbtn.pend{background:rgba(245,158,11,.14); border-color:var(--amber); color:var(--amber); font-weight:700}
   main{max-width:640px; margin:0 auto; padding:14px 14px 90px}
   .tabs{display:flex; gap:8px; margin-bottom:12px}
   .tab{flex:1; padding:10px; text-align:center; border-radius:12px; background:var(--card);
@@ -41,6 +42,7 @@
   .badge{display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:2px}
   .badge.out{background:rgba(239,68,68,.15); color:var(--red); border:1px solid rgba(239,68,68,.4)}
   .badge.off{background:rgba(139,150,165,.12); color:var(--mut); border:1px solid var(--line)}
+  .badge.new{background:rgba(34,197,94,.13); color:var(--acc); border:1px solid rgba(34,197,94,.4)}
   .pbtns{display:flex; flex-direction:column; gap:8px; flex:none}
   .ebtn{background:var(--card2); border:1px solid var(--line); color:var(--txt);
     border-radius:10px; padding:9px 14px; font-size:13.5px; font-weight:600; cursor:pointer}
@@ -51,30 +53,45 @@
     background:#fff; border-radius:50%; transition:.2s}
   .switch input:checked + .track{background:var(--red)}
   .switch input:checked + .track:before{transform:translateX(20px)}
-  .switchlbl{font-size:10px; color:var(--mut); text-align:center; margin-top:3px}
   /* editor */
   .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px}
   .card img.big{width:100%; max-height:230px; object-fit:contain; border-radius:12px; background:var(--card2)}
   label{display:block; font-size:12.5px; color:var(--mut); margin:14px 0 6px; font-weight:600}
   label:first-of-type{margin-top:4px}
-  input[type=text], input[type=number], input[type=password]{
+  input[type=text], input[type=number], input[type=password], select, textarea{
     width:100%; padding:12px; border-radius:11px; border:1px solid var(--line);
-    background:var(--bg); color:var(--txt); font-size:16px; outline:none}
-  input:focus{border-color:var(--acc)}
-  .row{display:flex; align-items:center; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line)}
+    background:var(--bg); color:var(--txt); font-size:16px; outline:none; font-family:inherit}
+  input:focus, select:focus, textarea:focus{border-color:var(--acc)}
+  textarea{min-height:96px; resize:vertical}
+  .row{display:flex; align-items:center; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line); gap:10px}
   .row:first-of-type{border-top:none}
   .row .t{font-size:15px; font-weight:600}
   .row .s{font-size:12px; color:var(--mut)}
-  .flav{display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line)}
+  .flav{display:flex; align-items:center; gap:8px; padding:9px 0; border-top:1px solid var(--line)}
   .flav:first-of-type{border-top:none}
-  .flav .fn{font-size:14px}
+  .flav .fn{font-size:14px; flex:1; min-width:0}
   .flav.off .fn{color:var(--mut); text-decoration:line-through}
+  .delx{background:transparent; border:1px solid rgba(239,68,68,.45); color:var(--red);
+    border-radius:9px; padding:6px 10px; font-size:13px; cursor:pointer; flex:none}
+  .addrow{display:flex; gap:8px; margin-top:12px}
+  .addrow input{flex:1}
+  .addrow button{background:var(--card2); border:1px solid var(--acc); color:var(--acc);
+    border-radius:11px; padding:0 16px; font-weight:700; cursor:pointer; font-size:14px}
+  .photobtns{display:flex; gap:8px; margin-top:12px}
+  .photobtns .ebtn{flex:1; text-align:center; padding:12px 8px}
   .bigbtn{width:100%; padding:16px; border:none; border-radius:14px; font-size:16.5px;
     font-weight:800; cursor:pointer; margin-top:10px}
   .save{background:var(--acc); color:#04150a}
   .save:disabled{opacity:.5}
   .ghost{background:var(--card2); color:var(--txt); border:1px solid var(--line)}
   .danger{background:transparent; color:var(--red); border:1px solid rgba(239,68,68,.45)}
+  /* revisión */
+  .revitem{display:flex; gap:10px; align-items:flex-start; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:9px}
+  .revitem .rs{flex:1; font-size:14.5px; line-height:1.45}
+  .revitem .rt{font-size:11.5px; color:var(--mut); margin-top:3px}
+  .revitem.conf{border-color:var(--red)}
+  .revitem .cf{color:var(--red); font-size:12.5px; font-weight:700; margin-top:4px}
   #toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
     background:#1f2733; color:var(--txt); border:1px solid var(--line); padding:13px 18px;
     border-radius:13px; font-size:14.5px; font-weight:600; z-index:50; transition:.3s;
@@ -89,7 +106,8 @@
 <body>
 
 <header>
-  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.1</span></h1>
+  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.2</span></h1>
+  <button class="hbtn pend" id="btnPend" hidden>📤 <span id="pendN">0</span> por subir</button>
   <button class="hbtn" id="btnVer">Ver mi página</button>
   <button class="hbtn" id="btnCfg" title="Configuración">⚙️</button>
 </header>
@@ -120,6 +138,7 @@
       <div class="tab" data-tab="wax">Wax</div>
     </div>
     <input class="search" id="q" type="text" placeholder="Buscar producto...">
+    <button class="bigbtn save" id="btnNuevo" style="margin:0 0 14px">＋ Producto nuevo</button>
     <div id="list"></div>
   </section>
 
@@ -127,6 +146,12 @@
   <section id="viewEdit" hidden>
     <div class="card">
       <img class="big" id="eImg" alt="">
+      <div class="photobtns">
+        <label class="ebtn" for="eFotoFile">📷 Cambiar foto</label>
+        <button class="ebtn" id="btnDelFoto" type="button">🗑 Eliminar foto</button>
+      </div>
+      <input type="file" id="eFotoFile" accept="image/*" hidden>
+      <p class="note" id="eFotoNota"></p>
       <label>Nombre</label>
       <input type="text" id="eNombre">
       <label>Modelo / descripción corta</label>
@@ -146,12 +171,57 @@
         <label class="switch"><input type="checkbox" id="eCotizar"><span class="track"></span></label>
       </div>
     </div>
-    <div class="card" id="cardFlav" hidden>
+    <div class="card" id="cardFlav">
       <div style="font-weight:800; font-size:15px; margin-bottom:4px">Sabores</div>
       <div id="flavList"></div>
+      <div class="addrow">
+        <input type="text" id="nuevoSabor" placeholder="Nombre del sabor nuevo">
+        <button id="btnAddSabor" type="button">Agregar</button>
+      </div>
+      <p class="note">Interruptor encendido = sabor agotado. La ✕ quita el sabor de la lista.</p>
     </div>
-    <button class="bigbtn save" id="btnSave">Guardar cambios</button>
+    <button class="bigbtn save" id="btnSave">Guardar en cambios por subir</button>
     <button class="bigbtn ghost" id="btnCancel">Cancelar</button>
+    <button class="bigbtn danger" id="btnDelProd">Eliminar producto</button>
+  </section>
+
+  <!-- PRODUCTO NUEVO -->
+  <section id="viewNew" hidden>
+    <div class="card">
+      <div style="font-size:17px; font-weight:800; margin-bottom:6px">Producto nuevo</div>
+      <label>Categoría</label>
+      <select id="nCategoria">
+        <option value="vapes">Vapes</option>
+        <option value="wax">Wax</option>
+      </select>
+      <label>Nombre</label>
+      <input type="text" id="nNombre" placeholder="Ej. Waka Nuevo 10k">
+      <label>Modelo / descripción corta</label>
+      <input type="text" id="nModelo" placeholder="Ej. 10000 Puffs">
+      <label>Precio (MXN)</label>
+      <input type="number" id="nPrecio" inputmode="numeric" min="0" placeholder="0">
+      <label>Sabores (uno por línea, vacío si no lleva)</label>
+      <textarea id="nSabores" placeholder="Cool Mint&#10;Blue Razz Ice"></textarea>
+      <label>Foto (opcional, de tu galería — se optimiza a WebP sola)</label>
+      <img class="big" id="nImg" alt="" hidden>
+      <div class="photobtns">
+        <label class="ebtn" for="nFotoFile">📷 Elegir foto</label>
+      </div>
+      <input type="file" id="nFotoFile" accept="image/*" hidden>
+      <p class="note" id="nFotoNota"></p>
+      <button class="bigbtn save" id="btnSaveNew">Guardar en cambios por subir</button>
+      <button class="bigbtn ghost" id="btnCancelNew">Cancelar</button>
+    </div>
+  </section>
+
+  <!-- REVISAR Y SUBIR -->
+  <section id="viewReview" hidden>
+    <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Revisar y subir</div>
+    <p class="note" style="margin:0 2px 14px">Estos cambios están guardados en tu teléfono, todavía NO están en tu página.
+    Revísalos: puedes quitar los que no quieras y subir el resto cuando tengas conexión.</p>
+    <div id="revList"></div>
+    <button class="bigbtn save" id="btnUpload">⬆ Subir cambios</button>
+    <button class="bigbtn ghost" id="btnSeguir">Seguir editando</button>
   </section>
 </main>
 
@@ -159,22 +229,29 @@
 
 <script>
 "use strict";
-const $ = s => document.querySelector(s);
-const cfg = JSON.parse(localStorage.getItem('tienda_cfg') || 'null');
-let productos = [];   // {file, data}
-let tab = 'todos';
-let editando = null;  // producto actual
+/* ════════════════════════════════════════════════════════════════
+   Mi Tienda — Panel Beta v0.0.2
+   Todo guardado se acumula primero en "Cambios por subir" (local).
+   Nada sube a GitHub hasta que el usuario lo revisa y lo sube.
+   ════════════════════════════════════════════════════════════════ */
 
-function toast(msg, kind){
-  const t = $('#toast'); t.textContent = msg; t.className = 'show ' + (kind||'');
-  clearTimeout(t._h); t._h = setTimeout(()=> t.className = '', 3400);
+const ICONO_DEF = 'img/iconos/wakavapes_icono.webp';
+const ARCHIVOS = { vapes: 'vapes.js', wax: 'wax.js' };
+const VARIABLES = { 'vapes.js': 'listaProductos', 'wax.js': 'listaProductosWax' };
+
+/* ---------- utilidades ---------- */
+const escRe = s => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const limpio = s => String(s).replace(/"/g, "'").trim();
+function slugify(s){
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'producto';
 }
-function show(view){
-  ['viewCfg','viewList','viewEdit'].forEach(v => $('#'+v).hidden = v !== view);
-  window.scrollTo(0,0);
+function sufijoUnico(){ return Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36); }
+function rutaFotoNueva(categoria, nombre, sufijo){
+  return 'img/' + categoria + '/' + slugify(nombre) + '_' + (sufijo || sufijoUnico()) + '.webp';
 }
 function b64decodeUtf8(b64){
-  const bin = atob(b64.replace(/\n/g,''));
+  const bin = atob(b64.replace(/\n/g, ''));
   const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
   return new TextDecoder('utf-8').decode(bytes);
 }
@@ -183,13 +260,389 @@ function b64encodeUtf8(str){
   let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
   return btoa(bin);
 }
+function parseFile(text, varName){
+  const fn = new Function(text + '\nreturn ' + varName + ';');
+  return fn();
+}
+
+/* ---------- escáner de bloques (salta strings y comentarios) ---------- */
+function finDeBloque(text, inicio){
+  let prof = 0, i = inicio, n = text.length;
+  while (i < n){
+    const c = text[i];
+    if (c === '"' || c === "'" || c === '`'){
+      const q = c; i++;
+      while (i < n && text[i] !== q){ if (text[i] === '\\') i++; i++; }
+      i++; continue;
+    }
+    if (c === '/' && text[i + 1] === '/'){ while (i < n && text[i] !== '\n') i++; continue; }
+    if (c === '/' && text[i + 1] === '*'){ i += 2; while (i < n && !(text[i] === '*' && text[i + 1] === '/')) i++; i += 2; continue; }
+    if (c === '{' || c === '[') prof++;
+    else if (c === '}' || c === ']'){ prof--; if (prof === 0) return i + 1; }
+    i++;
+  }
+  throw new Error('Bloque sin cierre');
+}
+function spanProducto(text, id){
+  const marca = 'id: ' + id + ',';
+  const mi = text.indexOf(marca);
+  if (mi < 0) return null;
+  const start = text.lastIndexOf('{', mi);
+  if (start < 0) return null;
+  return { start, end: finDeBloque(text, start) };
+}
+function productoDesdeTexto(text, id){
+  const sp = spanProducto(text, id);
+  if (!sp) return null;
+  return new Function('return (' + text.slice(sp.start, sp.end) + ');')();
+}
+
+/* ---------- ediciones de texto sobre el bloque del producto ---------- */
+function editarCampoTexto(text, id, campo, despues){
+  const sp = spanProducto(text, id);
+  if (!sp) throw new Error('No encontré el producto id ' + id);
+  const bloque = text.slice(sp.start, sp.end);
+  let re, rep;
+  if (campo === 'nombre' || campo === 'modelo' || campo === 'img'){
+    re = new RegExp(campo + ': "[^"]*"');
+    rep = campo + ': "' + despues + '"';
+  } else if (campo === 'precio'){
+    re = /precio: \d+/; rep = 'precio: ' + despues;
+  } else {
+    re = new RegExp(campo + ': (true|false)');
+    rep = campo + ': ' + despues;
+  }
+  if (!re.test(bloque)) throw new Error('No encontré el campo ' + campo);
+  return text.slice(0, sp.start) + bloque.replace(re, rep) + text.slice(sp.end);
+}
+function spanSabores(text, sp){
+  const rel = text.slice(sp.start, sp.end).indexOf('sabores:');
+  if (rel < 0) return null;
+  const ini = sp.start + rel + 'sabores:'.length;
+  let i = ini; while (i < text.length && /\s/.test(text[i])) i++;
+  if (text[i] !== '[') return null;
+  return { start: i, end: finDeBloque(text, i) };
+}
+function saboresDesdeTexto(text, id){
+  const p = productoDesdeTexto(text, id);
+  return p ? (p.sabores || []) : null;
+}
+function reescribirSabores(text, id, sabores){
+  const sp = spanProducto(text, id);
+  if (!sp) throw new Error('No encontré el producto id ' + id);
+  const ss = spanSabores(text, sp);
+  if (!ss) throw new Error('El producto id ' + id + ' no tiene lista de sabores');
+  const original = text.slice(ss.start, ss.end);
+  let nuevo;
+  if (!sabores.length) nuevo = '[]';
+  else if (original.includes('\n')){
+    nuevo = '[\n' + sabores.map(s =>
+      '        { nombre: "' + s.nombre + '", disponible: ' + !!s.disponible + ' }').join(',\n') + '\n    ]';
+  } else {
+    nuevo = '[' + sabores.map(s =>
+      '{ nombre: "' + s.nombre + '", disponible: ' + !!s.disponible + ' }').join(', ') + ']';
+  }
+  return text.slice(0, ss.start) + nuevo + text.slice(ss.end);
+}
+function agregarSaborTexto(text, id, sabor){
+  const sab = saboresDesdeTexto(text, id);
+  if (!sab) throw new Error('No encontré el producto id ' + id);
+  return reescribirSabores(text, id, sab.concat([{ nombre: sabor, disponible: true }]));
+}
+function quitarSaborTexto(text, id, sabor){
+  const sab = saboresDesdeTexto(text, id);
+  if (!sab) throw new Error('No encontré el producto id ' + id);
+  return reescribirSabores(text, id, sab.filter(s => s.nombre !== sabor));
+}
+function saborDispTexto(text, id, sabor, disponible){
+  const sab = saboresDesdeTexto(text, id);
+  if (!sab) throw new Error('No encontré el producto id ' + id);
+  return reescribirSabores(text, id,
+    sab.map(s => s.nombre === sabor ? { nombre: s.nombre, disponible } : s));
+}
+
+/* ---------- insertar / eliminar productos (texto) ---------- */
+function bloqueNuevoProducto(d, estilo){
+  const sab = (d.sabores || []).map(s =>
+    '{ nombre: "' + s.nombre + '", disponible: ' + !!s.disponible + ' }');
+  if (estilo === 'wax'){
+    return '{ id: ' + d.id + ", categoria: 'wax', activo: true, orden: " + d.orden +
+      ', agotado: false, cotizar: false, nombre: "' + d.nombre + '", modelo: "' + (d.modelo || '') +
+      '", precio: ' + d.precio + ', img: "' + d.img + '", sabores: [' + sab.join(', ') + '] }';
+  }
+  const cabeza = '{ id: ' + d.id + ", categoria: 'vapes', activo: true, orden: " + d.orden +
+    ', agotado: false, nombre: "' + d.nombre + '", modelo: "' + (d.modelo || '') +
+    '", precio: ' + d.precio + ', img: "' + d.img + '", sabores: ';
+  if (!sab.length) return cabeza + '[] }';
+  return cabeza + '[\n' + sab.map(s => '        ' + s).join(',\n') + '\n    ]}';
+}
+function insertarProductoTexto(text, bloque){
+  const idx = text.lastIndexOf('];');
+  if (idx < 0) throw new Error('No encontré el cierre del arreglo');
+  let j = idx - 1;
+  while (j >= 0 && /\s/.test(text[j])) j--;
+  if (text[j] === ','){
+    /* el último elemento ya trae coma (estilo vapes): el bloque la trae también */
+    return text.slice(0, idx) + '    ' + bloque + ',\n' + text.slice(idx);
+  }
+  if (text[j] === '}'){
+    /* sin coma final (estilo wax): se agrega la coma al elemento anterior
+       y el bloque entra SIN coma, para que borrarlo revierta exacto */
+    return text.slice(0, j + 1) + ',' + text.slice(j + 1, idx) + '    ' + bloque + '\n' + text.slice(idx);
+  }
+  throw new Error('Cierre de arreglo inesperado');
+}
+function eliminarProductoTexto(text, id){
+  const sp = spanProducto(text, id);
+  if (!sp) throw new Error('No encontré el producto id ' + id);
+  let lineStart = text.lastIndexOf('\n', sp.start - 1) + 1;
+  let p = sp.end;
+  while (p < text.length && (text[p] === ' ' || text[p] === '\t')) p++;
+  let tuvoComa = false;
+  if (text[p] === ','){ tuvoComa = true; p++; }
+  let lineEnd = p;
+  if (text[lineEnd] === '\r') lineEnd++;
+  if (text[lineEnd] === '\n') lineEnd++;
+  let out = text.slice(0, lineStart) + text.slice(lineEnd);
+  if (!tuvoComa){
+    /* era el último y no traía coma: quitar la coma que quedó al anterior,
+       si es que el siguiente contenido es el cierre del arreglo */
+    let q = lineStart;
+    let r = q; while (r < out.length && /\s/.test(out[r])) r++;
+    if (out[r] === ']'){
+      let b = q - 1;
+      while (b >= 0 && /\s/.test(out[b])) b--;
+      if (out[b] === ',') out = out.slice(0, b) + out.slice(b + 1);
+    }
+  }
+  return out;
+}
+
+/* ---------- operaciones (cambios por subir) ---------- */
+/* Cada operación guarda ANTES y DESPUÉS de lo que toca, su resumen en
+   lenguaje simple y, si aplica, la foto optimizada en base64. */
+function baseOp(tipo, file, id, nombreProd, resumen){
+  return { tipo, file, id, nombreProd, resumen, ts: Date.now() };
+}
+function opCampo(file, p, campo, despues){
+  const antes = p[campo];
+  let resumen;
+  if (campo === 'precio') resumen = p.nombre + ': precio $' + antes + ' → $' + despues;
+  else if (campo === 'nombre') resumen = '"' + antes + '" ahora se llama "' + despues + '"';
+  else if (campo === 'modelo') resumen = p.nombre + ': modelo "' + antes + '" → "' + despues + '"';
+  else if (campo === 'agotado') resumen = p.nombre + (despues ? ': marcado AGOTADO' : ': ya NO está agotado');
+  else if (campo === 'activo') resumen = p.nombre + (despues ? ': visible en la página' : ': OCULTO de la página');
+  else if (campo === 'cotizar') resumen = p.nombre + (despues ? ': muestra "COTIZAR PRECIO"' : ': muestra su precio');
+  else resumen = p.nombre + ': ' + campo + ' ' + antes + ' → ' + despues;
+  const op = baseOp('campo', file, p.id, p.nombre, resumen);
+  op.campo = campo; op.antes = antes; op.despues = despues;
+  return op;
+}
+function opSaborDisp(file, p, sabor, despues){
+  const s = (p.sabores || []).find(x => x.nombre === sabor);
+  const op = baseOp('saborDisp', file, p.id, p.nombre,
+    'Sabor ' + sabor + ' (' + p.nombre + '): ' + (despues ? 'disponible' : 'oculto'));
+  op.sabor = sabor; op.antes = s ? s.disponible : true; op.despues = despues;
+  return op;
+}
+function opSaborAdd(file, p, sabor){
+  const op = baseOp('saborAdd', file, p.id, p.nombre,
+    'Sabor nuevo en ' + p.nombre + ': ' + sabor);
+  op.sabor = sabor; op.despues = { nombre: sabor, disponible: true };
+  return op;
+}
+function opSaborDel(file, p, sabor){
+  const s = (p.sabores || []).find(x => x.nombre === sabor);
+  const op = baseOp('saborDel', file, p.id, p.nombre,
+    'Sabor quitado de ' + p.nombre + ': ' + sabor);
+  op.sabor = sabor; op.antes = s ? { nombre: s.nombre, disponible: s.disponible } : null;
+  return op;
+}
+function opFoto(file, p, rutaNueva, fotoB64){
+  const op = baseOp('foto', file, p.id, p.nombre, 'Foto cambiada de ' + p.nombre);
+  op.antes = p.img; op.despues = rutaNueva; op.fotoB64 = fotoB64;
+  return op;
+}
+function opFotoDel(file, p){
+  const op = baseOp('fotoDel', file, p.id, p.nombre, 'Foto eliminada de ' + p.nombre);
+  op.antes = p.img; op.despues = ICONO_DEF;
+  return op;
+}
+function opNuevo(categoria, datos, fotoB64){
+  const op = baseOp('nuevo', ARCHIVOS[categoria], null, datos.nombre,
+    'Producto nuevo: ' + datos.nombre);
+  op.categoria = categoria; op.datos = datos; op.fotoB64 = fotoB64 || null;
+  op.tempId = -Date.now();
+  return op;
+}
+function opEliminar(file, p){
+  const op = baseOp('eliminar', file, p.id, p.nombre,
+    'Producto eliminado: ' + p.nombre);
+  op.antes = JSON.parse(JSON.stringify(p));
+  op.img = p.img;
+  return op;
+}
+
+/* Aplicar una operación a los DATOS en memoria (la lista que ve el usuario) */
+function aplicarOpAData(lista, op){
+  const busca = id => lista.find(x => x.data.id === id);
+  if (op.tipo === 'nuevo'){
+    const d = JSON.parse(JSON.stringify(op.datos));
+    d.id = op.tempId;
+    lista.push({ file: op.file, data: d, esNuevo: true });
+    return;
+  }
+  const item = busca(op.id);
+  if (!item) return;
+  const p = item.data;
+  if (op.tipo === 'campo') p[op.campo] = op.despues;
+  else if (op.tipo === 'saborDisp'){
+    const s = (p.sabores || []).find(x => x.nombre === op.sabor);
+    if (s) s.disponible = op.despues;
+  }
+  else if (op.tipo === 'saborAdd'){
+    p.sabores = p.sabores || [];
+    if (!p.sabores.some(x => x.nombre === op.sabor))
+      p.sabores.push({ nombre: op.sabor, disponible: true });
+  }
+  else if (op.tipo === 'saborDel'){
+    p.sabores = (p.sabores || []).filter(x => x.nombre !== op.sabor);
+  }
+  else if (op.tipo === 'foto' || op.tipo === 'fotoDel') p.img = op.despues;
+  else if (op.tipo === 'eliminar'){
+    const ix = lista.indexOf(item);
+    if (ix >= 0) lista.splice(ix, 1);
+  }
+}
+
+/* Aplicar una operación al TEXTO fresco de su archivo.
+   Devuelve { text, estado } con estado: 'aplicada' | 'ya' | 'conflicto'.
+   'ya' = el cambio ya estaba (no hay nada que subir de esta operación).
+   'conflicto' = el producto/campo cambió por otro lado; NO se sobrescribe. */
+function aplicarOpATexto(text, op, ctx){
+  ctx = ctx || {};
+  const varName = VARIABLES[op.file];
+  if (op.tipo === 'nuevo'){
+    const arr = parseFile(text, varName);
+    const idReal = (ctx.maxIdGlobal = (ctx.maxIdGlobal || 0) + 1);
+    const orden = arr.reduce((m, p) => Math.max(m, p.orden || 0), 0) + 1;
+    const d = Object.assign({}, op.datos, { id: idReal, orden });
+    const bloque = bloqueNuevoProducto(d, op.categoria);
+    const nuevoTexto = insertarProductoTexto(text, bloque);
+    if (op.tempId != null){ ctx.idMap = ctx.idMap || {}; ctx.idMap[op.tempId] = idReal; }
+    return { text: nuevoTexto, estado: 'aplicada', idReal };
+  }
+  const idReal = (ctx.idMap && op.id != null && ctx.idMap[op.id] != null) ? ctx.idMap[op.id] : op.id;
+  const prod = productoDesdeTexto(text, idReal);
+  if (!prod){
+    if (op.tipo === 'eliminar') return { text, estado: 'ya' };
+    return { text, estado: 'conflicto', motivo: 'el producto ya no existe en la página' };
+  }
+  if (op.tipo === 'campo'){
+    const actual = prod[op.campo];
+    if (actual === op.despues) return { text, estado: 'ya' };
+    if (actual !== op.antes)
+      return { text, estado: 'conflicto', motivo: 'ese campo cambió por otro lado (' + actual + ')' };
+    return { text: editarCampoTexto(text, idReal, op.campo, op.despues), estado: 'aplicada' };
+  }
+  if (op.tipo === 'saborDisp'){
+    const s = (prod.sabores || []).find(x => x.nombre === op.sabor);
+    if (!s) return { text, estado: 'conflicto', motivo: 'el sabor ya no existe' };
+    if (s.disponible === op.despues) return { text, estado: 'ya' };
+    if (s.disponible !== op.antes)
+      return { text, estado: 'conflicto', motivo: 'ese sabor cambió por otro lado' };
+    return { text: saborDispTexto(text, idReal, op.sabor, op.despues), estado: 'aplicada' };
+  }
+  if (op.tipo === 'saborAdd'){
+    if ((prod.sabores || []).some(x => x.nombre === op.sabor)) return { text, estado: 'ya' };
+    return { text: agregarSaborTexto(text, idReal, op.sabor), estado: 'aplicada' };
+  }
+  if (op.tipo === 'saborDel'){
+    if (!(prod.sabores || []).some(x => x.nombre === op.sabor)) return { text, estado: 'ya' };
+    return { text: quitarSaborTexto(text, idReal, op.sabor), estado: 'aplicada' };
+  }
+  if (op.tipo === 'foto' || op.tipo === 'fotoDel'){
+    if (prod.img === op.despues) return { text, estado: 'ya' };
+    if (prod.img !== op.antes)
+      return { text, estado: 'conflicto', motivo: 'la foto cambió por otro lado' };
+    return { text: editarCampoTexto(text, idReal, 'img', op.despues), estado: 'aplicada' };
+  }
+  if (op.tipo === 'eliminar'){
+    return { text: eliminarProductoTexto(text, idReal), estado: 'aplicada' };
+  }
+  return { text, estado: 'conflicto', motivo: 'tipo de cambio desconocido' };
+}
+/* Aplica en orden todas las operaciones de UN archivo sobre su texto fresco */
+function aplicarColaAArchivo(text, ops, ctx){
+  let t = text;
+  const aplicadas = [], conflictos = [];
+  for (const op of ops){
+    try {
+      const r = aplicarOpATexto(t, op, ctx);
+      if (r.estado === 'conflicto') conflictos.push({ op, motivo: r.motivo });
+      else { t = r.text; aplicadas.push(op); }
+    } catch (e){ conflictos.push({ op, motivo: e.message }); }
+  }
+  return { text: t, aplicadas, conflictos };
+}
+
+/* ---------- almacenamiento local (cola, historial, caché) ---------- */
+const MEM = {};
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch (e){ return (k in MEM) ? MEM[k] : null; } },
+  set(k, v){ try { localStorage.setItem(k, v); } catch (e){ MEM[k] = v; } },
+  del(k){ try { localStorage.removeItem(k); } catch (e){ delete MEM[k]; } }
+};
+const leerCola = () => JSON.parse(store.get('tienda_cola') || '[]');
+const guardarCola = c => store.set('tienda_cola', JSON.stringify(c));
+const leerHistorial = () => JSON.parse(store.get('tienda_historial') || '[]');
+function agregarHistorial(registros){
+  const h = leerHistorial().concat(registros);
+  store.set('tienda_historial', JSON.stringify(h.slice(-300)));
+}
+function encolar(op){ const c = leerCola(); c.push(op); guardarCola(c); return c.length; }
+function descartarOp(ix){
+  const c = leerCola();
+  if (ix < 0 || ix >= c.length) return null;
+  const quitada = c.splice(ix, 1)[0];
+  guardarCola(c);
+  return quitada;
+}
+
+/* ════════════ De aquí en adelante: navegador (GitHub, fotos, UI) ════════════ */
+if (typeof document !== 'undefined'){
+
+const $ = s => document.querySelector(s);
+let cfg = JSON.parse(store.get('tienda_cfg') || 'null');
+let productos = [];   // copia de trabajo: datos del servidor + cambios por subir aplicados
+let tab = 'todos';
+let editando = null;  // {file, data, esNuevo}
+let editFlavs = [];   // sabores en edición
+let editFoto = null;  // null | {accion:'cambiar', b64, path} | {accion:'eliminar'}
+let newFoto = null;   // {b64, path} del producto nuevo
+
+function toast(msg, kind){
+  const t = $('#toast'); t.textContent = msg; t.className = 'show ' + (kind || '');
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 3600);
+}
+function show(view){
+  ['viewCfg','viewList','viewEdit','viewNew','viewReview'].forEach(v => $('#' + v).hidden = v !== view);
+  window.scrollTo(0, 0);
+}
+function actualizarPendientes(){
+  const n = leerCola().length;
+  $('#btnPend').hidden = n === 0;
+  $('#pendN').textContent = n;
+}
+
+/* ---------- GitHub ---------- */
 function ghHeaders(){
   return { 'Authorization': 'Bearer ' + cfg.token,
            'Accept': 'application/vnd.github+json',
            'X-GitHub-Api-Version': '2022-11-28' };
 }
 async function ghGetFile(path){
-  const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path,
                         { headers: ghHeaders() });
   if (r.status === 401 || r.status === 403) throw new Error('Token inválido o sin permiso. Revisa la configuración ⚙️');
   if (!r.ok) throw new Error('GitHub respondió ' + r.status);
@@ -197,40 +650,108 @@ async function ghGetFile(path){
   return { text: b64decodeUtf8(j.content), sha: j.sha };
 }
 async function ghPutFile(path, text, sha, message){
-  const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path, {
     method: 'PUT', headers: { ...ghHeaders(), 'Content-Type': 'application/json' },
     body: JSON.stringify({ message, content: b64encodeUtf8(text), sha })
   });
-  if (!r.ok) throw new Error('No se pudo guardar (GitHub ' + r.status + ')');
+  if (!r.ok) throw new Error('No se pudo guardar ' + path + ' (GitHub ' + r.status + ')');
+  return r.json();
+}
+async function ghPutBinary(path, b64, message){
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path, {
+    method: 'PUT', headers: { ...ghHeaders(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: b64 })
+  });
+  if (!r.ok) throw new Error('No se pudo subir la foto (GitHub ' + r.status + ')');
+  return r.json();
+}
+async function ghDeleteFile(path, message){
+  const meta = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path,
+                           { headers: ghHeaders() });
+  if (!meta.ok) throw new Error('No se encontró ' + path);
+  const j = await meta.json();
+  const r = await fetch('https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + path, {
+    method: 'DELETE', headers: { ...ghHeaders(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, sha: j.sha })
+  });
+  if (!r.ok) throw new Error('No se pudo borrar ' + path + ' (GitHub ' + r.status + ')');
   return r.json();
 }
 
-/* ---------- carga de productos ---------- */
-function parseFile(text, varName){
-  const fn = new Function(text + '\nreturn ' + varName + ';');
-  return fn();
+/* ---------- fotos: optimizar a WebP como hace WhatsApp al comprimir ---------- */
+function optimizarFoto(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const MAX = 1000;
+        const escala = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * escala));
+        const h = Math.max(1, Math.round(img.naturalHeight * escala));
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        cv.toBlob(blob => {
+          if (!blob){ reject(new Error('Tu navegador no pudo convertir la foto a WebP')); return; }
+          const fr = new FileReader();
+          fr.onload = () => resolve(String(fr.result).split(',')[1]);
+          fr.onerror = () => reject(new Error('No se pudo leer la foto optimizada'));
+          fr.readAsDataURL(blob);
+        }, 'image/webp', 0.82);
+      } catch (e){ reject(e); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('No se pudo abrir esa imagen')); };
+    img.src = url;
+  });
 }
+
+/* ---------- carga de productos (red o caché) + reaplicar la cola ---------- */
 async function cargar(){
   $('#list').innerHTML = '<div class="empty">Cargando productos...</div>';
+  let textos = {}, desdeCache = false;
   try {
     const [v, w] = await Promise.all([ ghGetFile('vapes.js'), ghGetFile('wax.js') ]);
-    const pv = parseFile(v.text, 'listaProductos').map(p => ({ file:'vapes.js', data:p }));
-    const pw = parseFile(w.text, 'listaProductosWax').map(p => ({ file:'wax.js', data:p }));
-    productos = pv.concat(pw).sort((a,b) => (a.data.orden||0) - (b.data.orden||0));
-    render();
-  } catch(e){ $('#list').innerHTML = '<div class="empty">' + e.message + '</div>'; }
+    textos = { 'vapes.js': v.text, 'wax.js': w.text };
+    store.set('tienda_cache_vapes.js', v.text);
+    store.set('tienda_cache_wax.js', w.text);
+  } catch (e) {
+    const cv = store.get('tienda_cache_vapes.js'), cw = store.get('tienda_cache_wax.js');
+    if (cv && cw){ textos = { 'vapes.js': cv, 'wax.js': cw }; desdeCache = true; }
+    else { $('#list').innerHTML = '<div class="empty">' + e.message + '</div>'; return; }
+  }
+  productos = [];
+  for (const f of ['vapes.js', 'wax.js'])
+    for (const p of parseFile(textos[f], VARIABLES[f])) productos.push({ file: f, data: p });
+  for (const op of leerCola()) aplicarOpAData(productos, op);
+  productos.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
+  render();
+  actualizarPendientes();
+  if (desdeCache) toast('Sin conexión: ves la última copia guardada en tu teléfono');
+}
+function srcDe(p){
+  const cola = leerCola();
+  if (p.id < 0){
+    const op = cola.find(o => o.tipo === 'nuevo' && o.tempId === p.id);
+    if (op && op.fotoB64) return 'data:image/webp;base64,' + op.fotoB64;
+  } else {
+    const op = cola.find(o => o.tipo === 'foto' && o.id === p.id && o.fotoB64);
+    if (op) return 'data:image/webp;base64,' + op.fotoB64;
+  }
+  return '../' + p.img;
 }
 function render(){
   const q = $('#q').value.trim().toLowerCase();
-  const items = productos.filter(({data:p}) =>
+  const items = productos.filter(({ data: p }) =>
     (tab === 'todos' || p.categoria === tab) &&
-    (!q || (p.nombre + ' ' + p.modelo).toLowerCase().includes(q)));
+    (!q || (p.nombre + ' ' + (p.modelo || '')).toLowerCase().includes(q)));
   if (!items.length){ $('#list').innerHTML = '<div class="empty">Sin productos aquí.</div>'; return; }
-  $('#list').innerHTML = items.map(({data:p}) => `
+  $('#list').innerHTML = items.map(({ data: p }) => `
     <div class="prod">
-      <img src="../${p.img}" onerror="this.src='../img/iconos/wakavapes_icono.webp'" alt="">
+      <img src="${srcDe(p)}" onerror="this.src='../${ICONO_DEF}'" alt="">
       <div class="info">
-        <div class="name">${p.nombre}${p.agotado ? '<span class="badge out">AGOTADO</span>' : ''}${p.activo === false ? '<span class="badge off">OCULTO</span>' : ''}</div>
+        <div class="name">${p.nombre}${p.agotado ? '<span class="badge out">AGOTADO</span>' : ''}${p.activo === false ? '<span class="badge off">OCULTO</span>' : ''}${p.id < 0 ? '<span class="badge new">POR SUBIR</span>' : ''}</div>
         <div class="model">${p.modelo || ''}</div>
         <div class="price ${p.cotizar ? 'cot' : ''}">${p.cotizar ? 'COTIZAR PRECIO' : '$' + p.precio}</div>
       </div>
@@ -240,39 +761,32 @@ function render(){
     </div>`).join('');
 }
 
-/* ---------- edición a nivel texto (no rompe el formato del archivo) ---------- */
-function bloqueDe(text, id){
-  const marca = 'id: ' + id + ',';
-  const i = text.indexOf(marca);
-  if (i < 0) throw new Error('No encontré el producto id ' + id);
-  return i;
-}
-function editarCampo(text, id, regex, nuevo){
-  const i = bloqueDe(text, id);
-  const ventana = text.slice(i, i + 4000);
-  const m = ventana.match(regex);
-  if (!m) throw new Error('No encontré el campo a editar');
-  const pos = i + m.index;
-  return text.slice(0, pos) + m[0].replace(regex, nuevo) + text.slice(pos + m[0].length);
-}
-function editarSabor(text, id, sabor, disponible){
-  const i = bloqueDe(text, id);
-  const ventana = text.slice(i, i + 6000);
-  const re = new RegExp('(\\{\\s*nombre:\\s*"' + sabor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"\\s*,\\s*disponible:\\s*)(true|false)');
-  const m = ventana.match(re);
-  if (!m) throw new Error('No encontré el sabor ' + sabor);
-  const pos = i + m.index;
-  return text.slice(0, pos) + m[0].replace(re, '$1' + disponible) + text.slice(pos + m[0].length);
-}
-const limpio = s => String(s).replace(/"/g, "'").trim();
-
 /* ---------- editor ---------- */
+function renderFlavs(){
+  $('#flavList').innerHTML = editFlavs.map((s, ix) => `
+    <div class="flav ${s.disponible ? '' : 'off'}">
+      <span class="fn">${s.nombre}</span>
+      <label class="switch"><input type="checkbox" data-flavtog="${ix}" ${s.disponible ? '' : 'checked'}><span class="track"></span></label>
+      <button class="delx" type="button" data-flavdel="${ix}">✕</button>
+    </div>`).join('') || '<p class="note">Este producto no tiene sabores. Agrega el primero abajo.</p>';
+  document.querySelectorAll('[data-flavtog]').forEach(chk => chk.onchange = () => {
+    editFlavs[+chk.dataset.flavtog].disponible = !chk.checked;
+    renderFlavs();
+  });
+  document.querySelectorAll('[data-flavdel]').forEach(b => b.onclick = () => {
+    editFlavs.splice(+b.dataset.flavdel, 1);
+    renderFlavs();
+  });
+}
 function abrirEditor(id){
   const item = productos.find(x => x.data.id === id);
   if (!item) return;
   editando = item;
+  editFoto = null;
   const p = item.data;
-  $('#eImg').src = '../' + p.img;
+  $('#eImg').src = srcDe(p);
+  $('#eFotoNota').textContent = '';
+  $('#eFotoFile').value = '';
   $('#eNombre').value = p.nombre;
   $('#eModelo').value = p.modelo || '';
   $('#ePrecio').value = p.precio;
@@ -280,41 +794,204 @@ function abrirEditor(id){
   $('#eActivo').checked = p.activo !== false;
   $('#rowCotizar').hidden = !('cotizar' in p);
   $('#eCotizar').checked = !!p.cotizar;
-  const sab = p.sabores || [];
-  $('#cardFlav').hidden = !sab.length;
-  $('#flavList').innerHTML = sab.map((s, ix) => `
-    <div class="flav ${s.disponible ? '' : 'off'}">
-      <span class="fn">${s.nombre}</span>
-      <label class="switch"><input type="checkbox" data-flav="${ix}" ${s.disponible ? '' : 'checked'}><span class="track"></span></label>
-    </div>`).join('') + '<p class="note">Interruptor encendido = sabor agotado.</p>';
+  editFlavs = (p.sabores || []).map(s => ({ nombre: s.nombre, disponible: !!s.disponible }));
+  renderFlavs();
   show('viewEdit');
 }
+window.abrirEditor = abrirEditor;
 
-async function guardar(){
-  const p = editando.data;
-  const btn = $('#btnSave'); btn.disabled = true; btn.textContent = 'Guardando...';
+function guardarEditor(){
+  const item = editando, p = item.data;
+  /* producto nuevo aún por subir: se actualiza su propia operación */
+  if (item.esNuevo || p.id < 0){
+    const cola = leerCola();
+    const op = cola.find(o => o.tipo === 'nuevo' && o.tempId === p.id);
+    if (!op){ toast('Ese producto nuevo ya no está en tu lista', 'err'); return; }
+    op.datos.nombre = limpio($('#eNombre').value) || op.datos.nombre;
+    op.datos.modelo = limpio($('#eModelo').value);
+    const pr = parseInt($('#ePrecio').value, 10);
+    if (!isNaN(pr)) op.datos.precio = pr;
+    op.datos.sabores = editFlavs.map(s => ({ nombre: s.nombre, disponible: s.disponible }));
+    op.resumen = 'Producto nuevo: ' + op.datos.nombre;
+    if (editFoto && editFoto.accion === 'cambiar'){ op.fotoB64 = editFoto.b64; op.datos.img = editFoto.path; }
+    if (editFoto && editFoto.accion === 'eliminar'){ op.fotoB64 = null; op.datos.img = ICONO_DEF; }
+    guardarCola(cola);
+    Object.assign(p, JSON.parse(JSON.stringify(op.datos)), { id: p.id });
+    toast('✔ Producto nuevo actualizado en tu lista por subir', 'ok');
+    cargar(); show('viewList');
+    return;
+  }
+  const file = item.file;
+  let n = 0;
+  const enq = op => { encolar(op); n++; };
+  if (editFoto && editFoto.accion === 'cambiar') enq(opFoto(file, p, editFoto.path, editFoto.b64));
+  else if (editFoto && editFoto.accion === 'eliminar' && p.img !== ICONO_DEF) enq(opFotoDel(file, p));
+  const nNombre = limpio($('#eNombre').value), nModelo = limpio($('#eModelo').value);
+  const nPrecio = parseInt($('#ePrecio').value, 10);
+  if (nNombre && nNombre !== p.nombre) enq(opCampo(file, p, 'nombre', nNombre));
+  if (nModelo !== (p.modelo || '')) enq(opCampo(file, p, 'modelo', nModelo));
+  if (!isNaN(nPrecio) && nPrecio !== p.precio) enq(opCampo(file, p, 'precio', nPrecio));
+  if ($('#eAgotado').checked !== !!p.agotado) enq(opCampo(file, p, 'agotado', $('#eAgotado').checked));
+  if ($('#eActivo').checked !== (p.activo !== false)) enq(opCampo(file, p, 'activo', $('#eActivo').checked));
+  if ('cotizar' in p && $('#eCotizar').checked !== !!p.cotizar) enq(opCampo(file, p, 'cotizar', $('#eCotizar').checked));
+  const orig = p.sabores || [];
+  for (const s of orig) if (!editFlavs.some(f => f.nombre === s.nombre)) enq(opSaborDel(file, p, s.nombre));
+  for (const f of editFlavs){
+    const o = orig.find(s => s.nombre === f.nombre);
+    if (!o) enq(opSaborAdd(file, p, f.nombre));
+    else if (!!o.disponible !== !!f.disponible) enq(opSaborDisp(file, p, f.nombre, f.disponible));
+  }
+  if (!n){ toast('No cambiaste nada'); return; }
+  toast('✔ ' + n + ' cambio(s) en tu lista por subir', 'ok');
+  cargar(); show('viewList');
+}
+
+function eliminarProducto(){
+  const item = editando, p = item.data;
+  if (!confirm('¿Eliminar "' + p.nombre + '" de tu página? El cambio queda en tu lista por subir y ahí lo puedes descartar.')) return;
+  if (item.esNuevo || p.id < 0){
+    const cola = leerCola();
+    guardarCola(cola.filter(o => !(o.tipo === 'nuevo' && o.tempId === p.id)));
+    toast('Producto nuevo descartado', 'ok');
+  } else {
+    /* los cambios pendientes de este producto ya no aplican: se descartan */
+    guardarCola(leerCola().filter(o => o.id !== p.id));
+    encolar(opEliminar(item.file, p));
+    toast('✔ Eliminación en tu lista por subir', 'ok');
+  }
+  cargar(); show('viewList');
+}
+
+/* ---------- producto nuevo ---------- */
+function guardarNuevo(){
+  const categoria = $('#nCategoria').value;
+  const nombre = limpio($('#nNombre').value);
+  const modelo = limpio($('#nModelo').value);
+  const precio = parseInt($('#nPrecio').value, 10);
+  if (!nombre){ toast('Ponle nombre al producto', 'err'); return; }
+  if (isNaN(precio)){ toast('Ponle precio al producto', 'err'); return; }
+  const sabores = $('#nSabores').value.split('\n').map(limpio).filter(Boolean)
+    .map(nombre => ({ nombre, disponible: true }));
+  const datos = { categoria, nombre, modelo, precio, sabores,
+                  img: newFoto ? newFoto.path : ICONO_DEF, activo: true, agotado: false,
+                  orden: productos.filter(x => x.file === ARCHIVOS[categoria])
+                           .reduce((m, x) => Math.max(m, x.data.orden || 0), 0) + 1 };
+  if (categoria === 'wax') datos.cotizar = false;
+  const op = opNuevo(categoria, datos, newFoto ? newFoto.b64 : null);
+  encolar(op);
+  aplicarOpAData(productos, op);
+  productos.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
+  render(); actualizarPendientes();
+  toast('✔ "' + nombre + '" en tu lista por subir', 'ok');
+  show('viewList');
+}
+
+/* ---------- revisar y subir ---------- */
+function renderReview(){
+  const cola = leerCola();
+  if (!cola.length){
+    $('#revList').innerHTML = '<div class="empty">No tienes cambios por subir. 🎉</div>';
+  } else {
+    $('#revList').innerHTML = cola.map((op, ix) => `
+      <div class="revitem ${op.conflicto ? 'conf' : ''}">
+        <div class="rs">${op.resumen}
+          <div class="rt">${new Date(op.ts).toLocaleString('es-MX')}</div>
+          ${op.conflicto ? '<div class="cf">⚠ Conflicto: ' + op.conflicto + '. Descártalo o vuelve a hacer el cambio.</div>' : ''}
+        </div>
+        <button class="delx" type="button" onclick="descartarEnRevision(${ix})">✕ Quitar</button>
+      </div>`).join('');
+  }
+  $('#btnUpload').disabled = !cola.length;
+  actualizarPendientes();
+}
+window.descartarEnRevision = ix => {
+  const quitada = descartarOp(ix);
+  if (quitada) toast('Cambio quitado: ' + quitada.resumen);
+  renderReview();
+  cargar();
+};
+
+async function subirCambios(){
+  const cola = leerCola();
+  if (!cola.length){ toast('No hay cambios por subir'); return; }
+  if (!navigator.onLine){ toast('No tienes conexión. Tus cambios siguen guardados aquí.', 'err'); return; }
+  const btn = $('#btnUpload');
+  btn.disabled = true; btn.textContent = 'Subiendo...';
   try {
-    const { text, sha } = await ghGetFile(editando.file);
-    let t = text;
-    const nNombre = limpio($('#eNombre').value), nModelo = limpio($('#eModelo').value);
-    const nPrecio = parseInt($('#ePrecio').value, 10);
-    if (nNombre !== p.nombre) t = editarCampo(t, p.id, /nombre: "[^"]*"/, 'nombre: "' + nNombre + '"');
-    if (nModelo !== (p.modelo || '')) t = editarCampo(t, p.id, /modelo: "[^"]*"/, 'modelo: "' + nModelo + '"');
-    if (!isNaN(nPrecio) && nPrecio !== p.precio) t = editarCampo(t, p.id, /precio: \d+/, 'precio: ' + nPrecio);
-    if ($('#eAgotado').checked !== !!p.agotado) t = editarCampo(t, p.id, /agotado: (true|false)/, 'agotado: ' + $('#eAgotado').checked);
-    if ($('#eActivo').checked !== (p.activo !== false)) t = editarCampo(t, p.id, /activo: (true|false)/, 'activo: ' + $('#eActivo').checked);
-    if ('cotizar' in p && $('#eCotizar').checked !== !!p.cotizar) t = editarCampo(t, p.id, /cotizar: (true|false)/, 'cotizar: ' + $('#eCotizar').checked);
-    document.querySelectorAll('[data-flav]').forEach(chk => {
-      const s = p.sabores[+chk.dataset.flav];
-      const disp = !chk.checked;
-      if (disp !== s.disponible) t = editarSabor(t, p.id, s.nombre, disp);
-    });
-    if (t === text){ toast('No cambiaste nada'); return; }
-    await ghPutFile(editando.file, t, sha, 'Panel Mi Tienda: ' + nNombre + ' → $' + (isNaN(nPrecio) ? p.precio : nPrecio));
-    toast('✅ Guardado. Tu página se actualiza en ~1 minuto.', 'ok');
-    await cargar(); show('viewList');
-  } catch(e){ toast(e.message, 'err'); }
-  finally { btn.disabled = false; btn.textContent = 'Guardar cambios'; }
+    const frescos = {}, shas = {};
+    for (const f of ['vapes.js', 'wax.js']){
+      const r = await ghGetFile(f);
+      frescos[f] = r.text; shas[f] = r.sha;
+      store.set('tienda_cache_' + f, r.text);
+    }
+    let maxId = 0;
+    for (const f of ['vapes.js', 'wax.js'])
+      for (const p of parseFile(frescos[f], VARIABLES[f])) maxId = Math.max(maxId, p.id || 0);
+    const ctx = { maxIdGlobal: maxId, idMap: {} };
+    const aplicadas = [], conflictos = [], fotosSubidas = [];
+    const textosFinales = { ...frescos };
+    for (const f of ['vapes.js', 'wax.js']){
+      const ops = cola.filter(o => o.file === f);
+      if (!ops.length) continue;
+      /* primero las fotos de este archivo: sin foto subida no se aplica el cambio */
+      const listas = [], conFotoFallida = new Set();
+      for (const op of ops){
+        if ((op.tipo === 'foto' || op.tipo === 'nuevo') && op.fotoB64){
+          const ruta = op.tipo === 'foto' ? op.despues : op.datos.img;
+          try { await ghPutBinary(ruta, op.fotoB64, 'Panel Mi Tienda: foto de ' + op.nombreProd); fotosSubidas.push(ruta); }
+          catch (e){ conFotoFallida.add(op); conflictos.push({ op, motivo: 'la foto no se pudo subir' }); }
+        }
+        if (!conFotoFallida.has(op)) listas.push(op);
+      }
+      const r = aplicarColaAArchivo(frescos[f], listas, ctx);
+      textosFinales[f] = r.text;
+      for (const op of r.aplicadas) aplicadas.push(op);
+      for (const c of r.conflictos) conflictos.push(c);
+      if (r.aplicadas.length && r.text !== frescos[f]){
+        const msg = 'Panel Mi Tienda: ' + r.aplicadas.map(o => o.resumen).join(' · ').slice(0, 280);
+        await ghPutFile(f, r.text, shas[f], msg);
+      }
+    }
+    /* fotos viejas que ya nadie usa: se borran del repo */
+    const referenciadas = new Set();
+    for (const f of ['vapes.js', 'wax.js'])
+      for (const p of parseFile(textosFinales[f], VARIABLES[f])) if (p.img) referenciadas.add(p.img);
+    for (const op of aplicadas){
+      const vieja = op.tipo === 'eliminar' ? op.img : (op.tipo === 'foto' || op.tipo === 'fotoDel') ? op.antes : null;
+      if (vieja && vieja !== ICONO_DEF && !referenciadas.has(vieja)){
+        try { await ghDeleteFile(vieja, 'Panel Mi Tienda: foto sin uso eliminada'); } catch (e){ /* no es grave */ }
+      }
+    }
+    /* fotos subidas de cambios en conflicto: se limpian para no dejar basura */
+    for (const c of conflictos){
+      const op = c.op;
+      const ruta = op.tipo === 'foto' ? op.despues : (op.tipo === 'nuevo' && op.fotoB64) ? op.datos.img : null;
+      if (ruta && fotosSubidas.includes(ruta) && !referenciadas.has(ruta)){
+        try { await ghDeleteFile(ruta, 'Panel Mi Tienda: limpieza de foto en conflicto'); } catch (e){ /* no es grave */ }
+      }
+    }
+    if (aplicadas.length){
+      agregarHistorial(aplicadas.map(op => {
+        const reg = { ...op, subidoEn: Date.now() };
+        delete reg.fotoB64;
+        return reg;
+      }));
+    }
+    guardarCola(conflictos.map(c => ({ ...c.op, conflicto: c.motivo })));
+    actualizarPendientes();
+    if (conflictos.length){
+      toast('Subidos ' + aplicadas.length + '. Quedaron ' + conflictos.length + ' con conflicto, revísalos.', 'err');
+      renderReview();
+    } else {
+      toast('✅ ' + aplicadas.length + ' cambio(s) subidos. Tu página se actualiza en ~1 minuto.', 'ok');
+      show('viewList');
+    }
+    await cargar();
+  } catch (e) {
+    toast(e.message, 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '⬆ Subir cambios';
+  }
 }
 
 /* ---------- eventos ---------- */
@@ -323,8 +1000,66 @@ document.querySelectorAll('.tab').forEach(el => el.onclick = () => {
   el.classList.add('on'); tab = el.dataset.tab; render();
 });
 $('#q').oninput = render;
-$('#btnSave').onclick = guardar;
+$('#btnSave').onclick = guardarEditor;
 $('#btnCancel').onclick = () => show('viewList');
+$('#btnDelProd').onclick = eliminarProducto;
+$('#btnAddSabor').onclick = () => {
+  const v = limpio($('#nuevoSabor').value);
+  if (!v){ toast('Escribe el nombre del sabor', 'err'); return; }
+  if (editFlavs.some(f => f.nombre.toLowerCase() === v.toLowerCase())){ toast('Ese sabor ya está en la lista', 'err'); return; }
+  editFlavs.push({ nombre: v, disponible: true });
+  $('#nuevoSabor').value = '';
+  renderFlavs();
+};
+$('#eFotoFile').onchange = async ev => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  try {
+    toast('Optimizando foto a WebP...');
+    const b64 = await optimizarFoto(file);
+    const nombre = limpio($('#eNombre').value) || editando.data.nombre;
+    editFoto = { accion: 'cambiar', b64, path: rutaFotoNueva(editando.data.categoria, nombre) };
+    $('#eImg').src = 'data:image/webp;base64,' + b64;
+    $('#eFotoNota').textContent = 'Foto nueva lista (ya optimizada a WebP). Queda en tus cambios por subir al guardar.';
+  } catch (e){ toast(e.message, 'err'); }
+};
+$('#btnDelFoto').onclick = () => {
+  if (editFoto && editFoto.accion === 'cambiar'){
+    editFoto = null;
+    $('#eImg').src = srcDe(editando.data);
+    $('#eFotoNota').textContent = 'Foto nueva descartada.';
+    $('#eFotoFile').value = '';
+    return;
+  }
+  editFoto = { accion: 'eliminar' };
+  $('#eImg').src = '../' + ICONO_DEF;
+  $('#eFotoNota').textContent = 'La foto se quitará al guardar (queda el icono por defecto). El archivo viejo se borra del repo al subir, si ningún otro producto lo usa.';
+};
+$('#btnNuevo').onclick = () => {
+  newFoto = null;
+  $('#nNombre').value = ''; $('#nModelo').value = ''; $('#nPrecio').value = '';
+  $('#nSabores').value = ''; $('#nFotoFile').value = ''; $('#nFotoNota').textContent = '';
+  $('#nImg').hidden = true;
+  show('viewNew');
+};
+$('#nFotoFile').onchange = async ev => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  try {
+    toast('Optimizando foto a WebP...');
+    const b64 = await optimizarFoto(file);
+    const nombre = limpio($('#nNombre').value) || 'producto';
+    newFoto = { b64, path: rutaFotoNueva($('#nCategoria').value, nombre) };
+    $('#nImg').src = 'data:image/webp;base64,' + b64;
+    $('#nImg').hidden = false;
+    $('#nFotoNota').textContent = 'Foto lista (ya optimizada a WebP).';
+  } catch (e){ toast(e.message, 'err'); }
+};
+$('#btnSaveNew').onclick = guardarNuevo;
+$('#btnCancelNew').onclick = () => show('viewList');
+$('#btnPend').onclick = () => { renderReview(); show('viewReview'); };
+$('#btnSeguir').onclick = () => show('viewList');
+$('#btnUpload').onclick = subirCambios;
 $('#btnVer').onclick = () => window.open('../index.html', '_blank');
 $('#btnCfg').onclick = () => {
   if (cfg){ $('#cfgToken').value = cfg.token; $('#cfgOwner').value = cfg.owner; $('#cfgRepo').value = cfg.repo; }
@@ -335,13 +1070,21 @@ $('#btnSaveCfg').onclick = () => {
   const token = $('#cfgToken').value.trim();
   const owner = $('#cfgOwner').value.trim(), repo = $('#cfgRepo').value.trim();
   if (!token){ toast('Pega tu token primero', 'err'); return; }
-  localStorage.setItem('tienda_cfg', JSON.stringify({ token, owner, repo }));
+  store.set('tienda_cfg', JSON.stringify({ token, owner, repo }));
   location.reload();
 };
+window.addEventListener('online', () => {
+  toast('Volvió tu conexión 📶 Tus cambios por subir siguen guardados: revísalos y súbelos.');
+  actualizarPendientes();
+});
+window.addEventListener('offline', () => toast('Te quedaste sin conexión. Puedes seguir editando: todo queda en cambios por subir.'));
 
 /* ---------- arranque ---------- */
+actualizarPendientes();
 if (!cfg){ show('viewCfg'); }
 else { show('viewList'); cargar(); }
+
+}
 </script>
 </body>
 </html>
