@@ -106,8 +106,9 @@
 <body>
 
 <header>
-  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.3</span></h1>
+  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.4</span></h1>
   <button class="hbtn pend" id="btnPend" hidden>📤 <span id="pendN">0</span> por subir</button>
+  <button class="hbtn" id="btnSitios">🏠 Sitios</button>
   <button class="hbtn" id="btnHist">🕘 Historial</button>
   <button class="hbtn" id="btnVer">Ver mi página</button>
   <button class="hbtn" id="btnCfg" title="Configuración">⚙️</button>
@@ -118,8 +119,10 @@
   <section id="viewCfg" hidden>
     <div class="card">
       <div style="font-size:17px; font-weight:800; margin-bottom:6px">Conectar con GitHub</div>
-      <p class="note">Pega tu token de GitHub (fine-grained). Se guarda <b>solo en este teléfono</b>,
-      nunca en la página ni en el código. Sin token el panel no puede guardar cambios.</p>
+      <p class="note">Datos del sitio que estás editando. El token se guarda <b>solo en este teléfono</b>,
+      nunca en la página ni en el código. Cada sitio tiene su propio token. Sin token el panel no puede guardar cambios.</p>
+      <label>Nombre del sitio</label>
+      <input type="text" id="cfgNombre" placeholder="Ej. Mi tienda">
       <label>Token de GitHub</label>
       <input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off">
       <label>Usuario</label>
@@ -131,13 +134,30 @@
     </div>
   </section>
 
+  <!-- SITIOS -->
+  <section id="viewSites" hidden>
+    <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Mis páginas</div>
+    <p class="note" style="margin:0 2px 14px">Elige qué página quieres editar. Cada página tiene su propio token,
+    su lista de cambios por subir y su historial: nada se mezcla entre páginas.</p>
+    <div id="sitesList"></div>
+    <div class="card" style="margin-top:16px">
+      <div style="font-size:15.5px; font-weight:800; margin-bottom:4px">＋ Agregar otra página</div>
+      <label>Nombre</label>
+      <input type="text" id="nsNombre" placeholder="Ej. Tienda de prueba">
+      <label>Usuario de GitHub</label>
+      <input type="text" id="nsOwner" placeholder="Ej. Purgan05">
+      <label>Repositorio</label>
+      <input type="text" id="nsRepo" placeholder="Ej. tienda-prueba">
+      <label>Token de GitHub de esa página</label>
+      <input type="password" id="nsToken" placeholder="github_pat_..." autocomplete="off">
+      <button class="bigbtn save" id="btnAddSite">Agregar y entrar</button>
+    </div>
+    <button class="bigbtn ghost" id="btnBackSites">Volver</button>
+  </section>
+
   <!-- LISTA -->
   <section id="viewList" hidden>
-    <div class="tabs">
-      <div class="tab on" data-tab="todos">Todos</div>
-      <div class="tab" data-tab="vapes">Vapes</div>
-      <div class="tab" data-tab="wax">Wax</div>
-    </div>
+    <div class="tabs" id="tabs"></div>
     <input class="search" id="q" type="text" placeholder="Buscar producto...">
     <button class="bigbtn save" id="btnNuevo" style="margin:0 0 14px">＋ Producto nuevo</button>
     <div id="list"></div>
@@ -246,7 +266,7 @@
 <script>
 "use strict";
 /* ════════════════════════════════════════════════════════════════
-   Mi Tienda — Panel Beta v0.0.3
+   Mi Tienda — Panel Beta v0.0.4
    Todo guardado se acumula primero en "Cambios por subir" (local).
    Nada sube a GitHub hasta que el usuario lo revisa y lo sube.
    ════════════════════════════════════════════════════════════════ */
@@ -485,8 +505,8 @@ function opFotoDel(file, p){
   op.antes = p.img; op.despues = ICONO_DEF;
   return op;
 }
-function opNuevo(categoria, datos, fotoB64){
-  const op = baseOp('nuevo', ARCHIVOS[categoria], null, datos.nombre,
+function opNuevo(categoria, datos, fotoB64, file){
+  const op = baseOp('nuevo', file || ARCHIVOS[categoria], null, datos.nombre,
     'Producto nuevo: ' + datos.nombre);
   op.categoria = categoria; op.datos = datos; op.fotoB64 = fotoB64 || null;
   op.tempId = -Date.now();
@@ -542,7 +562,7 @@ function aplicarOpAData(lista, op){
    'conflicto' = el producto/campo cambió por otro lado; NO se sobrescribe. */
 function aplicarOpATexto(text, op, ctx){
   ctx = ctx || {};
-  const varName = VARIABLES[op.file];
+  const varName = variableDe(op.file, text);
   if (op.tipo === 'nuevo'){
     const arr = parseFile(text, varName);
     const idReal = (ctx.maxIdGlobal = (ctx.maxIdGlobal || 0) + 1);
@@ -669,7 +689,7 @@ function opsInversas(reg){
       precio: d.precio, sabores: d.sabores || [], img: d.img,
       activo: d.activo !== false, agotado: !!d.agotado, orden: d.orden || 0 };
     if (f === 'wax.js') datos.cotizar = !!d.cotizar;
-    const op = opNuevo(d.categoria, datos, null);
+    const op = opNuevo(d.categoria, datos, null, f);
     op.resumen = 'Revertir: producto restaurado: ' + d.nombre;
     const ops = [op];
     /* el bloque nuevo nace activo y no agotado: se corrige con campos
@@ -697,6 +717,96 @@ function parseCommits(json){
   }));
 }
 
+/* ---------- sitios (multi-sitio) ----------
+   Cada sitio es una página/repo con su PROPIO token. Todo el estado
+   local (cola, historial, caché) se guarda separado por sitio: las
+   claves llevan el sufijo _<idDelSitio>. El primer sitio (s1) nace de
+   la configuración que ya existía (v0.0.1–v0.0.3) sin perder nada. */
+const ARCHIVOS_DEF = ['vapes.js', 'wax.js'];
+let sitios = [];
+let sitioActivoId = null;
+function ns(){ return sitioActivoId ? ('_' + sitioActivoId) : ''; }
+function claveColaIdb(){ return 'cola' + ns(); }
+function claveHistorial(){ return 'tienda' + ns() + '_historial'; }
+function claveCache(f){ return 'tienda' + ns() + '_cache_' + f; }
+function sitioActivo(){ return sitios.find(s => s.id === sitioActivoId) || null; }
+function archivosDelSitio(){
+  const s = sitioActivo();
+  return (s && s.archivos && s.archivos.length) ? s.archivos : ARCHIVOS_DEF;
+}
+function variableDe(file, text){
+  if (VARIABLES[file]) return VARIABLES[file];
+  const m = String(text || '').match(/(?:let|const|var)\s+([A-Za-z_$][\w$]*)\s*=/);
+  return m ? m[1] : null;
+}
+function cargarSitios(){
+  let reg = null;
+  try { reg = JSON.parse(store.get('tienda_sitios') || 'null'); } catch (e) {}
+  if (reg && reg.length){
+    sitios = reg;
+    sitioActivoId = store.get('tienda_sitio_activo');
+    if (!sitioActivo()) sitioActivoId = sitios[0].id;
+    return sitios;
+  }
+  let vieja = null;
+  try { vieja = JSON.parse(store.get('tienda_cfg') || 'null'); } catch (e) {}
+  const def = { id: 's1', nombre: 'Mi tienda', archivos: ARCHIVOS_DEF.slice(),
+    token: vieja ? vieja.token : '', owner: vieja ? vieja.owner : 'Purgan05',
+    repo: vieja ? vieja.repo : 'Calculadorainteligente' };
+  sitios = [def];
+  sitioActivoId = 's1';
+  guardarSitios();
+  return sitios;
+}
+function guardarSitios(){
+  store.set('tienda_sitios', JSON.stringify(sitios));
+  store.set('tienda_sitio_activo', sitioActivoId || '');
+}
+function activarSitio(id){
+  if (!sitios.some(s => s.id === id)) return null;
+  sitioActivoId = id;
+  guardarSitios();
+  return sitioActivo();
+}
+/* Migración única desde versiones de un solo sitio:
+   - historial y caché de localStorage pasan a las claves del sitio s1
+   - la cola de localStorage (v0.0.2) o de IDB sin sufijo (v0.0.3) pasa
+     a la clave IDB del sitio por defecto. Idempotente. */
+function migrarEstadoLegacyLS(){
+  const defId = sitios.length ? sitios[0].id : null;
+  if (!defId) return;
+  const h = store.get('tienda_historial');
+  if (h != null){
+    if (store.get('tienda_' + defId + '_historial') == null) store.set('tienda_' + defId + '_historial', h);
+    store.del('tienda_historial');
+  }
+  for (const f of ARCHIVOS_DEF){
+    const c = store.get('tienda_cache_' + f);
+    if (c != null){
+      if (store.get('tienda_' + defId + '_cache_' + f) == null) store.set('tienda_' + defId + '_cache_' + f, c);
+      store.del('tienda_cache_' + f);
+    }
+  }
+}
+async function migrarLegacy(){
+  migrarEstadoLegacyLS();
+  const defId = sitios.length ? sitios[0].id : null;
+  if (!defId) return;
+  const claveDef = 'cola_' + defId;
+  try {
+    const enLocal = store.get('tienda_cola');
+    if (enLocal != null){
+      if (await idbGet(claveDef) == null) await idbSet(claveDef, colaDesdeMigracion(null, enLocal));
+      store.del('tienda_cola');
+    }
+    const enIdbViejo = await idbGet('cola');
+    if (enIdbViejo != null){
+      if (await idbGet(claveDef) == null) await idbSet(claveDef, enIdbViejo);
+      await idbDel('cola');
+    }
+  } catch (e) { /* sin IndexedDB, initCola usa el respaldo local */ }
+}
+
 /* ---------- almacenamiento local (historial, caché) y cola en IndexedDB ---------- */
 const MEM = {};
 const store = {
@@ -708,8 +818,7 @@ const store = {
 /* La cola de cambios vive en IndexedDB: en localStorage las fotos en
    base64 se topaban con el límite de ~5 MB. En memoria se trabaja
    síncrono (colaMem) y cada guardarCola persiste en segundo plano.
-   Migración: si IndexedDB aún no tiene cola pero localStorage sí
-   (panel v0.0.2), esa cola se traslada tal cual, sin perder cambios. */
+   La migración desde v0.0.2/v0.0.3 vive en migrarLegacy() + initCola(). */
 let colaMem = [];
 let colaBackend = 'idb';
 function idbAbrir(){
@@ -753,38 +862,48 @@ function colaDesdeMigracion(enIdb, enLocal){
   return [];
 }
 async function initCola(){
+  const clave = claveColaIdb();
+  const respaldoLocal = () => {
+    let r = store.get('tienda_cola' + ns());
+    if (r == null && sitios.length && sitioActivoId === sitios[0].id)
+      r = store.get('tienda_cola');
+    return r;
+  };
   try {
-    const enIdb = await idbGet('cola');
-    const enLocal = store.get('tienda_cola');
-    colaMem = colaDesdeMigracion(enIdb, enLocal);
+    const enIdb = await idbGet(clave);
     colaBackend = 'idb';
-    if (enIdb == null && enLocal != null){
-      await idbSet('cola', colaMem);
+    if (enIdb != null){ colaMem = enIdb; return colaMem; }
+    const respaldo = respaldoLocal();
+    colaMem = colaDesdeMigracion(null, respaldo);
+    if (respaldo != null){
+      await idbSet(clave, colaMem);
+      store.del('tienda_cola' + ns());
       store.del('tienda_cola');
     }
   } catch (e) {
     colaBackend = 'local';
-    colaMem = colaDesdeMigracion(null, store.get('tienda_cola'));
+    colaMem = colaDesdeMigracion(null, respaldoLocal());
   }
   return colaMem;
 }
 function persistirCola(){
   if (colaBackend === 'idb'){
     const copia = JSON.parse(JSON.stringify(colaMem));
-    return idbSet('cola', copia).catch(() => {
+    const clave = claveColaIdb();
+    return idbSet(clave, copia).catch(() => {
       colaBackend = 'local';
-      store.set('tienda_cola', JSON.stringify(colaMem));
+      store.set('tienda_cola' + ns(), JSON.stringify(colaMem));
     });
   }
-  store.set('tienda_cola', JSON.stringify(colaMem));
+  store.set('tienda_cola' + ns(), JSON.stringify(colaMem));
   return Promise.resolve();
 }
 const leerCola = () => colaMem;
 const guardarCola = c => { colaMem = c; return persistirCola(); };
-const leerHistorial = () => JSON.parse(store.get('tienda_historial') || '[]');
+const leerHistorial = () => JSON.parse(store.get(claveHistorial()) || '[]');
 function agregarHistorial(registros){
   const h = leerHistorial().concat(registros);
-  store.set('tienda_historial', JSON.stringify(h.slice(-300)));
+  store.set(claveHistorial(), JSON.stringify(h.slice(-300)));
 }
 function encolar(op){ const c = leerCola(); c.push(op); guardarCola(c); return c.length; }
 function descartarOp(ix){
@@ -799,7 +918,7 @@ function descartarOp(ix){
 if (typeof document !== 'undefined'){
 
 const $ = s => document.querySelector(s);
-let cfg = JSON.parse(store.get('tienda_cfg') || 'null');
+let cfg = null;   // {token, owner, repo} del sitio activo (se deriva del perfil)
 let productos = [];   // copia de trabajo: datos del servidor + cambios por subir aplicados
 let tab = 'todos';
 let editando = null;  // {file, data, esNuevo}
@@ -812,8 +931,18 @@ function toast(msg, kind){
   clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 3600);
 }
 function show(view){
-  ['viewCfg','viewList','viewEdit','viewNew','viewReview','viewHist'].forEach(v => $('#' + v).hidden = v !== view);
+  ['viewCfg','viewSites','viewList','viewEdit','viewNew','viewReview','viewHist'].forEach(v => $('#' + v).hidden = v !== view);
   window.scrollTo(0, 0);
+}
+function cfgDesdeSitio(){
+  const s = sitioActivo();
+  cfg = s ? { token: s.token || '', owner: s.owner, repo: s.repo } : null;
+  return cfg;
+}
+function urlArchivo(rel){
+  const s = sitioActivo();
+  if (!s) return '../' + rel;
+  return 'https://raw.githubusercontent.com/' + s.owner + '/' + s.repo + '/main/' + rel;
 }
 function actualizarPendientes(){
   const n = leerCola().length;
@@ -903,25 +1032,59 @@ function optimizarFoto(file){
 /* ---------- carga de productos (red o caché) + reaplicar la cola ---------- */
 async function cargar(){
   $('#list').innerHTML = '<div class="empty">Cargando productos...</div>';
+  const files = archivosDelSitio();
   let textos = {}, desdeCache = false;
   try {
-    const [v, w] = await Promise.all([ ghGetFile('vapes.js'), ghGetFile('wax.js') ]);
-    textos = { 'vapes.js': v.text, 'wax.js': w.text };
-    store.set('tienda_cache_vapes.js', v.text);
-    store.set('tienda_cache_wax.js', w.text);
+    const res = await Promise.all(files.map(f => ghGetFile(f)));
+    files.forEach((f, i) => { textos[f] = res[i].text; store.set(claveCache(f), res[i].text); });
   } catch (e) {
-    const cv = store.get('tienda_cache_vapes.js'), cw = store.get('tienda_cache_wax.js');
-    if (cv && cw){ textos = { 'vapes.js': cv, 'wax.js': cw }; desdeCache = true; }
+    const cache = {};
+    let ok = true;
+    for (const f of files){
+      const c = store.get(claveCache(f));
+      if (c == null){ ok = false; break; }
+      cache[f] = c;
+    }
+    if (ok){ textos = cache; desdeCache = true; }
     else { $('#list').innerHTML = '<div class="empty">' + e.message + '</div>'; return; }
   }
   productos = [];
-  for (const f of ['vapes.js', 'wax.js'])
-    for (const p of parseFile(textos[f], VARIABLES[f])) productos.push({ file: f, data: p });
+  for (const f of files){
+    const varName = variableDe(f, textos[f]);
+    if (!varName){ $('#list').innerHTML = '<div class="empty">No encontré la lista de productos en ' + f + '</div>'; return; }
+    for (const p of parseFile(textos[f], varName)) productos.push({ file: f, data: p });
+  }
   for (const op of leerCola()) aplicarOpAData(productos, op);
   productos.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
+  renderTabs();
+  llenarCategorias();
   render();
   actualizarPendientes();
   if (desdeCache) toast('Sin conexión: ves la última copia guardada en tu teléfono');
+}
+function renderTabs(){
+  const cats = [];
+  for (const { data: p } of productos) if (!cats.includes(p.categoria)) cats.push(p.categoria);
+  if (tab !== 'todos' && !cats.includes(tab)) tab = 'todos';
+  $('#tabs').innerHTML = ['todos', ...cats].map(c =>
+    '<div class="tab ' + (tab === c ? 'on' : '') + '" data-tab="' + c + '">' +
+    (c === 'todos' ? 'Todos' : c.charAt(0).toUpperCase() + c.slice(1)) + '</div>').join('');
+  document.querySelectorAll('#tabs .tab').forEach(el => el.onclick = () => { tab = el.dataset.tab; renderTabs(); render(); });
+}
+function llenarCategorias(){
+  const cats = [];
+  for (const { data: p } of productos) if (!cats.includes(p.categoria)) cats.push(p.categoria);
+  const lista = cats.length ? cats : ['vapes', 'wax'];
+  const sel = $('#nCategoria');
+  const previo = sel.value;
+  sel.innerHTML = lista.map(c => '<option value="' + c + '">' + c.charAt(0).toUpperCase() + c.slice(1) + '</option>').join('');
+  if (lista.includes(previo)) sel.value = previo;
+}
+function archivoDeCategoria(categoria){
+  const item = productos.find(x => x.data.categoria === categoria);
+  if (item) return item.file;
+  if (ARCHIVOS[categoria] && archivosDelSitio().includes(ARCHIVOS[categoria])) return ARCHIVOS[categoria];
+  return archivosDelSitio()[0];
 }
 function srcDe(p){
   const cola = leerCola();
@@ -932,7 +1095,7 @@ function srcDe(p){
     const op = cola.find(o => o.tipo === 'foto' && o.id === p.id && o.fotoB64);
     if (op) return 'data:image/webp;base64,' + op.fotoB64;
   }
-  return '../' + p.img;
+  return urlArchivo(p.img);
 }
 function render(){
   const q = $('#q').value.trim().toLowerCase();
@@ -942,7 +1105,7 @@ function render(){
   if (!items.length){ $('#list').innerHTML = '<div class="empty">Sin productos aquí.</div>'; return; }
   $('#list').innerHTML = items.map(({ data: p }) => `
     <div class="prod">
-      <img src="${srcDe(p)}" onerror="this.src='../${ICONO_DEF}'" alt="">
+      <img src="${srcDe(p)}" onerror="this.onerror=null; this.src='${urlArchivo(ICONO_DEF)}'" alt="">
       <div class="info">
         <div class="name">${p.nombre}${p.agotado ? '<span class="badge out">AGOTADO</span>' : ''}${p.activo === false ? '<span class="badge off">OCULTO</span>' : ''}${p.id < 0 ? '<span class="badge new">POR SUBIR</span>' : ''}</div>
         <div class="model">${p.modelo || ''}</div>
@@ -1065,12 +1228,13 @@ function guardarNuevo(){
   if (isNaN(precio)){ toast('Ponle precio al producto', 'err'); return; }
   const sabores = $('#nSabores').value.split('\n').map(limpio).filter(Boolean)
     .map(nombre => ({ nombre, disponible: true }));
+  const fileDestino = archivoDeCategoria(categoria);
   const datos = { categoria, nombre, modelo, precio, sabores,
                   img: newFoto ? newFoto.path : ICONO_DEF, activo: true, agotado: false,
-                  orden: productos.filter(x => x.file === ARCHIVOS[categoria])
+                  orden: productos.filter(x => x.file === fileDestino)
                            .reduce((m, x) => Math.max(m, x.data.orden || 0), 0) + 1 };
   if (categoria === 'wax') datos.cotizar = false;
-  const op = opNuevo(categoria, datos, newFoto ? newFoto.b64 : null);
+  const op = opNuevo(categoria, datos, newFoto ? newFoto.b64 : null, fileDestino);
   encolar(op);
   aplicarOpAData(productos, op);
   productos.sort((a, b) => (a.data.orden || 0) - (b.data.orden || 0));
@@ -1111,19 +1275,20 @@ async function subirCambios(){
   const btn = $('#btnUpload');
   btn.disabled = true; btn.textContent = 'Subiendo...';
   try {
+    const files = archivosDelSitio();
     const frescos = {}, shas = {};
-    for (const f of ['vapes.js', 'wax.js']){
+    for (const f of files){
       const r = await ghGetFile(f);
       frescos[f] = r.text; shas[f] = r.sha;
-      store.set('tienda_cache_' + f, r.text);
+      store.set(claveCache(f), r.text);
     }
     let maxId = 0;
-    for (const f of ['vapes.js', 'wax.js'])
-      for (const p of parseFile(frescos[f], VARIABLES[f])) maxId = Math.max(maxId, p.id || 0);
+    for (const f of files)
+      for (const p of parseFile(frescos[f], variableDe(f, frescos[f]))) maxId = Math.max(maxId, p.id || 0);
     const ctx = { maxIdGlobal: maxId, idMap: {} };
     const aplicadas = [], conflictos = [], fotosSubidas = [];
     const textosFinales = { ...frescos };
-    for (const f of ['vapes.js', 'wax.js']){
+    for (const f of files){
       const ops = cola.filter(o => o.file === f);
       if (!ops.length) continue;
       /* primero las fotos de este archivo: sin foto subida no se aplica el cambio */
@@ -1147,8 +1312,8 @@ async function subirCambios(){
     }
     /* fotos viejas que ya nadie usa: se borran del repo */
     const referenciadas = new Set();
-    for (const f of ['vapes.js', 'wax.js'])
-      for (const p of parseFile(textosFinales[f], VARIABLES[f])) if (p.img) referenciadas.add(p.img);
+    for (const f of files)
+      for (const p of parseFile(textosFinales[f], variableDe(f, textosFinales[f]))) if (p.img) referenciadas.add(p.img);
     for (const op of aplicadas){
       const vieja = op.tipo === 'eliminar' ? op.img : (op.tipo === 'foto' || op.tipo === 'fotoDel') ? op.antes : null;
       if (vieja && vieja !== ICONO_DEF && !referenciadas.has(vieja)){
@@ -1260,7 +1425,7 @@ window.restaurarPunto = async ix => {
   try {
     toast('Restaurando...');
     const actuales = {}, shas = {}, enPunto = {};
-    for (const f of ['vapes.js', 'wax.js']){
+    for (const f of archivosDelSitio()){
       const a = await ghGetFile(f);
       actuales[f] = a.text; shas[f] = a.sha;
       const p = await ghGetFile(f, c.sha);
@@ -1282,11 +1447,45 @@ window.restaurarPunto = async ix => {
   }
 };
 
+/* ---------- sitios: elegir, agregar, eliminar ---------- */
+function renderSitios(){
+  $('#sitesList').innerHTML = sitios.map(s => `
+    <div class="revitem">
+      <div class="rs">${s.nombre}
+        <div class="rt">${s.owner}/${s.repo}${s.id === sitioActivoId ? ' · <b>editando esta</b>' : ''}</div>
+      </div>
+      ${s.id === sitioActivoId
+        ? '<span class="badge new">ACTIVA</span>'
+        : '<button class="ebtn" type="button" onclick="entrarSitio(\'' + s.id + '\')">Entrar</button>' +
+          (sitios.length > 1 ? '<button class="delx" type="button" onclick="borrarSitio(\'' + s.id + '\')">Eliminar</button>' : '')}
+    </div>`).join('');
+}
+window.entrarSitio = id => {
+  if (activarSitio(id)) location.reload();
+};
+window.borrarSitio = id => {
+  const s = sitios.find(x => x.id === id);
+  if (!s) return;
+  if (!confirm('¿Eliminar "' + s.nombre + '" de tu lista?\n\nSe quita de este teléfono junto con su cola de cambios y su historial locales. La página en GitHub NO se borra ni se toca.')) return;
+  sitios = sitios.filter(x => x.id !== id);
+  guardarSitios();
+  store.del('tienda_' + id + '_historial');
+  store.del('tienda_cola_' + id);
+  for (const f of (s.archivos || ARCHIVOS_DEF)) store.del('tienda_' + id + '_cache_' + f);
+  idbDel('cola_' + id).catch(() => {});
+  renderSitios();
+  toast('Sitio eliminado de tu lista');
+};
+function prepararCfg(){
+  const s = sitioActivo();
+  if (!s) return;
+  $('#cfgNombre').value = s.nombre || '';
+  $('#cfgToken').value = s.token || '';
+  $('#cfgOwner').value = s.owner || '';
+  $('#cfgRepo').value = s.repo || '';
+}
+
 /* ---------- eventos ---------- */
-document.querySelectorAll('.tab').forEach(el => el.onclick = () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
-  el.classList.add('on'); tab = el.dataset.tab; render();
-});
 $('#q').oninput = render;
 $('#btnSave').onclick = guardarEditor;
 $('#btnCancel').onclick = () => show('viewList');
@@ -1320,7 +1519,7 @@ $('#btnDelFoto').onclick = () => {
     return;
   }
   editFoto = { accion: 'eliminar' };
-  $('#eImg').src = '../' + ICONO_DEF;
+  $('#eImg').src = urlArchivo(ICONO_DEF);
   $('#eFotoNota').textContent = 'La foto se quitará al guardar (queda el icono por defecto). El archivo viejo se borra del repo al subir, si ningún otro producto lo usa.';
 };
 $('#btnNuevo').onclick = () => {
@@ -1351,16 +1550,37 @@ $('#btnBackHist').onclick = () => show('viewList');
 $('#btnPuntos').onclick = cargarPuntos;
 $('#btnSeguir').onclick = () => show('viewList');
 $('#btnUpload').onclick = subirCambios;
-$('#btnVer').onclick = () => window.open('../index.html', '_blank');
-$('#btnCfg').onclick = () => {
-  if (cfg){ $('#cfgToken').value = cfg.token; $('#cfgOwner').value = cfg.owner; $('#cfgRepo').value = cfg.repo; }
-  show('viewCfg');
+$('#btnVer').onclick = () => {
+  const s = sitioActivo();
+  if (s) window.open('https://' + String(s.owner).toLowerCase() + '.github.io/' + s.repo + '/', '_blank');
 };
-$('#btnBackCfg').onclick = () => cfg ? (show('viewList')) : show('viewCfg');
+$('#btnSitios').onclick = () => { renderSitios(); show('viewSites'); };
+$('#btnBackSites').onclick = () => show('viewList');
+$('#btnAddSite').onclick = () => {
+  const nombre = limpio($('#nsNombre').value);
+  const owner = $('#nsOwner').value.trim(), repo = $('#nsRepo').value.trim();
+  const token = $('#nsToken').value.trim();
+  if (!nombre || !owner || !repo){ toast('Completa nombre, usuario y repositorio', 'err'); return; }
+  if (!token){ toast('Pega el token de esa página', 'err'); return; }
+  const id = 's' + Date.now().toString(36);
+  sitios.push({ id, nombre, owner, repo, token, archivos: ARCHIVOS_DEF.slice() });
+  activarSitio(id);
+  location.reload();
+};
+$('#btnCfg').onclick = () => { prepararCfg(); show('viewCfg'); };
+$('#btnBackCfg').onclick = () => (cfg && cfg.token) ? show('viewList') : show('viewCfg');
 $('#btnSaveCfg').onclick = () => {
+  const s = sitioActivo();
+  if (!s){ toast('No hay sitio activo', 'err'); return; }
   const token = $('#cfgToken').value.trim();
   const owner = $('#cfgOwner').value.trim(), repo = $('#cfgRepo').value.trim();
+  const nombre = limpio($('#cfgNombre').value);
   if (!token){ toast('Pega tu token primero', 'err'); return; }
+  if (!owner || !repo){ toast('Completa usuario y repositorio', 'err'); return; }
+  s.token = token; s.owner = owner; s.repo = repo;
+  if (nombre) s.nombre = nombre;
+  guardarSitios();
+  /* espejo de compatibilidad: la config suelta refleja el sitio activo */
   store.set('tienda_cfg', JSON.stringify({ token, owner, repo }));
   location.reload();
 };
@@ -1371,12 +1591,18 @@ window.addEventListener('online', () => {
 window.addEventListener('offline', () => toast('Te quedaste sin conexión. Puedes seguir editando: todo queda en cambios por subir.'));
 
 /* ---------- arranque ---------- */
-if (!cfg){ show('viewCfg'); }
+cargarSitios();
+cfgDesdeSitio();
+{
+  const s = sitioActivo();
+  $('#btnSitios').textContent = '🏠 ' + (s ? s.nombre : 'Sitios');
+}
+if (!cfg || !cfg.token){ prepararCfg(); show('viewCfg'); }
 else {
   show('viewList');
   $('#list').innerHTML = '<div class="empty">Cargando productos...</div>';
-  /* primero se carga la cola (con su migración a IndexedDB) y luego los productos */
-  initCola().then(() => { actualizarPendientes(); cargar(); });
+  /* migración única (si viene de v0.0.3 o anterior) → cola del sitio activo → productos */
+  migrarLegacy().then(() => initCola()).then(() => { actualizarPendientes(); cargar(); });
 }
 
 }
