@@ -404,8 +404,13 @@
     </footer>
 
     
-    <script src="vapes.js"></script>
-    <script src="wax.js"></script>
+    <script>
+        // Datos siempre frescos: el numero cambia en cada visita para que el
+        // navegador no muestre una copia vieja de los productos (cache).
+        var _fv = Date.now();
+        document.write('<script src="vapes.js?v=' + _fv + '"><\/script>');
+        document.write('<script src="wax.js?v=' + _fv + '"><\/script>');
+    </script>
     <script>
         if (typeof listaProductosWax !== 'undefined') {
             listaProductosWax.forEach(p => listaProductos.push(p));
