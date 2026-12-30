@@ -6,7 +6,7 @@
 <title>Mi Tienda — Panel</title>
 <style>
   :root{
-    --bg:#0c0f14; --card:#161b23; --card2:#1d242f; --line:#262f3d;
+    --bg:#0c0f14; --card:rgba(22,27,35,.88); --card2:rgba(29,36,47,.88); --line:#222b37;
     --txt:#eef2f7; --mut:#8b96a5; --acc:#22c55e; --acc2:#16a34a;
     --red:#ef4444; --amber:#f59e0b;
   }
@@ -20,7 +20,7 @@
   header h1{font-size:18px; margin:0; flex:1; letter-spacing:.2px; min-width:120px}
   header .ver{font-size:11px; color:var(--mut); display:block; font-weight:400}
   .hbtn{background:var(--card2); color:var(--txt); border:1px solid var(--line);
-    border-radius:10px; padding:8px 12px; font-size:13px; cursor:pointer}
+    border-radius:10px; padding:7px 10px; font-size:12px; cursor:pointer}
   .hbtn.acc{background:var(--acc); border-color:var(--acc); color:#04150a; font-weight:700}
   .hbtn.pend{background:rgba(245,158,11,.14); border-color:var(--amber); color:var(--amber); font-weight:700}
   main{max-width:640px; margin:0 auto; padding:14px 14px 90px}
@@ -37,7 +37,7 @@
   .prod .info{flex:1; min-width:0}
   .prod .name{font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .prod .model{color:var(--mut); font-size:12.5px; margin-top:1px}
-  .prod .price{color:var(--acc); font-weight:800; font-size:16px; margin-top:3px}
+  .prod .price{color:var(--acc); font-weight:700; font-size:16px; margin-top:3px}
   .prod .price.cot{color:var(--amber)}
   .badge{display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:2px}
   .badge.out{background:rgba(239,68,68,.15); color:var(--red); border:1px solid rgba(239,68,68,.4)}
@@ -45,7 +45,7 @@
   .badge.new{background:rgba(34,197,94,.13); color:var(--acc); border:1px solid rgba(34,197,94,.4)}
   .pbtns{display:flex; flex-direction:column; gap:8px; flex:none}
   .ebtn{background:var(--card2); border:1px solid var(--line); color:var(--txt);
-    border-radius:10px; padding:9px 14px; font-size:13.5px; font-weight:600; cursor:pointer}
+    border-radius:10px; padding:8px 12px; font-size:13px; font-weight:600; cursor:pointer}
   .switch{position:relative; width:46px; height:26px; flex:none; cursor:pointer; align-self:center}
   .switch input{opacity:0; width:0; height:0}
   .track{position:absolute; inset:0; background:#39424f; border-radius:99px; transition:.2s}
@@ -80,7 +80,7 @@
   .photobtns{display:flex; gap:8px; margin-top:12px}
   .photobtns .ebtn{flex:1; text-align:center; padding:12px 8px}
   .bigbtn{width:100%; padding:16px; border:none; border-radius:14px; font-size:16.5px;
-    font-weight:800; cursor:pointer; margin-top:10px}
+    font-weight:700; cursor:pointer; margin-top:10px}
   .save{background:var(--acc); color:#04150a}
   .save:disabled{opacity:.5}
   .ghost{background:var(--card2); color:var(--txt); border:1px solid var(--line)}
@@ -95,18 +95,50 @@
   #toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
     background:#1f2733; color:var(--txt); border:1px solid var(--line); padding:13px 18px;
     border-radius:13px; font-size:14.5px; font-weight:600; z-index:50; transition:.3s;
-    max-width:88vw; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.5)}
+    max-width:88vw; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.35)}
   #toast.show{transform:translateX(-50%) translateY(0)}
   #toast.ok{border-color:var(--acc)}
   #toast.err{border-color:var(--red)}
   .empty{color:var(--mut); text-align:center; padding:34px 10px; font-size:14.5px}
   .note{font-size:12.5px; color:var(--mut); line-height:1.5}
+  /* modal de confirmación propio (v0.0.6): el "No" manda visualmente */
+  #modalBk{position:fixed; inset:0; background:rgba(4,6,10,.62); z-index:60;
+    display:flex; align-items:center; justify-content:center; padding:20px}
+  #modalBk[hidden]{display:none}
+  .modalCard{background:var(--card2); border:1px solid var(--line); border-radius:16px;
+    padding:20px; max-width:340px; width:100%; box-shadow:0 14px 34px rgba(0,0,0,.38)}
+  .modalTxt{font-size:15.5px; line-height:1.5; white-space:pre-line; margin-bottom:16px}
+  .modalBtns{display:flex; gap:10px}
+  .mbtn{flex:1; padding:13px; border-radius:12px; font-size:15px; cursor:pointer; font-family:inherit}
+  .mbtn.si{background:transparent; color:var(--mut); border:1px solid var(--line); font-weight:600}
+  .mbtn.no{background:var(--acc); color:#04150a; border:1px solid var(--acc); font-weight:700;
+    box-shadow:0 4px 14px rgba(34,197,94,.25)}
+  /* acordeón: formulario que se abre y se cierra como un abanico (v0.0.6) */
+  .acc{border:1px solid var(--line); border-radius:14px; background:var(--card);
+    margin-top:14px; overflow:hidden}
+  .accHead{width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:transparent; border:none; color:var(--txt); font-size:15px; font-weight:600;
+    padding:14px 16px; cursor:pointer; font-family:inherit; text-align:left}
+  .accHead .chev{transition:transform .28s ease; color:var(--mut); font-size:13px; flex:none}
+  .acc.open .accHead .chev{transform:rotate(180deg)}
+  .accBody{max-height:0; overflow:hidden; transition:max-height .32s ease}
+  .accBodyIn{padding:2px 16px 16px}
+  /* tarjeta de la página activa: botón real que lleva a los productos (v0.0.6) */
+  .sitecard{cursor:pointer; transition:transform .15s ease, box-shadow .15s ease}
+  .sitecard:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(0,0,0,.3)}
+  .sitecard:active{transform:translateY(0); box-shadow:none}
+  /* configuración bloqueada con candado (v0.0.6) */
+  #cfgCampos{position:relative; border-radius:12px}
+  #cfgCampos.locked{opacity:.72}
+  #cfgCampos.locked:after{content:""; position:absolute; inset:-4px; border-radius:12px;
+    background:rgba(10,13,18,.28)}
+  input:disabled{opacity:.6; cursor:not-allowed}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.5</span></h1>
+  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.6</span></h1>
   <button class="hbtn pend" id="btnPend" hidden>📤 <span id="pendN">0</span> por subir</button>
   <button class="hbtn" id="btnSitios">🏠 Sitios</button>
   <button class="hbtn" id="btnHist">🕘 Historial</button>
@@ -118,40 +150,53 @@
   <!-- CONFIG -->
   <section id="viewCfg" hidden>
     <div class="card">
-      <div style="font-size:17px; font-weight:800; margin-bottom:6px">Conectar con GitHub</div>
+      <div style="font-size:17px; font-weight:700; margin-bottom:6px">Conectar con GitHub <span id="cfgLockIco">🔒</span></div>
       <p class="note">Datos del sitio que estás editando. El token se guarda <b>solo en este teléfono</b>,
-      nunca en la página ni en el código. Cada sitio tiene su propio token. Sin token el panel no puede guardar cambios.</p>
-      <label>Nombre del sitio</label>
-      <input type="text" id="cfgNombre" placeholder="Ej. Mi tienda">
-      <label>Token de GitHub</label>
-      <input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off">
-      <label>Usuario</label>
-      <input type="text" id="cfgOwner" value="Purgan05">
-      <label>Repositorio</label>
-      <input type="text" id="cfgRepo" value="Calculadorainteligente">
-      <button class="bigbtn save" id="btnSaveCfg">Guardar y conectar</button>
-      <button class="bigbtn ghost" id="btnBackCfg">Volver</button>
+      nunca en la página ni en el código. Cada sitio tiene su propio token. Sin token el panel no puede guardar cambios.
+      Los datos quedan bloqueados con candado: toca <b>Editar</b> para cambiarlos.</p>
+      <div id="cfgCampos" class="locked">
+        <label>Nombre del sitio</label>
+        <input type="text" id="cfgNombre" placeholder="Ej. Mi tienda" disabled>
+        <label>Token de GitHub</label>
+        <input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off" disabled>
+        <label>Usuario</label>
+        <input type="text" id="cfgOwner" value="Purgan05" disabled>
+        <label>Repositorio</label>
+        <input type="text" id="cfgRepo" value="Calculadorainteligente" disabled>
+      </div>
+      <button class="bigbtn ghost" id="btnEditCfg">🔓 Editar</button>
+      <button class="bigbtn save" id="btnSaveCfg" hidden>Guardar y conectar</button>
+      <button class="bigbtn ghost" id="btnBackCfg" hidden>Cancelar</button>
+    </div>
+    <div class="acc" id="accAddSite">
+      <button class="accHead" id="accAddHead" type="button" aria-expanded="false">
+        <span>＋ Agregar otra página</span><span class="chev">▾</span>
+      </button>
+      <div class="accBody" id="accAddBody">
+        <div class="accBodyIn">
+          <p class="note" style="margin-top:0">Conecta otra página de GitHub Pages para administrarla desde aquí.
+          Su token se guarda solo en este teléfono, igual que el de esta página.</p>
+          <label>Nombre</label>
+          <input type="text" id="nsNombre" placeholder="Ej. Tienda de prueba">
+          <label>Usuario de GitHub</label>
+          <input type="text" id="nsOwner" placeholder="Ej. Purgan05">
+          <label>Repositorio</label>
+          <input type="text" id="nsRepo" placeholder="Ej. tienda-prueba">
+          <label>Token de GitHub de esa página</label>
+          <input type="password" id="nsToken" placeholder="github_pat_..." autocomplete="off">
+          <button class="bigbtn save" id="btnAddSite">Agregar y entrar</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- SITIOS -->
   <section id="viewSites" hidden>
-    <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Mis páginas</div>
+    <div style="font-size:17px; font-weight:700; margin:6px 2px 4px">Mis páginas</div>
     <p class="note" style="margin:0 2px 14px">Elige qué página quieres editar. Cada página tiene su propio token,
     su borrador y su historial: nada se mezcla entre páginas.</p>
     <div id="sitesList"></div>
-    <div class="card" style="margin-top:16px">
-      <div style="font-size:15.5px; font-weight:800; margin-bottom:4px">＋ Agregar otra página</div>
-      <label>Nombre</label>
-      <input type="text" id="nsNombre" placeholder="Ej. Tienda de prueba">
-      <label>Usuario de GitHub</label>
-      <input type="text" id="nsOwner" placeholder="Ej. Purgan05">
-      <label>Repositorio</label>
-      <input type="text" id="nsRepo" placeholder="Ej. tienda-prueba">
-      <label>Token de GitHub de esa página</label>
-      <input type="password" id="nsToken" placeholder="github_pat_..." autocomplete="off">
-      <button class="bigbtn save" id="btnAddSite">Agregar y entrar</button>
-    </div>
+    <p class="note" style="margin:12px 2px 0">Para agregar otra página, ve a Configuración ⚙️</p>
     <button class="bigbtn ghost" id="btnBackSites">Volver</button>
   </section>
 
@@ -193,7 +238,7 @@
       </div>
     </div>
     <div class="card" id="cardFlav">
-      <div style="font-weight:800; font-size:15px; margin-bottom:4px">Sabores</div>
+      <div style="font-weight:700; font-size:15px; margin-bottom:4px">Sabores</div>
       <div id="flavList"></div>
       <div class="addrow">
         <input type="text" id="nuevoSabor" placeholder="Nombre del sabor nuevo">
@@ -209,7 +254,7 @@
   <!-- PRODUCTO NUEVO -->
   <section id="viewNew" hidden>
     <div class="card">
-      <div style="font-size:17px; font-weight:800; margin-bottom:6px">Producto nuevo</div>
+      <div style="font-size:17px; font-weight:700; margin-bottom:6px">Producto nuevo</div>
       <label>Categoría</label>
       <select id="nCategoria">
         <option value="vapes">Vapes</option>
@@ -237,7 +282,7 @@
 
   <!-- REVISAR Y SUBIR -->
   <section id="viewReview" hidden>
-    <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Revisar y subir</div>
+    <div style="font-size:17px; font-weight:700; margin:6px 2px 4px">Revisar y subir</div>
     <p class="note" style="margin:0 2px 14px">Estos cambios están guardados en tu teléfono, todavía NO están en tu página.
     Revísalos: puedes quitar los que no quieras y subir el resto cuando tengas conexión.</p>
     <div id="revList"></div>
@@ -247,11 +292,11 @@
 
   <!-- HISTORIAL -->
   <section id="viewHist" hidden>
-    <div style="font-size:17px; font-weight:800; margin:6px 2px 4px">Historial de cambios</div>
+    <div style="font-size:17px; font-weight:700; margin:6px 2px 4px">Historial de cambios</div>
     <p class="note" style="margin:0 2px 14px">Cambios que ya subiste desde este panel. Con <b>Revertir</b> deshaces un cambio
     puntual: se crea el cambio contrario y queda en tu borrador, para que lo revises antes de subirlo.</p>
     <div id="histList"></div>
-    <div style="font-size:17px; font-weight:800; margin:20px 2px 4px">Restaurar a un punto</div>
+    <div style="font-size:17px; font-weight:700; margin:20px 2px 4px">Restaurar a un punto</div>
     <p class="note" style="margin:0 2px 14px">Deja tu página <b>exactamente</b> como estaba en un momento pasado
     (según el historial de GitHub). Lo que se haya cambiado después se deshace, pero nada se borra del historial:
     la restauración queda registrada como un cambio nuevo.</p>
@@ -261,12 +306,22 @@
   </section>
 </main>
 
+<div id="modalBk" hidden>
+  <div class="modalCard">
+    <div class="modalTxt" id="modalTxt"></div>
+    <div class="modalBtns">
+      <button class="mbtn si" id="modalSi" type="button">Sí</button>
+      <button class="mbtn no" id="modalNo" type="button">No</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
 "use strict";
 /* ════════════════════════════════════════════════════════════════
-   Mi Tienda — Panel Beta v0.0.5
+   Mi Tienda — Panel Beta v0.0.6
    Todo guardado se acumula primero en "Borrador" (local).
    Nada sube a GitHub hasta que el usuario lo revisa y lo sube.
    ════════════════════════════════════════════════════════════════ */
@@ -930,6 +985,23 @@ function toast(msg, kind){
   const t = $('#toast'); t.textContent = msg; t.className = 'show ' + (kind || '');
   clearTimeout(t._h); t._h = setTimeout(() => t.className = '', 3600);
 }
+/* Modal de confirmación propio (v0.0.6): nada se elimina sin preguntar,
+   y el botón "No" es el que más resalta, a propósito. */
+let modalCb = null;
+function confirmar(msg, cb){
+  $('#modalTxt').textContent = msg;
+  modalCb = cb;
+  $('#modalBk').hidden = false;
+}
+$('#modalSi').onclick = () => {
+  $('#modalBk').hidden = true;
+  const cb = modalCb; modalCb = null;
+  if (cb) cb();
+};
+$('#modalNo').onclick = () => { $('#modalBk').hidden = true; modalCb = null; };
+$('#modalBk').addEventListener('click', e => {
+  if (e.target === e.currentTarget){ e.currentTarget.hidden = true; modalCb = null; }
+});
 function show(view){
   ['viewCfg','viewSites','viewList','viewEdit','viewNew','viewReview','viewHist'].forEach(v => $('#' + v).hidden = v !== view);
   window.scrollTo(0, 0);
@@ -1130,8 +1202,13 @@ function renderFlavs(){
     renderFlavs();
   });
   document.querySelectorAll('[data-flavdel]').forEach(b => b.onclick = () => {
-    editFlavs.splice(+b.dataset.flavdel, 1);
-    renderFlavs();
+    const ix = +b.dataset.flavdel;
+    const s = editFlavs[ix];
+    if (!s) return;
+    confirmar('¿Seguro que quieres eliminar este sabor?\n' + s.nombre, () => {
+      editFlavs.splice(ix, 1);
+      renderFlavs();
+    });
   });
 }
 function abrirEditor(id){
@@ -1204,18 +1281,19 @@ function guardarEditor(){
 
 function eliminarProducto(){
   const item = editando, p = item.data;
-  if (!confirm('¿Eliminar "' + p.nombre + '" de tu página? El cambio queda en tu lista por subir y ahí lo puedes descartar.')) return;
-  if (item.esNuevo || p.id < 0){
-    const cola = leerCola();
-    guardarCola(cola.filter(o => !(o.tipo === 'nuevo' && o.tempId === p.id)));
-    toast('Producto nuevo descartado', 'ok');
-  } else {
-    /* los cambios pendientes de este producto ya no aplican: se descartan */
-    guardarCola(leerCola().filter(o => o.id !== p.id));
-    encolar(opEliminar(item.file, p));
-    toast('✔ Eliminación en tu lista por subir', 'ok');
-  }
-  cargar(); show('viewList');
+  confirmar('¿Eliminar "' + p.nombre + '" de tu página?\nEl cambio queda en tu lista por subir y ahí lo puedes descartar.', () => {
+    if (item.esNuevo || p.id < 0){
+      const cola = leerCola();
+      guardarCola(cola.filter(o => !(o.tipo === 'nuevo' && o.tempId === p.id)));
+      toast('Producto nuevo descartado', 'ok');
+    } else {
+      /* los cambios pendientes de este producto ya no aplican: se descartan */
+      guardarCola(leerCola().filter(o => o.id !== p.id));
+      encolar(opEliminar(item.file, p));
+      toast('✔ Eliminación en tu lista por subir', 'ok');
+    }
+    cargar(); show('viewList');
+  });
 }
 
 /* ---------- producto nuevo ---------- */
@@ -1449,17 +1527,25 @@ window.restaurarPunto = async ix => {
 
 /* ---------- sitios: elegir, agregar, eliminar ---------- */
 function renderSitios(){
-  $('#sitesList').innerHTML = sitios.map(s => `
+  $('#sitesList').innerHTML = sitios.map(s => {
+    if (s.id === sitioActivoId) return `
+    <div class="revitem sitecard" role="button" title="Ver los productos de esta página" onclick="irAProductos()">
+      <div class="rs">${s.nombre}
+        <div class="rt">${s.owner}/${s.repo} · <b>editando esta</b> · toca para ver tus productos</div>
+      </div>
+      <span class="badge new">ACTIVA</span>
+    </div>`;
+    return `
     <div class="revitem">
       <div class="rs">${s.nombre}
-        <div class="rt">${s.owner}/${s.repo}${s.id === sitioActivoId ? ' · <b>editando esta</b>' : ''}</div>
+        <div class="rt">${s.owner}/${s.repo}</div>
       </div>
-      ${s.id === sitioActivoId
-        ? '<span class="badge new">ACTIVA</span>'
-        : '<button class="ebtn" type="button" onclick="entrarSitio(\'' + s.id + '\')">Entrar</button>' +
-          (sitios.length > 1 ? '<button class="delx" type="button" onclick="borrarSitio(\'' + s.id + '\')">Eliminar</button>' : '')}
-    </div>`).join('');
+      <button class="ebtn" type="button" onclick="entrarSitio('${s.id}')">Entrar</button>
+      ${sitios.length > 1 ? '<button class="delx" type="button" onclick="borrarSitio(\'' + s.id + '\')">Eliminar</button>' : ''}
+    </div>`;
+  }).join('');
 }
+window.irAProductos = () => show('viewList');
 window.entrarSitio = id => {
   if (activarSitio(id)) location.reload();
 };
@@ -1476,13 +1562,38 @@ window.borrarSitio = id => {
   renderSitios();
   toast('Sitio eliminado de tu lista');
 };
-function prepararCfg(){
+/* Configuración con candado (v0.0.6): el bloque del sitio activo se ve
+   bloqueado — campos deshabilitados, token siempre enmascarado (••••) y
+   una capa encima que lo hace intocable — y solo se edita tras tocar
+   "Editar". Si el sitio aún no tiene token (primera vez), se entra
+   directo a editar para poder pegarlo. */
+let cfgEditando = false;
+function pintarCfg(){
   const s = sitioActivo();
   if (!s) return;
+  const bloqueado = !cfgEditando;
   $('#cfgNombre').value = s.nombre || '';
-  $('#cfgToken').value = s.token || '';
   $('#cfgOwner').value = s.owner || '';
   $('#cfgRepo').value = s.repo || '';
+  const tk = $('#cfgToken');
+  if (cfgEditando){
+    tk.value = '';
+    tk.placeholder = 'Déjalo vacío para mantener tu token actual';
+  } else {
+    tk.value = s.token ? '••••••••••••' : '';
+    tk.placeholder = 'github_pat_...';
+  }
+  for (const id of ['cfgNombre', 'cfgToken', 'cfgOwner', 'cfgRepo'])
+    $('#' + id).disabled = bloqueado;
+  $('#cfgCampos').classList.toggle('locked', bloqueado);
+  $('#cfgLockIco').textContent = bloqueado ? '🔒' : '🔓';
+  $('#btnEditCfg').hidden = !bloqueado;
+  $('#btnSaveCfg').hidden = bloqueado;
+  $('#btnBackCfg').hidden = bloqueado;
+}
+function prepararCfg(){
+  cfgEditando = !(sitioActivo() && sitioActivo().token);
+  pintarCfg();
 }
 
 /* ---------- eventos ---------- */
@@ -1568,11 +1679,13 @@ $('#btnAddSite').onclick = () => {
   location.reload();
 };
 $('#btnCfg').onclick = () => { prepararCfg(); show('viewCfg'); };
-$('#btnBackCfg').onclick = () => (cfg && cfg.token) ? show('viewList') : show('viewCfg');
+$('#btnEditCfg').onclick = () => { cfgEditando = true; pintarCfg(); };
+$('#btnBackCfg').onclick = () => { cfgEditando = false; pintarCfg(); };
 $('#btnSaveCfg').onclick = () => {
   const s = sitioActivo();
   if (!s){ toast('No hay sitio activo', 'err'); return; }
-  const token = $('#cfgToken').value.trim();
+  /* token vacío en el campo = conservar el token guardado; con texto = reemplazarlo */
+  const token = $('#cfgToken').value.trim() || s.token || '';
   const owner = $('#cfgOwner').value.trim(), repo = $('#cfgRepo').value.trim();
   const nombre = limpio($('#cfgNombre').value);
   if (!token){ toast('Pega tu token primero', 'err'); return; }
@@ -1583,6 +1696,13 @@ $('#btnSaveCfg').onclick = () => {
   /* espejo de compatibilidad: la config suelta refleja el sitio activo */
   store.set('tienda_cfg', JSON.stringify({ token, owner, repo }));
   location.reload();
+};
+$('#accAddHead').onclick = () => {
+  const acc = $('#accAddSite'), body = $('#accAddBody');
+  const abre = !acc.classList.contains('open');
+  acc.classList.toggle('open', abre);
+  $('#accAddHead').setAttribute('aria-expanded', abre ? 'true' : 'false');
+  body.style.maxHeight = abre ? body.scrollHeight + 'px' : '0px';
 };
 window.addEventListener('online', () => {
   toast('Volvió tu conexión 📶 Tu borrador sigue guardado: revísalo y súbelo.');
