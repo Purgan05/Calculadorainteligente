@@ -1,82 +1,2592 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Inteligente - ElectroLab</title>
-  <link rel="stylesheet" href="estilos.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Waka Vapes — Mayorista de vapes y wax. Envíos a todo México.">
+    <meta name="theme-color" content="#1112FA">
+    <meta name="color-scheme" content="light">
+    <title>Waka Vapes | Mayoristas Vapes</title>
+    <link rel="icon" type="image/webp" href="img/iconos/wakavapes_icono.webp">
+    <link rel="apple-touch-icon" href="img/iconos/wakavapes_icono.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
-  <footer style="text-align:center; font-size:12px; color:#94a3b8; opacity:0.8; margin:30px 0 10px; line-height:1.6;">
-  Hecho por Daira Yesenia Juárez Tapia<br>
-  Docente: Guillermina<br>
-  Materia: Programación Estructurada<br>
-  Tecnológico Nacional de México, campus Minatitlán
-</footer>
 <body>
-  <main class="contenedor">
-    <h1>ELECTROLAB</h1>
-    <p class="subtitulo">Calculadora Inteligente</p>
+    <!-- Iconos SVG locales (sin dependencia de CDN) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M2.5 3.5h2l2.6 11.7a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></symbol>
+            <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5"/><path d="M5.8 9.8V20h12.4V9.8"/><path d="M9.7 20v-5h4.6v5"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.7-4.7"/></symbol>
+            <symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.7-4.7"/><path d="M11 8.2v5.6M8.2 11h5.6"/></symbol>
+            <symbol id="i-zoom-out" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.7-4.7"/><path d="M8.2 11h5.6"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+            <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+            <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9.5 7V4.8A.8.8 0 0 1 10.3 4h3.4a.8.8 0 0 1 .8.8V7"/><path d="M6.5 7l1 13h9l1-13"/><path d="M10.2 11v5.5M13.8 11v5.5"/></symbol>
+            <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4ZM12.1 21.8h0a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6Zm0-21.5a11.8 11.8 0 0 0-10 18L.6 23.4l5.4-1.4A11.8 11.8 0 1 0 12.1.3Z"/></symbol>
+            <symbol id="i-caret-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+            <symbol id="i-caret-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+            <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M5.8 11.3 12 5.1l6.2 6.2"/></symbol>
+            <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9"/></symbol>
+            <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="m8.6 12.3 2.3 2.3 4.5-5"/></symbol>
+            <symbol id="i-warning" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.6V13"/><path d="M12 16.4h.01"/></symbol>
+            <symbol id="i-envelope" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.8 7.2 8.2 5.8 8.2-5.8"/></symbol>
+            <symbol id="i-package" viewBox="0 0 24 24"><path d="M12 3 4.2 7v10L12 21l7.8-4V7L12 3Z"/><path d="M4.2 7 12 11l7.8-4"/><path d="M12 11v10"/></symbol>
+            <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.2h10.7V16H2.8z"/><path d="M13.5 10h3.9l3 3.1V16h-6.9"/><circle cx="6.6" cy="17.8" r="1.7"/><circle cx="17.2" cy="17.8" r="1.7"/></symbol>
+            <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5.2 5.7v5.4c0 4.5 2.9 7.5 6.8 9.2 3.9-1.7 6.8-4.7 6.8-9.2V5.7L12 3Z"/><path d="m9.1 11.7 2.1 2.1 3.7-4.2"/></symbol>
+        </defs>
+    </svg>
 
-    <section class="tarjeta">
-      <h2>1. Ley de Ohm</h2>
-      <label>¿Qué quieres calcular?
-        <select id="ohm-tipo">
-          <option value="voltaje">Voltaje (V = I × R)</option>
-          <option value="corriente">Corriente (I = V / R)</option>
-          <option value="resistencia">Resistencia (R = V / I)</option>
-        </select>
-      </label>
-      <label>Valor 1: <input type="number" id="ohm-valor1" step="any" placeholder="Ej. 2.5"></label>
-      <label>Valor 2: <input type="number" id="ohm-valor2" step="any" placeholder="Ej. 100"></label>
-      <p class="ayuda" id="ohm-ayuda">Valor 1 = Corriente (A) · Valor 2 = Resistencia (ohm)</p>
-      <button onclick="calcularOhm()">Calcular Ohm</button>
+
+
+    <!-- =========================================
+         0. COMPONENTES FLOTANTES
+         ========================================= -->
+    
+    <!-- Botón Volver Arriba -->
+    <button id="btn-back-to-top" class="btn-floating-top" onclick="irArriba()" title="Subir" aria-label="Volver arriba">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-up"></use></svg>
+    </button>
+
+    <!-- Notificación Toast
+         USABLE: Cambia el texto por defecto si quieres, pero muestra mensajes
+         dinámicos con la función `mostrarToast(mensaje)` en JS. Se oculta por
+         defecto y usa la clase `show` para mostrarse. -->
+    <div id="toast-notification" class="toast" role="status" aria-live="polite" style="display:none;">
+        <div class="toast-content">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg>
+            <span id="toast-message">Acción realizada correctamente</span>
+        </div>
+    </div>
+
+    <!-- Confirmación de éxito (alerta animada con flecha verde) -->
+    <div id="success-alert" class="success-alert" aria-hidden="true">
+        <div class="success-card">
+            <div class="success-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"></use></svg></div>
+            <div class="success-text" id="success-text">Agregado exitosamente</div>
+        </div>
+    </div>
+
+    <!-- Alerta Personalizada (CORREGIDA: Oculta por defecto) -->
+    <div id="custom-alert" class="custom-alert-overlay" style="display: none;">
+        <div class="custom-alert-box">
+            <div class="alert-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-warning"></use></svg></div>
+            <h3 id="alert-title">Atención</h3>
+            <p id="alert-message">Mensaje...</p>
+            <button class="btn-alert" onclick="cerrarAlerta()">ENTENDIDO</button>
+        </div>
+    </div>
+
+    <!-- =========================================
+         1-2. ENCABEZADO: TICKER + NAVBAR
+         ========================================= -->
+    <header class="site-header">
+    <div class="top-ticker">
+        <div class="ticker-wrapper">
+            <button class="ticker-control" onclick="cambiarMensaje(-1)" aria-label="Mensaje anterior"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-caret-left"></use></svg></button>
+            <div class="ticker-text" id="ticker-display" onclick="toggleTickerPause()"></div>
+            <button class="ticker-control" onclick="cambiarMensaje(1)" aria-label="Siguiente mensaje"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-caret-right"></use></svg></button>
+        </div>
+    </div>
+
+    <nav aria-label="Navegación principal">
+        <div class="nav-content">
+            <button class="brand-block" onclick="irAlInicio()" aria-label="Waka Vapes - Inicio">
+                <img src="img/iconos/wakalogo.webp" alt="Waka Vapes" class="brand-logo-mini">
+                <span class="brand-name">WAKA VAPES</span>
+            </button>
+            <div class="nav-links">
+                <button class="nav-link" onclick="irAlInicio()">Inicio</button>
+                <button class="nav-link" onclick="mostrarCatalogoCompleto()">Vape</button>
+                <button class="nav-link" onclick="mostrarCatalogoWax()">Wax</button>
+                <button class="nav-link" onclick="cargarTodo()">Todo</button>
+            </div>
+            <div class="buscador-container">
+                <div class="input-wrapper">
+                    <input type="text" id="input-busqueda" placeholder="Buscar productos..." oninput="debounceBusqueda()" onkeypress="verificarEnter(event)" autocomplete="off" aria-label="Buscar productos">
+                    <svg class="ic icono-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                </div>
+                <div id="resultados-busqueda" class="lista-resultados"></div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn-icon-nav" id="btn-carrito" onclick="abrirCarrito()" aria-label="Ver carrito de pedido">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
+                    <span id="carrito-count" class="badge-count">0</span>
+                </button>
+                <button class="btn-inicio" onclick="irAlInicio()" aria-label="Ir al inicio"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-house"></use></svg></button>
+            </div>
+        </div>
+    </nav>
+    </header>
+
+    <main>
+    <!-- =========================================
+         3. PANTALLA PRINCIPAL (PORTADAS)
+         ========================================= -->
+    <section id="seccion-categorias" class="pantalla-activa">
+        <div class="landing-container">
+            <!-- Hero editorial -->
+            <div class="landing-header">
+                <div class="hero-text">
+                    <span class="hero-eyebrow">Tienda en línea — Mayoreo</span>
+                    <h1 class="landing-titulo">WAKA<br><span class="titulo-outline">VAPES</span></h1>
+                    <p class="landing-slogan">Calidad &amp; precios bajos</p>
+                    <div class="hero-actions">
+                        <button class="btn-hero-primary" onclick="mostrarCatalogoCompleto()">Comprar ahora</button>
+                        <button class="btn-hero-ghost" onclick="document.getElementById('categorias-head').scrollIntoView({behavior:'smooth'})">Ver categorías ↓</button>
+                    </div>
+                </div>
+                <div class="hero-logo-frame">
+                    <img src="img/iconos/wakalogo.webp" alt="Logo Waka Vapes" class="landing-logo" fetchpriority="high" decoding="async">
+                </div>
+            </div>
+
+            <!-- Barra de confianza B2B: refuerza los factores clave de decisión de un mayorista -->
+            <div class="trust-bar" role="list" aria-label="Ventajas de comprar al mayoreo">
+                <span class="trust-bar__item" role="listitem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-package"></use></svg> Precios de mayoreo</span>
+                <span class="trust-bar__item" role="listitem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-truck"></use></svg> Envíos a todo México</span>
+                <span class="trust-bar__item" role="listitem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg> Productos oficiales</span>
+                <span class="trust-bar__item" role="listitem"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg> Atención directa</span>
+            </div>
+
+            <div class="section-head" id="categorias-head">
+                <h2>Categorías</h2>
+                <span class="section-head-line"></span>
+            </div>
+
+            <!-- Tarjetas de categorías -->
+            <div class="landing-grid" id="contenedor-categorias-dinamico">
+                <!-- Tarjeta VAPES -->
+                <div class="landing-card" onclick="mostrarCatalogoCompleto()" role="button" tabindex="0" aria-label="Ver catálogo de vapes al mayoreo" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarCatalogoCompleto();}">
+                    <div class="landing-card-image">
+                        <img src="img/vapes/portada_vapes.jpg" alt="Catálogo de vapes desechables al mayoreo" loading="lazy" decoding="async">
+                        <div class="landing-card-overlay"></div>
+                    </div>
+                    <div class="landing-card-content">
+                        <h3>¡VAPES<br>MAYOREO!</h3>
+                        <span class="landing-card-arrow">→</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta WAX -->
+                <div class="landing-card" onclick="mostrarCatalogoWax()" role="button" tabindex="0" aria-label="Ver catálogo de wax al mayoreo" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();mostrarCatalogoWax();}">
+                    <div class="landing-card-image">
+                        <img src="img/wax/portada_wax.jpeg" alt="Catálogo de concentrados wax al mayoreo" loading="lazy" decoding="async">
+                        <div class="landing-card-overlay"></div>
+                    </div>
+                    <div class="landing-card-content">
+                        <h3>¡WAX<br>MAYOREO!</h3>
+                        <span class="landing-card-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- =========================================
+             SECCIÓN PROMOCIONAL ESTILO AZLEON
+             ========================================= -->
+        <div class="promo-section">
+            <!-- Bloque VAPES -->
+            <article class="promo-block">
+                <div class="promo-image">
+                    <img src="img/vapes/portada_vapes.jpg" alt="Vapes desechables disponibles al mayoreo" loading="lazy" decoding="async">
+                </div>
+                <div class="promo-content">
+                    <span class="badge-mayoreo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-package"></use></svg> Precio mayoreo</span>
+                    <h2>¡VAPES!</h2>
+                    <h3>¿Por qué elegirnos?</h3>
+                    <p>Manejamos productos oficiales, y los mejores precios de vapes en todo mexico, somos mayoristas de vapes confiables.</p>
+                    <p>Vapes baratos, entra y disfruta de nuestro catálago con precios accesibles.</p>
+                    <p>Te ayudamos a que emprendas tu negocio con bajo presupuesto.</p>
+                    <p class="promo-highlight">"Manejamos los mejores precios en mayoreo, entregas seguras hasta la puerta de tu casa"</p>
+                    <button class="promo-btn" onclick="mostrarCatalogoCompleto()">VER CATÁLOGO VAPES</button>
+                </div>
+            </article>
+
+            <!-- Bloque WAX -->
+            <article class="promo-block promo-block-reverse">
+                <div class="promo-image">
+                    <img src="img/wax/portada_wax.jpeg" alt="Concentrados wax disponibles para cotización al mayoreo" loading="lazy" decoding="async">
+                </div>
+                <div class="promo-content">
+                    <span class="badge-mayoreo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-package"></use></svg> Cotización mayoreo</span>
+                    <h2>¡PRODUCTOS WAX!</h2>
+                    <h3>Variedad de wax</h3>
+                    <p>Manejamos mieles importadas, puedes preguntar y cotizar por nuestros productos en privado.</p>
+                    <p>Queremos darte lo mejor para ti y los mejores precios, ¡cotiza ya!.</p>
+                    <button class="promo-btn" onclick="mostrarCatalogoWax()">VER CATÁLOGO WAX</button>
+                </div>
+            </article>
+        </div>
     </section>
 
-    <section class="tarjeta">
-      <h2>2. Potencia eléctrica</h2>
-      <label>Voltaje (V): <input type="number" id="pot-voltaje" step="any"></label>
-      <label>Corriente (A): <input type="number" id="pot-corriente" step="any"></label>
-      <button onclick="calcularPotencia()">Calcular Potencia (P = V × I)</button>
+    <!-- =========================================
+         4. PANTALLA GRID (PRODUCTOS)
+         ========================================= -->
+    <section id="seccion-grid" class="pantalla-oculta">
+        <div class="grid-header-spacer"></div>
+        <div class="grid-productos" id="grid-productos"></div>
+        <div class="espacio-final"></div>
     </section>
+    </main>
 
-    <section class="tarjeta">
-      <h2>3. Análisis de señales</h2>
-      <label>Tipo:
-        <select id="senal-tipo">
-          <option value="frecuencia">Frecuencia (f = 1 / T)</option>
-          <option value="periodo">Periodo (T = 1 / f)</option>
-        </select>
-      </label>
-      <label>Valor: <input type="number" id="senal-valor" step="any"></label>
-      <button onclick="calcularSenal()">Calcular Señal</button>
-    </section>
+    <!-- =========================================
+         5. MODAL DE PEDIDO
+         ========================================= -->
+    <div id="modal-pedido" class="modal">
+        <div class="modal-content">
+            <button class="cerrar-modal" onclick="cerrarModal()" aria-label="Cerrar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+            <div class="modal-body">
+                <div class="producto-header">
+                    <div class="producto-imagen-grande" onclick="abrirVisor()" title="Ampliar imagen" role="button" tabindex="0" aria-label="Ampliar imagen del producto">
+                        <img id="modal-img" src="img/iconos/wakalogo.webp" alt="Producto" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'">
+                        <span class="btn-zoom-modal" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><use href="#i-zoom-in"></use></svg> Ampliar</span>
+                    </div>
+                    <div class="producto-info-base">
+                        <h2 id="modal-titulo-producto">Nombre</h2>
+                        <p id="modal-modelo-producto" class="modelo-texto">Modelo</p>
+                            <p id="modal-puffs-formateado" class="modelo-texto modelo-puffs"></p>
+                        <div class="precio-container">
+                             <div id="contenedor-precio-modal"></div>
+                             <span class="stock-badge"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg> Disponible</span>
+                        </div>
+                    </div>
+                </div>
+                <hr class="separador-modal">
+                <div class="formulario-pedido">
+                    <div class="grupo-input">
+                        <label id="titulo-variantes">Opción:</label>
+                        <div id="contenedor-variantes"></div>
+                        <input type="hidden" id="variante-seleccionada-valor">
+                    </div>
+                    <div class="fila-controles">
+                        <div class="control-cantidad-wrapper">
+                            <label>Cantidad</label>
+                            <div class="control-cantidad">
+                                <button class="btn-cant" type="button" onclick="cambiarCantidad(-1)" aria-label="Disminuir cantidad"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                                <input type="text" inputmode="numeric" pattern="[0-9]*" id="cantidad-seleccionada" value="1" onfocus="this.select()" oninput="limpiarYValidarCantidad()" onblur="validarCantidadModal()" placeholder="1" autocomplete="off">
+                                <button class="btn-cant" type="button" onclick="cambiarCantidad(1)" aria-label="Aumentar cantidad"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                            </div>
+                        </div>
+                        <div class="metodo-pago-wrapper">
+                            <label>Pago</label>
+                            <div class="toggle-pago">
+                                <input type="radio" name="pago" id="pago-transf" value="Transferencia" checked>
+                                <label for="pago-transf">Transf.</label>
+                                <input type="radio" name="pago" id="pago-efectivo" value="Efectivo">
+                                <label for="pago-efectivo">Efectivo</label>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Orden de posición (editable sólo en código) -->
+                    <div class="footer-compra-sticky">
+                        <div class="total-final">
+                            <span>Total Estimado:</span>
+                            <span id="total-precio">$0</span>
+                        </div>
+                        <div class="acciones-modal">
+                            <button id="btn-agregar-carrito-modal" class="boton-pedir" onclick="handleCarritoToggle();" title="Agregar al carrito">
+                                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg> Agregar al carrito
+                            </button>
+                            <button id="btn-whatsapp-modal" class="boton-whatsapp-modal" onclick="enviarWhatsapp();">
+                                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg><span>Comprar ya</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="advertencia-pago">Todo precio será verificado por producto</div>
+                    <div class="modal-trust">
+                        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-shield"></use></svg> Productos oficiales</span>
+                        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-truck"></use></svg> Envíos a todo México</span>
+                        <span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg> Atención directa</span>
+                    </div>
+                </div>
+                <div class="seccion-recomendados">
+                    <div class="header-recomendados">
+                        <h3>También te podría interesar</h3>
+                        <div class="controles-scroll">
+                            <button onclick="scrollRecomendados(-1)" aria-label="Anterior"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-caret-left"></use></svg></button>
+                            <button onclick="scrollRecomendados(1)" aria-label="Siguiente"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-caret-right"></use></svg></button>
+                        </div>
+                    </div>
+                    <div class="grid-recomendados-wrapper">
+                        <div class="grid-recomendados" id="grid-recomendados"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <section class="tarjeta">
-      <h2>4. Conversión de unidades</h2>
-      <label>Conversión:
-        <select id="conv-tipo">
-          <option value="v-mv">Voltios a milivoltios</option>
-          <option value="a-ma">Amperios a miliamperios</option>
-          <option value="khz-hz">Kilohertz a hertz</option>
-          <option value="us-s">Microsegundos a segundos</option>
-        </select>
-      </label>
-      <label>Valor: <input type="number" id="conv-valor" step="any"></label>
-      <button onclick="calcularConversion()">Convertir</button>
-    </section>
+    <!-- =========================================
+         5b. VISOR DE ZOOM (foto del producto a pantalla completa)
+         Se abre desde la foto del modal: rueda del mouse, pellizco,
+         arrastre, doble clic y botones +/− para leer los sabores
+         impresos en la caja sin recortar la imagen.
+         ========================================= -->
+    <div id="visor-zoom" class="visor-zoom" style="display:none;" role="dialog" aria-modal="true" aria-label="Imagen del producto ampliada">
+        <div class="visor-topbar">
+            <span id="visor-nombre" class="visor-nombre"></span>
+            <button class="visor-cerrar" onclick="cerrarVisor()" aria-label="Cerrar vista ampliada"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+        </div>
+        <div class="visor-escenario" id="visor-escenario">
+            <img id="visor-img" src="img/iconos/wakalogo.webp" alt="" draggable="false">
+        </div>
+        <div class="visor-barra">
+            <p class="visor-ayuda">Tú eliges el zoom: botones, deslizador, rueda o pellizco · Arrastra para moverte</p>
+            <div class="visor-controles">
+                <button class="visor-btn" onclick="zoomVisor(-1)" aria-label="Alejar imagen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-zoom-out"></use></svg></button>
+                <input type="range" id="visor-slider" min="1" max="5" step="0.01" value="1" aria-label="Nivel de zoom">
+                <span id="visor-nivel" class="visor-nivel" aria-live="polite">100%</span>
+                <button class="visor-btn" onclick="zoomVisor(1)" aria-label="Acercar imagen"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-zoom-in"></use></svg></button>
+                <button class="visor-btn visor-btn-reset" onclick="resetVisor()" aria-label="Restablecer zoom al 100%">1:1</button>
+            </div>
+        </div>
+    </div>
 
-    <section class="tarjeta resultado">
-      <h2>Resultado</h2>
-      <p id="resultado">Sin cálculos todavía.</p>
-    </section>
+    <!-- Botón flotante CARRITO (arriba) — abre el panel del carrito -->
+    <button id="btn-carrito-flotante" class="btn-carrito-flotante" onclick="toggleFloatingCart()" aria-label="Abrir carrito">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg>
+        <span id="whatsapp-badge" class="badge-flotante-carrito">0</span>
+    </button>
 
-    <section class="tarjeta">
-      <h2>5. Historial de la sesión</h2>
-      <ul id="historial"></ul>
-      <p id="total">Total de cálculos: 0</p>
-    </section>
-  </main>
-  <script src="logica.js"></script>
+    <!-- Botón flotante WHATSAPP (abajo) — contacto directo, sin carrito -->
+    <button id="whatsapp-floating" class="btn-whatsapp" onclick="contactarWhatsApp()" aria-label="Contactar por WhatsApp">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg>
+    </button>
+
+    <!-- Floating cart panel -->
+    <div id="floating-cart-panel" class="floating-cart-panel" style="display:none;" aria-hidden="true">
+        <div class="floating-cart-header">
+            <strong>Tu Pedido</strong>
+            <button class="cerrar-flotante" onclick="closeFloatingCart()" aria-label="Cerrar carrito"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+        </div>
+        <!-- compact floating cart header area (no inputs) -->
+        <div class="floating-cart-subtitle">
+            <div>Revisa tu pedido y confirma</div>
+        </div>
+        <div id="floating-cart-list" class="floating-cart-list"></div>
+        <div class="floating-cart-footer">
+            <div class="floating-total">Total: <span id="floating-total">$0</span></div>
+            <div class="floating-actions">
+                <button id="btn-hacer-pedido" class="btn-primary" onclick="sendWholeOrderWhatsApp()">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg>
+                    Pedir Ahora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón flotante para hacer pedido desde el carrito -->
+    <button id="btn-order-now-floating" class="btn-order-now" onclick="sendWholeOrderWhatsApp()" style="display:none;">Comprar ya</button>
+
+    <!-- Prompt de correo para factura -->
+    <div id="email-prompt" class="custom-alert-overlay" style="display:none; z-index:9999;">
+        <div class="custom-alert-box alert-box-email">
+            <div class="alert-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-envelope"></use></svg></div>
+            <h3>Correo para factura</h3>
+            <p>Escribe el correo del cliente. Se enviará la factura y copia a la tienda antes de abrir WhatsApp.</p>
+            <input type="email" id="email-prompt-input" placeholder="ejemplo@(gmail, outlook, hotmail).com" autocomplete="email" class="input-modal-texto">
+            <div class="alert-acciones">
+                <button class="btn-alert btn-alert-secundario" onclick="cerrarPromptCorreo()">Cancelar</button>
+                <button class="btn-alert" onclick="confirmarPromptCorreo()">Continuar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-logo">WAKA VAPES</p>
+        <p class="footer-tagline">Mayoristas de vapes y wax · Envíos a todo México</p>
+        <p class="copyright">© 2025 Waka Vapes - Todos los derechos reservados</p>
+    </footer>
+
+    
+    <script src="vapes.js"></script>
+    <script src="wax.js"></script>
+    <script>
+        if (typeof listaProductosWax !== 'undefined') {
+            listaProductosWax.forEach(p => listaProductos.push(p));
+        }
+    </script>
+<script>
+        const formatearDinero = (cantidad) => {
+            return new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(cantidad);
+        };
+
+        // Un producto es "cotizar" si es wax y su interruptor cotizar NO es false.
+        // (en wax.js: cotizar: true = COTIZAR PRECIO, cotizar: false = se vende al precio)
+        const esCotizar = (p) => !!p && p.categoria === 'wax' && p.cotizar !== false;
+
+        // ── SABORES POR WHATSAPP (v8) ─────────────────────────────────────
+        // Un producto es «sabores por WhatsApp» si su ÚNICO sabor es el texto
+        // «Escoge tus sabores por WhatsApp»: no hay sabor que elegir en la página.
+        // En el modal se muestra una nota informativa (no un chip), el producto
+        // se agrega/compra sin alerta de selección y su variante queda vacía,
+        // así que no se imprime línea de sabor en el carrito ni en WhatsApp.
+        const esSaborWhatsApp = (s) => !!s && /whatsapp/i.test(s.nombre || '');
+        const saboresRealesDe = (p) => (p && Array.isArray(p.sabores)) ? p.sabores.filter(s => !esSaborWhatsApp(s)) : [];
+        const esProductoSaboresWhatsApp = (p) => !!p && Array.isArray(p.sabores) && p.sabores.length > 0 && saboresRealesDe(p).length === 0;
+        // Variante que sí se muestra/imprime: '' si está vacía o si es el pseudo-sabor de WhatsApp
+        const varianteVisible = (v) => (v && !/whatsapp/i.test(v)) ? v : '';
+        // Variante efectiva del producto abierto en el modal
+        function varianteModalActual() {
+            if (!productoActual) return '';
+            if (esProductoSaboresWhatsApp(productoActual)) return '';
+            const inputManual = document.getElementById('input-variante-manual');
+            if (inputManual && inputManual.value) return inputManual.value;
+            const hv = document.getElementById('variante-seleccionada-valor');
+            if (hv && hv.value) return hv.value;
+            const reales = saboresRealesDe(productoActual);
+            if (reales.length === 1) return reales[0].nombre;
+            return 'Estándar';
+        }
+        // Solo se exige elegir sabor cuando hay 2 o más sabores reales
+        function modalRequiereSabor() {
+            return !!productoActual && saboresRealesDe(productoActual).length > 1;
+        }
+
+        // TICKER: mensajes y tiempo de rotación (necesarios para iniciarTicker)
+        const MENSAJES_TICKER = [
+            'Los precios mas bajos del mercado',
+            'Precios de remate ',
+            '⚡ Aprovecha ya, compra ahora ⚡',
+            'Pedidos al <span class="ticker-phone">+52 56 3167 6303</span> 📞',
+            ' Waka Vapes 👑',
+            ' 🚚 ENVIOS POR DHL A SOLO $400'
+        ];
+        const TIEMPO_ROTACION = 4000; // ms
+
+        // ============================================================
+        // AJUSTES RÁPIDOS (EDITA AQUÍ PARA ACTIVAR/DESACTIVAR)
+        // - mostrarCTAPublicidad: botón "Click aquí" en la tarjeta de publicidad
+        // - pausarVideosFueraDeVista: usa IntersectionObserver para pausar el video si no se ve
+        // - mostrarBackToTop: muestra el botón flotante para volver arriba
+        // ============================================================
+        const AJUSTES_RAPIDOS = {
+            mostrarCTAPublicidad: true,
+            pausarVideosFueraDeVista: true,
+            mostrarBackToTop: true
+        };
+
+        // Endpoint de correo (Apps Script) y copia a tienda
+        const WHATSAPP_PHONE = '5215631676303';
+        const EMAIL_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyJJYKVVlv34boAX_e--sLTOkRIOJAKNcpZLJuero8t9CsHQF1pK-pLZ9FnkCrnJh6s/exec';
+        const EMAIL_CC = 'josuearriaga98@gmail.com'; // Copia para la tienda
+        const EMAIL_COOLDOWN_MS = 30000; // 30s entre envíos
+        let _emailCooldownUntil = 0;
+        let _pendingAction = null; // 'carrito' o 'modal'
+
+        // =================================================================
+        // === ZONAS SEGUROS PARA EDITAR ===
+        // - CONFIG_SECCIONES: tarjetas de portada (títulos, subtítulos, imágenes)
+        // - MENSAJES_TICKER: líneas que aparecen en el ticker superior
+        // - listaProductos: catálogo de productos (nombre, precio, imagen, variantes)
+        // - Teléfono WhatsApp: modificar la variable `telefono` dentro de
+        //   `enviarWhatsapp()` y `sendWholeOrderWhatsApp()` cuando sea necesario.
+        // =================================================================
+        const CONFIG_SECCIONES = [
+            {
+                id: 'vapes',
+                titulo: 'Catálogo Waka Vapes',
+                subtitulo: 'Todas nuestras variedades disponibles',
+                img: 'img/vapes/portada_vapes.jpg',
+                disponible: true,
+                visible: true,
+                orden: 1
+            },
+            {
+                id: 'wax',
+                titulo: 'Catálogo Wax',
+                subtitulo: 'Los mejores concentrados',
+                img: 'img/wax/portada_wax.jpeg',
+                disponible: true,
+                visible: true,
+                orden: 2
+            }
+        ];
+
+        // listaProductos se carga desde vapes.js (archivo externo)
+        // Para editar productos, modifica el archivo: vapes.js
+
+        let productoActual = null;
+        let carrito = JSON.parse(localStorage.getItem('vp_carrito')) || [];
+        let mensajeIndex = 0;
+        let tickerInterval;
+
+        // Cargar carrito del localStorage y renderizar
+        function cargarCarritoDelStorage() {
+            const stored = localStorage.getItem('vp_carrito');
+            if (stored) {
+                try {
+                    let carritoGuardado = JSON.parse(stored);
+                    
+                    // Validar y completar datos de cada item del carrito
+                    carrito = carritoGuardado.map(item => {
+                        // Buscar el producto original para asegurar datos completos
+                        const productoOriginal = listaProductos.find(p => p.id === item.id);
+                        
+                        if (productoOriginal) {
+                            return {
+                                id: item.id,
+                                cantidad: item.cantidad || 1,
+                                variante: (typeof item.variante === 'string' ? item.variante : 'Estándar'),
+                                nombre: item.nombre || productoOriginal.nombre,
+                                precio: item.precio || productoOriginal.precio,
+                                img: item.img || productoOriginal.img
+                            };
+                        }
+                        // Si no se encuentra el producto, devolver el item tal cual
+                        return item;
+                    }).filter(item => {
+                        // Filtrar items que no tienen datos válidos
+                        return item && item.id && item.nombre && item.precio !== undefined;
+                    });
+                    
+                    // Normalización v8: ningún renglón conserva el pseudo-sabor de
+                    // WhatsApp como variante, y se fusionan los duplicados que eso
+                    // haya podido crear (mismo producto + misma variante = un renglón)
+                    carrito.forEach(it => { if (/whatsapp/i.test(it.variante || '')) it.variante = ''; });
+                    const fusionado = [];
+                    carrito.forEach(it => {
+                        const ex = fusionado.find(f => f.id === it.id && f.variante === it.variante);
+                        if (ex) ex.cantidad = (parseInt(ex.cantidad, 10) || 1) + (parseInt(it.cantidad, 10) || 1);
+                        else fusionado.push(it);
+                    });
+                    carrito = fusionado;
+
+                    // Guardar el carrito corregido
+                    localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                    actualizarBadgeCarrito();
+                    renderFloatingCart();
+                } catch (e) {
+                    console.log('Error cargando carrito:', e);
+                    carrito = [];
+                    localStorage.setItem('vp_carrito', '[]');
+                }
+            }
+        }
+
+        // Si la vista del carrito está abierta (seccion-grid), forzar re-render
+        function syncCarritoViewIfOpen() {
+            try {
+                const gridEl = document.getElementById('seccion-grid');
+                if (gridEl && gridEl.style.display === 'block') {
+                    // Solo actualizar si ya estamos en la vista del carrito
+                    const contenedor = document.getElementById('grid-productos');
+                    if (contenedor && contenedor.querySelector('.carrito-header-sticky')) {
+                        abrirCarrito();
+                    }
+                }
+            } catch (e) {
+                console.warn('syncCarritoViewIfOpen error', e);
+            }
+        }
+
+        function iniciarTicker() {
+            mostrarMensajeTicker(mensajeIndex);
+            tickerInterval = setInterval(() => { cambiarMensaje(1); }, TIEMPO_ROTACION);
+        }
+        
+        let tickerPausado = false;
+        
+        function toggleTickerPause() {
+            tickerPausado = !tickerPausado;
+            const display = document.getElementById('ticker-display');
+            
+            if (tickerPausado) {
+                clearInterval(tickerInterval);
+                display.style.textDecoration = 'underline';
+                display.style.cursor = 'pointer';
+            } else {
+                tickerInterval = setInterval(() => { cambiarMensaje(1); }, TIEMPO_ROTACION);
+                display.style.textDecoration = 'none';
+            }
+        }
+        
+        function mostrarMensajeTicker(index) {
+            const display = document.getElementById('ticker-display');
+            display.style.opacity = 0;
+            display.style.transform = "translateY(5px)";
+            setTimeout(() => {
+                let msg = (Array.isArray(MENSAJES_TICKER) && MENSAJES_TICKER.length) ? MENSAJES_TICKER[index] || MENSAJES_TICKER[0] : '';
+                display.innerHTML = msg;
+                display.style.opacity = 1;
+                display.style.transform = "translateY(0)";
+                
+                // Agregar event listener al teléfono si existe
+                const phoneSpan = display.querySelector('.ticker-phone');
+                if (phoneSpan) {
+                    phoneSpan.onclick = function(e) {
+                        e.stopPropagation();
+                        const numero = phoneSpan.textContent.trim().replace(/\s/g, '');
+                        window.open(`https://wa.me/52${numero}`, '_blank');
+                    };
+                }
+            }, 300);
+        }
+        function cambiarMensaje(dir) {
+            if (tickerPausado) return; // No cambiar si está pausado
+            clearInterval(tickerInterval);
+            tickerInterval = setInterval(() => { cambiarMensaje(1); }, TIEMPO_ROTACION);
+            mensajeIndex += dir;
+            if (mensajeIndex >= MENSAJES_TICKER.length) mensajeIndex = 0;
+            if (mensajeIndex < 0) mensajeIndex = MENSAJES_TICKER.length - 1;
+            mostrarMensajeTicker(mensajeIndex);
+        }
+
+        let toastTimeout = null;
+        let toastHideTimeout = null;
+        
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast-notification');
+            const msg = document.getElementById('toast-message');
+
+            // Nunca a la vez que la alerta de exito: se oculta primero
+            const successBox = document.getElementById('success-alert');
+            if (successBox) {
+                successBox.classList.remove('show');
+                successBox.setAttribute('aria-hidden','true');
+                if (typeof _successTimeout !== 'undefined' && _successTimeout) clearTimeout(_successTimeout);
+            }
+
+            // Limpiar timeouts anteriores para evitar problemas con llamadas rápidas
+            if (toastTimeout) clearTimeout(toastTimeout);
+            if (toastHideTimeout) clearTimeout(toastHideTimeout);
+            
+            msg.innerText = mensaje;
+            // Asegurar que el estilo inline no impida que la clase muestre el toast
+            toast.style.display = '';
+            toast.className = "toast show";
+            
+            // Ocultar después de 2.5s y limpiar display inline
+            toastTimeout = setTimeout(() => { 
+                toast.className = toast.className.replace("show", ""); 
+                // Espera la animación y luego oculta por completo
+                toastHideTimeout = setTimeout(() => { toast.style.display = 'none'; }, 250);
+            }, 2500);
+        }
+
+        // Prompt sencillo para capturar el correo antes de enviar la factura
+        function abrirPromptCorreo(action) {
+            _pendingAction = action || null;
+            const prompt = document.getElementById('email-prompt');
+            const input = document.getElementById('email-prompt-input');
+            if (!prompt || !input) {
+                mostrarAlertaModal('No se pudo abrir el formulario de correo.');
+                return;
+            }
+            // Cerrar el panel del carrito flotante para que no estorbe
+            const floatingPanel = document.getElementById('floating-cart-panel');
+            if (floatingPanel) {
+                floatingPanel.classList.remove('open');
+            }
+            prompt.style.display = 'flex';
+            setTimeout(() => { try { input.focus(); } catch (e) {} }, 80);
+        }
+
+        function cerrarPromptCorreo() {
+            const prompt = document.getElementById('email-prompt');
+            if (prompt) prompt.style.display = 'none';
+            _pendingAction = null;
+        }
+
+        async function confirmarPromptCorreo() {
+            const input = document.getElementById('email-prompt-input');
+            const correo = (input ? input.value : '').trim();
+
+            if (!correo || !correo.includes('@') || !correo.includes('.')) {
+                mostrarAlertaModal('Ingresa un correo válido para enviar la factura.');
+                return;
+            }
+
+            const now = Date.now();
+            if (now < _emailCooldownUntil) {
+                const wait = Math.ceil((_emailCooldownUntil - now) / 1000);
+                mostrarToast(`Espera ${wait}s para volver a enviar la factura.`);
+                return;
+            }
+
+            const action = _pendingAction;
+            cerrarPromptCorreo();
+            await procesarAccionConCorreo(correo, action);
+        }
+
+        // Muestra una confirmación visual destacada al agregar producto
+        let _successTimeout = null;
+        function mostrarConfirmacionAgregado(mensaje = 'Agregado exitosamente') {
+            try {
+                const box = document.getElementById('success-alert');
+                const txt = document.getElementById('success-text');
+                if (!box || !txt) return;
+                // Nunca a la vez que el toast: se oculta primero
+                const toastEl = document.getElementById('toast-notification');
+                if (toastEl) {
+                    if (typeof toastTimeout !== 'undefined' && toastTimeout) clearTimeout(toastTimeout);
+                    if (typeof toastHideTimeout !== 'undefined' && toastHideTimeout) clearTimeout(toastHideTimeout);
+                    toastEl.classList.remove('show');
+                    toastEl.style.display = 'none';
+                }
+                txt.innerText = mensaje;
+                box.classList.remove('show');
+                // Force reflow to restart animation
+                void box.offsetWidth;
+                box.classList.add('show');
+                box.setAttribute('aria-hidden','false');
+                // Limpiar timeout anterior
+                if (_successTimeout) clearTimeout(_successTimeout);
+                _successTimeout = setTimeout(() => {
+                    box.classList.remove('show');
+                    box.setAttribute('aria-hidden','true');
+                }, 2000);
+            } catch (e) { console.warn('mostrarConfirmacionAgregado error', e); }
+        }
+        
+        function mostrarAlertaModal(msg) {
+             document.getElementById('alert-title').innerText = "Atención";
+             document.getElementById('alert-message').innerText = msg;
+             document.getElementById('custom-alert').style.display = 'flex';
+        }
+        
+        function cerrarAlerta() {
+             document.getElementById('custom-alert').style.display = 'none';
+        }
+
+        function irArriba() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        
+        // Flotantes (WhatsApp y carrito): visibles solo cuando el hero
+        // ya salio de pantalla, para que nunca tapen titulos de seccion
+        // ni la trust-bar. En vistas sin hero (catalogos, donde
+        // la portada esta oculta) quedan visibles desde el inicio.
+        let _cachedHero = null;
+        function evaluarFlotantes() {
+            if (!_cachedHero) _cachedHero = document.querySelector('.landing-header');
+            const hero = _cachedHero;
+            let pasoHero = true;
+            if (hero) {
+                const r = hero.getBoundingClientRect();
+                pasoHero = r.height === 0 || r.bottom < window.innerHeight * 0.45;
+            }
+            document.body.classList.toggle('paso-hero', pasoHero);
+        }
+
+        // Optimizado: throttle scroll con requestAnimationFrame para mejor INP
+        let _scrollTicking = false;
+        let _cachedBackToTopBtn = null;
+
+        window.addEventListener('scroll', function() {
+            if (!_scrollTicking) {
+                requestAnimationFrame(function() {
+                    evaluarFlotantes();
+                    if (!_cachedBackToTopBtn) _cachedBackToTopBtn = document.getElementById('btn-back-to-top');
+                    const btn = _cachedBackToTopBtn;
+                    if (!AJUSTES_RAPIDOS.mostrarBackToTop) {
+                        if (btn) btn.style.display = 'none';
+                        _scrollTicking = false;
+                        return;
+                    }
+                    const scrolled = document.body.scrollTop > 300 || document.documentElement.scrollTop > 300;
+                    if (btn) btn.style.display = scrolled ? "flex" : "none";
+                    _scrollTicking = false;
+                });
+                _scrollTicking = true;
+            }
+        }, { passive: true });
+        evaluarFlotantes();
+        window.addEventListener('resize', evaluarFlotantes, { passive: true });
+        // Al cambiar de vista (inicio <-> catalogos) sin scroll, el
+        // observador re-evalua: hero oculto = flotantes visibles;
+        // hero de vuelta en pantalla = flotantes ocultos otra vez.
+        if ('IntersectionObserver' in window) {
+            const heroObsTarget = document.querySelector('.landing-header');
+            if (heroObsTarget) {
+                new IntersectionObserver(function(entries) {
+                    document.body.classList.toggle('paso-hero', !entries[0].isIntersecting);
+                }, { rootMargin: '0px 0px -55% 0px', threshold: 0 }).observe(heroObsTarget);
+            }
+        }
+
+        // Totales únicos del carrito: TODOS los indicadores (badges, total
+        // del panel y barra «Carrito (n) Total») salen de esta misma cuenta
+        // para que nunca se desincronicen. El total excluye los productos
+        // a cotizar (wax), igual que en el panel y en la vista de carrito.
+        function totalesCarrito() {
+            let unidades = 0;
+            let total = 0;
+            carrito.forEach(it => {
+                const cantidad = parseInt(it.cantidad, 10) || 0;
+                unidades += cantidad;
+                const prod = (typeof listaProductos !== 'undefined') ? listaProductos.find(p => p.id === it.id) : null;
+                if (!esCotizar(prod)) total += (parseFloat(it.precio) || 0) * cantidad;
+            });
+            return { unidades, total };
+        }
+
+        // «Pop» breve de un badge cuando cambia la cantidad. La animación
+        // vive en el CSS (clase .badge-pop) y se apaga sola con
+        // prefers-reduced-motion; antes el pop era un transform inline
+        // que solo alcanzaba al badge de la barra superior.
+        function popBadge(el) {
+            if (!el) return;
+            el.classList.remove('badge-pop');
+            void el.offsetWidth; // reinicia la animación si ya estaba corriendo
+            el.classList.add('badge-pop');
+        }
+
+        function actualizarBadgeCarrito() {
+            const { unidades, total } = totalesCarrito();
+            const badge = document.getElementById('carrito-count');
+            const waBadge = document.getElementById('whatsapp-badge');
+            const cambio = (badge && badge.innerText !== String(unidades)) || (waBadge && waBadge.innerText !== String(unidades));
+            if (badge) badge.innerText = unidades;
+            if (waBadge) waBadge.innerText = unidades;
+            if (cambio) { popBadge(badge); popBadge(waBadge); }
+            // Barra de la vista de carrito (si está en pantalla): misma
+            // cuenta de unidades y mismo total que el panel y los badges
+            const headerCount = document.getElementById('carrito-header-count');
+            if (headerCount) headerCount.innerText = unidades;
+            const headerTotal = document.getElementById('carrito-header-total');
+            if (headerTotal) headerTotal.innerText = formatearDinero(total);
+        }
+        
+        function guardarEnCarrito(mostrarConfirmacion = true) {
+            if (!productoActual) return;
+            
+            let cantidad = parseInt(document.getElementById('cantidad-seleccionada').value);
+            let valorChip = document.getElementById('variante-seleccionada-valor') ? document.getElementById('variante-seleccionada-valor').value : "";
+            let variante = varianteModalActual();
+            
+            if (modalRequiereSabor() && !valorChip) {
+                mostrarAlertaModal("⚠️ Por favor selecciona un sabor o variante.");
+                return;
+            }
+
+            // Buscar por producto + variante para permitir múltiples variantes como items separados
+            const existeIndex = carrito.findIndex(item => item.id === productoActual.id && item.variante === variante);
+
+            if (existeIndex === -1) {
+                // Agregar nuevo item al carrito
+                carrito.push({
+                    id: productoActual.id,
+                    cantidad: cantidad || 1,
+                    variante: variante,
+                    nombre: productoActual.nombre,
+                    precio: productoActual.precio,
+                    img: productoActual.img
+                });
+
+                if (mostrarConfirmacion) {
+                    mostrarToast('¡Agregado al carrito!');
+                    mostrarConfirmacionAgregado('Agregado exitosamente');
+                }
+
+            } else {
+                // Esta variante ya existe, actualizar cantidad
+                carrito[existeIndex].cantidad = (carrito[existeIndex].cantidad || 1) + (cantidad || 1);
+                if (mostrarConfirmacion) {
+                    mostrarToast('Cantidad actualizada');
+                }
+            }
+            localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+            actualizarBadgeCarrito();
+            renderFloatingCart();
+            syncCarritoViewIfOpen();
+        }
+
+        function handleCarritoToggle() {
+            if (!productoActual) return;
+            
+            // Obtener la variante seleccionada
+            const hiddenInput = document.getElementById('variante-seleccionada');
+            const inputManual = document.getElementById('input-variante-manual');
+            const varianteActual = hiddenInput ? hiddenInput.value : (inputManual ? inputManual.value : '');
+            
+            // Verificar si esta variante específica ya está en el carrito
+            const existeVariante = carrito.some(item => item.id === productoActual.id && item.variante === varianteActual);
+            
+            if (existeVariante) {
+                // Esta variante ya existe, mostrar mensaje
+                mostrarToast('Este sabor ya está en el carrito');
+            } else {
+                // Agregar al carrito
+                guardarEnCarrito();
+                mostrarToast('✓ Agregado al carrito');
+            }
+        }
+
+        // Función para actualizar el botón del modal - siempre muestra "Agregar al carrito"
+        function actualizarBotonModal() {
+            if (!productoActual) return;
+            const botonAgregar = document.getElementById('btn-agregar-carrito-modal');
+            if (!botonAgregar) return;
+            
+            // Siempre mostrar "Agregar al carrito" para permitir agregar diferentes sabores
+            botonAgregar.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg> Agregar al carrito';
+            botonAgregar.classList.remove('btn-quitar-carrito');
+            botonAgregar.classList.add('boton-pedir');
+        }
+
+        function abrirCarrito() {
+            if(carrito.length === 0) {
+                mostrarAlertaModal("Tu carrito está vacío. ¡Agrega productos!");
+                return;
+            }
+            document.getElementById('seccion-categorias').style.display = 'none';
+            document.getElementById('seccion-grid').style.display = 'block';
+            
+            // Ya no mostrar botón flotante - ahora está en el header del carrito
+            const btnOrderNow = document.getElementById('btn-order-now-floating');
+            if (btnOrderNow) {
+                btnOrderNow.style.display = 'none';
+            }
+            
+            const contenedor = document.getElementById('grid-productos');
+            // Cuenta en UNIDADES y total sin cotizar: las mismas cifras de
+            // totalesCarrito() que alimentan los badges y el panel, para
+            // que la barra nunca quede desactualizada frente a ellos
+            const { unidades: unidadesCarrito, total: totalCarrito } = totalesCarrito();
+            // Header del carrito con botón COMPRAR YA integrado.
+            // Las cadenitas y las placas de metal solo se ven cuando la
+            // barra queda pegada arriba (clase .is-stuck que pone
+            // vigilarBarraCarrito): la barra «cuelga» de la navegación.
+            contenedor.innerHTML = `<div class="carrito-header-sticky" style="grid-column: 1 / -1;">
+                <span class="cadena cadena-izq" aria-hidden="true">${svgCadena()}</span>
+                <span class="cadena cadena-der" aria-hidden="true">${svgCadena()}</span>
+                <span class="placa-metal placa-izq" aria-hidden="true"></span>
+                <span class="placa-metal placa-der" aria-hidden="true"></span>
+                <span class="carrito-titulo">Carrito (<span id="carrito-header-count">${unidadesCarrito}</span>)</span>
+                <span class="carrito-total-header">Total: <span id="carrito-header-total">${formatearDinero(totalCarrito)}</span></span>
+                <button class="btn-comprar-carrito" onclick="sendWholeOrderWhatsApp()">
+                    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-whatsapp"></use></svg> Comprar Ya
+                </button>
+            </div>`;
+            
+            carrito.forEach(item => {
+                // Validar que el item tenga datos completos
+                if (!item || !item.nombre || item.precio === undefined) {
+                    console.warn('Item inválido en carrito:', item);
+                    return; // Saltar este item
+                }
+                
+                // Verificar si es producto wax
+                const esWax = esCotizar(listaProductos.find(p => p.id === item.id));
+                
+                const cantidad = parseInt(item.cantidad, 10) || 1;
+                const precio = parseFloat(item.precio) || 0;
+                
+                // Wax muestra COTIZAR PRECIO
+                const precioMostrar = esWax ? '<span class="cotizar-precio">COTIZAR PRECIO</span>' : formatearDinero(precio * cantidad);
+                
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'tarjeta-producto';
+                // data-clave identifica la línea (id+variante) para poder
+                // animar su salida al quitarla del carrito
+                tarjeta.dataset.clave = claveItem(item);
+                // Mini «pop» del número si la cantidad cambió desde el
+                // último pintado de esta vista
+                const claseQty = (_gridCantPrev[claveItem(item)] !== undefined && _gridCantPrev[claveItem(item)] !== cantidad) ? 'qty-number qty-pop' : 'qty-number';
+                tarjeta.innerHTML = `
+                    <div class="img-wrapper" style="--img-bg:url('${item.img || 'img/iconos/wakavapes_icono.webp'}')"><img src="${item.img || 'img/iconos/wakavapes_icono.webp'}" alt="${item.nombre || 'Producto'}" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'"></div>
+                    <div class="info-card carrito-card-info">
+                        <h3>${item.nombre || 'Producto'}</h3>
+                        ${varianteVisible(item.variante) ? `<p class="variante-text">${varianteVisible(item.variante)}</p>` : ''}
+                        <div class="qty-controls-carrito">
+                            <button class="btn-cant" type="button" onclick="event.stopPropagation(); updateItemCantidad(${item.id}, '${encodeURIComponent(item.variante || '')}', -1)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                            <span class="${claseQty}">${cantidad}</span>
+                            <button class="btn-cant" type="button" onclick="event.stopPropagation(); updateItemCantidad(${item.id}, '${encodeURIComponent(item.variante || '')}', 1)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                        </div>
+                        <p class="subtotal-text">${precioMostrar}</p>
+                    </div>
+                `;
+                // Wax no abre modal
+                if (!esWax) {
+                    tarjeta.onclick = function() { abrirModal(item.id); };
+                    tarjeta.style.cursor = 'pointer';
+                } else {
+                    tarjeta.style.cursor = 'default';
+                }
+                contenedor.appendChild(tarjeta);
+            });
+            // Recordar cantidades pintadas (para el «pop» del siguiente cambio)
+            _gridCantPrev = {};
+            carrito.forEach(it => { _gridCantPrev[claveItem(it)] = parseInt(it.cantidad, 10) || 0; });
+            // Cadenitas de la barra: vigilar cuándo queda pegada arriba
+            vigilarBarraCarrito();
+        }
+
+        // ============ OPTIMIZACIÓN: DEBOUNCE PARA BÚSQUEDA ============
+        let _debounceTimer = null;
+        const DEBOUNCE_DELAY = 150; // ms - espera antes de ejecutar búsqueda
+        const MAX_RESULTADOS_BUSQUEDA = 12; // Limitar resultados para mejor rendimiento
+        
+        function debounceBusqueda() {
+            // Cancelar el timer anterior si existe
+            if (_debounceTimer) clearTimeout(_debounceTimer);
+            // Programar nueva ejecución
+            _debounceTimer = setTimeout(filtrarBusqueda, DEBOUNCE_DELAY);
+        }
+
+        function filtrarBusqueda() {
+            const input = document.getElementById('input-busqueda');
+            const filtro = input.value.toLowerCase().trim();
+            const resultadosDiv = document.getElementById('resultados-busqueda');
+            
+            // Si está vacío, ocultar y salir rápido
+            if (filtro.length < 1) { 
+                resultadosDiv.style.display = 'none';
+                resultadosDiv.innerHTML = '';
+                return;
+            }
+
+            // Pre-calcular secciones válidas una sola vez
+            const seccionesValidas = new Set(
+                CONFIG_SECCIONES
+                    .filter(s => s.visible && s.disponible)
+                    .map(s => s.id)
+            );
+
+            // Filtrar con límite para mejor rendimiento
+            const coincidencias = [];
+            for (let i = 0; i < listaProductos.length && coincidencias.length < MAX_RESULTADOS_BUSQUEDA; i++) {
+                const prod = listaProductos[i];
+                if (!prod.activo) continue;
+                if (!seccionesValidas.has(prod.categoria)) continue;
+                const nombreLower = prod.nombre.toLowerCase();
+                const modeloLower = prod.modelo.toLowerCase();
+                if (nombreLower.includes(filtro) || modeloLower.includes(filtro)) {
+                    coincidencias.push(prod);
+                }
+            }
+
+            if (coincidencias.length > 0) {
+                // Usar DocumentFragment para mejor rendimiento (una sola operación DOM)
+                const fragment = document.createDocumentFragment();
+                
+                coincidencias.forEach(prod => {
+                    const item = document.createElement('div');
+                    const esWax = esCotizar(prod);
+                    item.className = 'resultado-item' + (prod.agotado ? ' resultado-agotado' : '');
+                    
+                    // Crear elementos en lugar de usar innerHTML para mejor rendimiento
+                    const img = document.createElement('img');
+                    img.src = prod.img;
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    img.style.cssText = `width:36px;height:36px;object-fit:contain;background:#E9E6DB;margin-right:8px;${prod.agotado ? 'filter:grayscale(100%);opacity:0.6;' : ''}`;
+                    img.onerror = function() { this.src = 'img/iconos/wakavapes_icono.webp'; };
+                    
+                    const infoDiv = document.createElement('div');
+                    infoDiv.className = 'info-busqueda';
+                    
+                    const nombreSpan = document.createElement('span');
+                    nombreSpan.className = 'nombre-busqueda';
+                    nombreSpan.textContent = prod.nombre;
+                    
+                    const modeloSpan = document.createElement('span');
+                    modeloSpan.className = 'modelo-busqueda';
+                    modeloSpan.textContent = prod.modelo;
+                    
+                    infoDiv.appendChild(nombreSpan);
+                    infoDiv.appendChild(modeloSpan);
+                    
+                    item.appendChild(img);
+                    item.appendChild(infoDiv);
+                    
+                    // Badges
+                    if (esWax && !prod.agotado) {
+                        const badgeCotizar = document.createElement('span');
+                        badgeCotizar.className = 'badge-cotizar-busqueda';
+                        badgeCotizar.textContent = 'COTIZAR';
+                        item.appendChild(badgeCotizar);
+                    }
+                    if (prod.agotado) {
+                        const badgeAgotado = document.createElement('span');
+                        badgeAgotado.className = 'badge-agotado-busqueda';
+                        badgeAgotado.textContent = 'AGOTADO';
+                        item.appendChild(badgeAgotado);
+                        item.style.cursor = 'not-allowed';
+                    }
+                    
+                    // Evento click optimizado
+                    if (!prod.agotado) {
+                        item.onclick = () => {
+                            input.value = '';
+                            resultadosDiv.style.display = 'none';
+                            resultadosDiv.innerHTML = '';
+                            irASeccionYResaltar(prod.id, prod.categoria, !esWax);
+                        };
+                    }
+                    
+                    fragment.appendChild(item);
+                });
+                
+                // Una sola operación DOM
+                resultadosDiv.innerHTML = '';
+                resultadosDiv.appendChild(fragment);
+                resultadosDiv.style.display = 'block';
+            } else {
+                // Sin coincidencias: mini estado vacío dentro del desplegable
+                resultadosDiv.innerHTML = `<div class="busqueda-vacia"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></div><h3>Sin resultados</h3><p>No encontramos productos con ese nombre. Prueba con otro término.</p></div>`;
+                resultadosDiv.style.display = 'block';
+            }
+        }
+        
+        // Función para ir a una sección y resaltar un producto específico
+        // abrirModalDespues: si es true, abre el modal después de resaltar (para vapes)
+        function irASeccionYResaltar(idProducto, categoria, abrirModalDespues = false) {
+            // Cargar el catálogo de la categoría
+            cargarCatalogo(categoria);
+            
+            // Esperar a que se renderice el grid y luego buscar y resaltar el producto
+            setTimeout(() => {
+                const tarjetas = document.querySelectorAll('.tarjeta-producto');
+                let tarjetaEncontrada = null;
+                
+                tarjetas.forEach(tarjeta => {
+                    // Buscar la tarjeta que corresponde al producto
+                    if (tarjeta.dataset.productId == idProducto) {
+                        tarjetaEncontrada = tarjeta;
+                        // Scroll al producto
+                        tarjeta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        // Agregar clase de resaltado
+                        tarjeta.classList.add('producto-resaltado');
+                        // Quitar la clase después de la animación
+                        setTimeout(() => {
+                            tarjeta.classList.remove('producto-resaltado');
+                        }, 2000);
+                    }
+                });
+                
+                // Si se debe abrir el modal (para vapes), hacerlo después de un breve delay
+                if (abrirModalDespues && tarjetaEncontrada) {
+                    setTimeout(() => {
+                        abrirModal(idProducto);
+                    }, 600); // Esperar un poco para que se vea el resaltado primero
+                }
+            }, 300);
+        }
+
+        function verificarEnter(event) {
+            if (event.key === "Enter") {
+                const texto = document.getElementById('input-busqueda').value.toLowerCase();
+                if (texto.trim() === "") return;
+                
+                const resultados = listaProductos.filter(prod => {
+                    if (!prod.activo) return false;
+                    if (!prod.nombre.toLowerCase().includes(texto) && !prod.modelo.toLowerCase().includes(texto)) return false;
+                    const seccionCategoria = CONFIG_SECCIONES.find(s => s.id === prod.categoria);
+                    if (!seccionCategoria) return false;
+                    return seccionCategoria.visible === true && seccionCategoria.disponible === true;
+                });
+
+                document.getElementById('seccion-categorias').style.display = 'none';
+                document.getElementById('seccion-grid').style.display = 'block';
+                const contenedor = document.getElementById('grid-productos');
+                contenedor.innerHTML = "";
+                
+                if(resultados.length === 0) {
+                    contenedor.innerHTML = `<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg></div><h3>Sin resultados</h3><p>No encontramos productos que coincidan con tu búsqueda. Prueba con otro nombre o revisa el catálogo completo.</p><button class="empty-cta" onclick="cargarTodo()">Ver todo el catálogo</button></div>`;
+                } else {
+                    contenedor.innerHTML = `<div class="grid-head" style="grid-column:1 / -1; width:100%;"><div><p class="grid-eyebrow">Búsqueda</p><h2 class="titulo-seccion-grid">RESULTADOS</h2></div><span class="grid-count">${resultados.length} productos</span></div>`;
+                    renderizarGrid(resultados, contenedor, false);
+                }
+                
+                document.getElementById('resultados-busqueda').style.display = 'none';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        
+        document.addEventListener('click', function(event) {
+            const buscador = document.querySelector('.buscador-container');
+            if (!buscador.contains(event.target)) {
+                document.getElementById('resultados-busqueda').style.display = 'none';
+            }
+        });
+
+        function renderizarMenuInicio() {
+            const cont = document.getElementById('contenedor-categorias-dinamico');
+            cont.innerHTML = '';
+            
+            // Obtener la configuración de la sección de vapes
+            const seccionVapes = CONFIG_SECCIONES.find(s => s.id === 'vapes');
+            const imgPortadaVapes = seccionVapes ? seccionVapes.img : 'img/vapes/portada_vapes.jpg';
+            
+            // Crear la tarjeta de vapes con nuevo estilo
+            const divVapes = document.createElement('div');
+            divVapes.className = 'landing-card';
+            divVapes.style.animationDelay = '0.1s';
+            divVapes.setAttribute('role', 'button');
+            divVapes.setAttribute('tabindex', '0');
+            divVapes.setAttribute('aria-label', 'Ver catálogo de vapes al mayoreo');
+            divVapes.onclick = () => mostrarCatalogoCompleto();
+            divVapes.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrarCatalogoCompleto(); } };
+            
+            divVapes.innerHTML = `
+                <div class="landing-card-image">
+                    <img src="${imgPortadaVapes}" alt="Vapes Mayoreo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'">
+                    <div class="landing-card-overlay"></div>
+                </div>
+                <div class="landing-card-content">
+                    <h3>¡VAPES<br>MAYOREO!</h3>
+                    <span class="landing-card-arrow">→</span>
+                </div>
+            `;
+            cont.appendChild(divVapes);
+            
+            // Obtener la configuración de la sección de wax
+            const seccionWax = CONFIG_SECCIONES.find(s => s.id === 'wax');
+            if (seccionWax && seccionWax.visible && seccionWax.disponible) {
+                const imgPortadaWax = seccionWax.img || 'img/wax/portada_wax.jpeg';
+                
+                // Crear la tarjeta de wax con nuevo estilo
+                const divWax = document.createElement('div');
+                divWax.className = 'landing-card';
+                divWax.style.animationDelay = '0.2s';
+                divWax.setAttribute('role', 'button');
+                divWax.setAttribute('tabindex', '0');
+                divWax.setAttribute('aria-label', 'Ver catálogo de wax al mayoreo');
+                divWax.onclick = () => mostrarCatalogoWax();
+                divWax.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mostrarCatalogoWax(); } };
+                
+                divWax.innerHTML = `
+                    <div class="landing-card-image">
+                        <img src="${imgPortadaWax}" alt="Wax Mayoreo" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'">
+                        <div class="landing-card-overlay"></div>
+                    </div>
+                    <div class="landing-card-content">
+                        <h3>¡WAX<br>MAYOREO!</h3>
+                        <span class="landing-card-arrow">→</span>
+                    </div>
+                `;
+                cont.appendChild(divWax);
+            }
+        }
+
+        function cargarCatalogo(filtro) {
+            document.getElementById('seccion-categorias').style.display = 'none';
+            document.getElementById('seccion-grid').style.display = 'block';
+            
+            // Ocultar botón flotante de hacer pedido
+            const btnOrderNow = document.getElementById('btn-order-now-floating');
+            if (btnOrderNow) btnOrderNow.style.display = 'none';
+            
+            setTimeout(() => { if (window.AOS) AOS.refresh(); }, 100);
+            const contenedor = document.getElementById('grid-productos');
+            
+            let prods = listaProductos.filter(p => p.activo && p.categoria === filtro);
+            
+            // ORDENAMIENTO: Primero por agotado (los agotados van al final), luego por orden
+            prods.sort((a,b) => {
+                // Si uno está agotado y el otro no, el agotado va al final
+                if (a.agotado && !b.agotado) return 1;
+                if (!a.agotado && b.agotado) return -1;
+                // Si ambos tienen el mismo estado de agotado, ordenar por 'orden'
+                return a.orden - b.orden;
+            });
+            
+            // Encabezado de sección: eyebrow + título + conteo, igual que en el inicio
+            contenedor.innerHTML = `<div class="grid-head" style="grid-column:1 / -1; width:100%;"><div><p class="grid-eyebrow">Catálogo — Mayoreo</p><h2 class="titulo-seccion-grid">${filtro.toUpperCase()}</h2></div><span class="grid-count">${prods.length} productos</span></div>`;
+            
+            renderizarGrid(prods, contenedor, false); // false para no borrar el título
+            window.scrollTo(0,0);
+        }
+
+        function renderizarGrid(lista, contenedor, limpiar = true) {
+            if (limpiar) contenedor.innerHTML = "";
+            if (lista.length === 0) { 
+                contenedor.innerHTML += `<div class="empty-state"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-package"></use></svg></div><h3>Sin productos por aquí</h3><p>Esta sección no tiene productos disponibles por el momento. Échale un ojo al resto del catálogo.</p><button class="empty-cta" onclick="cargarTodo()">Ver todo el catálogo</button></div>`; 
+                return; 
+            }
+            
+            // Usar DocumentFragment para mejor rendimiento
+            const fragment = document.createDocumentFragment();
+            const maxDelay = Math.min(lista.length, 10); // Limitar delays de animación
+            
+            lista.forEach((prod, idx) => {
+                const tarjeta = document.createElement('div');
+                const estaAgotado = prod.agotado === true;
+                const esWax = esCotizar(prod);
+                tarjeta.className = 'tarjeta-producto' + (estaAgotado ? ' producto-agotado' : '');
+                tarjeta.setAttribute('data-product-id', prod.id);
+                // Agregar un delay mínimo escalonado (max 8 productos con delay)
+                if (idx < 8) {
+                    tarjeta.style.animationDelay = `${idx * 0.05}s`;
+                }
+                
+                // Wax no abre modal, solo permite agregar al carrito
+                if (!esWax) {
+                    tarjeta.onclick = () => { if (!estaAgotado) abrirModal(prod.id); };
+                    tarjeta.style.cursor = estaAgotado ? 'not-allowed' : 'pointer';
+                } else {
+                    tarjeta.style.cursor = 'default';
+                }
+                
+                // Wax muestra COTIZAR PRECIO en lugar del precio
+                const prec = esWax 
+                    ? `<div class="bloque-precios"><span class="precio-card cotizar-precio">COTIZAR PRECIO</span></div>`
+                    : `<div class="bloque-precios"><span class="precio-card">${formatearDinero(prod.precio)}</span></div>`;
+                
+                // Controles rápidos
+                let controlesRapidos = '';
+                const varianteDef = (prod.modelo && prod.modelo.length > 0) ? prod.modelo : 'Estándar';
+                const enCarritoItem = carrito.find(it => it.id === prod.id && it.variante === varianteDef);
+                
+                if (estaAgotado) {
+                    controlesRapidos = `<span class="badge-agotado">AGOTADO</span>`;
+                } else if (enCarritoItem) {
+                    controlesRapidos = esWax 
+                        ? `<button class="btn-agregar-card agregado" onclick="event.stopPropagation();" title="En carrito"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg></button>`
+                        : `<button class="btn-agregar-card agregado" onclick="event.stopPropagation(); abrirModal(${prod.id})" title="En carrito"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-check-circle"></use></svg></button>`;
+                } else {
+                    controlesRapidos = `<button class="btn-agregar-card" onclick="event.stopPropagation(); agregarAlCarritoRapido(${prod.id})" title="Agregar"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg></button>`;
+                }
+
+                const verDetalles = (!estaAgotado && !esWax) ? '<span class="texto-ver-detalles">Ver Detalles</span>' : '';
+                
+                tarjeta.innerHTML = `<div class="img-wrapper" style="--img-bg:url('${prod.img}')"><img src="${prod.img}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'"></div><div class="info-card"><p class="card-eyebrow">${prod.modelo || ''}</p><h3>${prod.nombre}</h3><p class="card-stock"><span class="stock-dot${estaAgotado ? ' off' : ''}"></span>${estaAgotado ? 'Agotado' : 'Disponible'}</p>${prec}<div class="card-actions">${controlesRapidos}${verDetalles}</div></div>`;
+                
+                fragment.appendChild(tarjeta);
+            });
+            
+            // Una sola operación DOM al final
+            contenedor.appendChild(fragment);
+        }
+
+        // Pedir directo desde tarjeta de producto: añade al carrito y abre el panel/enlace
+        function pedirProductoDirecto(idProducto) {
+            const producto = listaProductos.find(p => p.id === idProducto);
+            if (!producto) return;
+            // Variante por defecto
+            let variante = producto.modelo || 'Estándar';
+            if (esProductoSaboresWhatsApp(producto)) variante = '';
+            else if (producto.sabores && producto.sabores.length > 0) variante = producto.sabores[0].nombre;
+            // Buscar item existente por id+variante
+            const idx = carrito.findIndex(it => it.id === producto.id && it.variante === variante);
+            if (idx === -1) {
+                carrito.push({ id: producto.id, cantidad: 1, variante, nombre: producto.nombre, precio: producto.precio, img: producto.img });
+            } else {
+                carrito[idx].cantidad = Number(carrito[idx].cantidad) + 1;
+            }
+            localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+            actualizarBadgeCarrito();
+            renderFloatingCart();
+            // Mostrar toast pequeño y discreto (no modal, así que evitar la alerta animada)
+            mostrarToast('✓ Agregado al carrito');
+            syncCarritoViewIfOpen();
+            openFloatingCart();
+        }
+
+        // Agregar al carrito desde tarjeta de producto
+        function agregarAlCarritoRapido(idProducto) {
+            const producto = listaProductos.find(p => p.id === idProducto);
+            if (!producto) return;
+            // Si el producto tiene variantes/sabores, tomar la primera variante disponible por defecto
+            let variante = producto.modelo || 'Estándar';
+            if (esProductoSaboresWhatsApp(producto)) {
+                variante = '';
+            } else if (producto.sabores && producto.sabores.length > 0) {
+                const primera = producto.sabores.find(s => s.disponible !== false) || producto.sabores[0];
+                if (primera && primera.nombre) variante = primera.nombre;
+            }
+            const idx = carrito.findIndex(it => it.id === producto.id && it.variante === variante);
+            if (idx === -1) {
+                carrito.push({ id: producto.id, cantidad: 1, variante, nombre: producto.nombre, precio: producto.precio, img: producto.img });
+                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                actualizarBadgeCarrito();
+                renderFloatingCart();
+                // Desde tarjeta (sin modal): mostrar toast pequeño y discreto
+                mostrarToast('✓ Agregado al carrito');
+                const wb = document.getElementById('whatsapp-badge');
+                if (wb) { wb.classList.add('pulse'); setTimeout(() => wb.classList.remove('pulse'), 900); }
+                syncCarritoViewIfOpen();
+            } else {
+                carrito[idx].cantidad = Number(carrito[idx].cantidad) + 1;
+                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                actualizarBadgeCarrito();
+                renderFloatingCart();
+                syncCarritoViewIfOpen();
+                // Actualización: mostrar solo toast para no distraer
+                mostrarToast('✓ Cantidad actualizada');
+            }
+        }
+
+        // Función para mostrar el catálogo completo de vapes
+        function mostrarCatalogoCompleto() {
+            cargarCatalogo('vapes');
+        }
+        
+        // Función para mostrar el catálogo completo de wax
+        function mostrarCatalogoWax() {
+            cargarCatalogo('wax');
+        }
+
+        
+        // Vista TODO: vapes + wax juntos (link «Todo» de la barra superior)
+        function cargarTodo() {
+            document.getElementById('seccion-categorias').style.display = 'none';
+            document.getElementById('seccion-grid').style.display = 'block';
+            const btnOrderNow = document.getElementById('btn-order-now-floating');
+            if (btnOrderNow) btnOrderNow.style.display = 'none';
+            const contenedor = document.getElementById('grid-productos');
+            let prods = listaProductos.filter(p => p.activo);
+            prods.sort((a,b) => {
+                if (a.agotado && !b.agotado) return 1;
+                if (!a.agotado && b.agotado) return -1;
+                return a.orden - b.orden;
+            });
+            contenedor.innerHTML = `<div class="grid-head" style="grid-column:1 / -1; width:100%;"><div><p class="grid-eyebrow">Catálogo — Mayoreo</p><h2 class="titulo-seccion-grid">TODO</h2></div><span class="grid-count">${prods.length} productos</span></div>`;
+            renderizarGrid(prods, contenedor, false);
+            window.scrollTo(0,0);
+        }
+
+        function irAlInicio() {
+            document.getElementById('seccion-categorias').style.display = 'block';
+            document.getElementById('seccion-grid').style.display = 'none';
+            document.getElementById('input-busqueda').value = '';
+            
+            // Ocultar botón flotante de hacer pedido
+            const btnOrderNow = document.getElementById('btn-order-now-floating');
+            if (btnOrderNow) btnOrderNow.style.display = 'none';
+            
+            window.scrollTo(0,0);
+        }
+
+        // --- MODAL ---
+        function abrirModal(idProducto) {
+            productoActual = listaProductos.find(p => p.id === idProducto);
+            if(!productoActual) return;
+
+            const modalImg = document.getElementById('modal-img');
+            modalImg.style.opacity = '0';
+            modalImg.onload = function() { this.style.opacity = '1'; };
+            modalImg.src = productoActual.img;
+            modalImg.alt = productoActual.nombre;
+            if (modalImg.complete && modalImg.naturalWidth) modalImg.style.opacity = '1';
+            // Fondo difuminado del escenario = la misma foto, para que
+            // la imagen completa (con sus sabores) luzca grande sin recorte
+            const escenarioModal = document.querySelector('.producto-imagen-grande');
+            if (escenarioModal) escenarioModal.style.setProperty('--img-bg', `url("${productoActual.img}")`);
+            document.getElementById('modal-titulo-producto').innerText = productoActual.nombre;
+                // Mostrar puffs con formato con comas si aplica
+                const puffsMatch = /([0-9]{4,6})\s*puffs?/i.exec(productoActual.modelo);
+                const puffsFormateado = puffsMatch ? Number(puffsMatch[1]).toLocaleString('es-MX') + ' puff' + (puffsMatch[1] !== '1' ? 's' : '') : '';
+                document.getElementById('modal-puffs-formateado').innerText = puffsFormateado;
+                // Si el modelo NO es de puffs (p. ej. wax «2 Gramos»), mostrarlo tal cual bajo el título
+                document.getElementById('modal-modelo-producto').innerText = puffsFormateado ? '' : productoActual.modelo;
+            
+            const contPrecio = document.getElementById('contenedor-precio-modal');
+            contPrecio.innerHTML = `<span class="precio-modal">${formatearDinero(productoActual.precio)}</span>`;
+
+            document.getElementById('cantidad-seleccionada').value = 1;
+            document.getElementById('total-precio').innerText = formatearDinero(productoActual.precio);
+
+            // Mostrar y cargar valor de orden editable
+            const inputOrden = document.getElementById('input-orden-modal');
+            if (inputOrden) {
+                inputOrden.value = (productoActual.orden !== undefined) ? productoActual.orden : '';
+                inputOrden.onchange = function() { actualizarOrdenProductoActual(Number(this.value)); };
+            }
+
+            // Variantes
+            const contVariantes = document.getElementById('contenedor-variantes');
+            contVariantes.innerHTML = '';
+            if (document.getElementById('variante-seleccionada-valor')) document.getElementById('variante-seleccionada-valor').value = ""; 
+
+            const realesModal = saboresRealesDe(productoActual);
+            if (esProductoSaboresWhatsApp(productoActual)) {
+                // Sabores por WhatsApp: nota informativa, NO chip seleccionable;
+                // el producto se agrega/compra sin elegir nada aquí
+                document.getElementById('titulo-variantes').innerText = "Sabores:";
+                const nota = document.createElement('div');
+                nota.className = 'nota-sabores-wa';
+                nota.setAttribute('role', 'note');
+                nota.innerText = 'Los sabores de este producto se eligen por WhatsApp al confirmar tu pedido. Agrégalo y continúa normal: no necesitas seleccionar nada aquí.';
+                contVariantes.appendChild(nota);
+            } else if (realesModal.length > 0) {
+                document.getElementById('titulo-variantes').innerText = "Selecciona Sabor:";
+                const grid = document.createElement('div'); grid.className = 'grid-variantes';
+                const hiddenInput = document.getElementById('variante-seleccionada-valor');
+
+                realesModal.forEach(sabor => {
+                    const btn = document.createElement('button');
+                    btn.className = `chip-variante ${sabor.disponible ? '' : 'agotado'}`;
+                    btn.innerText = sabor.nombre;
+                    
+                    // Marcar si ya estaba seleccionado en carrito
+                    const itemEnCarrito = carrito.find(i => i.id === productoActual.id);
+                    if(itemEnCarrito && itemEnCarrito.variante === sabor.nombre) {
+                        btn.classList.add('activo');
+                        hiddenInput.value = sabor.nombre;
+                    }
+
+                    if (sabor.disponible) {
+                        btn.onclick = function() {
+                            document.querySelectorAll('.chip-variante').forEach(b => b.classList.remove('activo'));
+                            btn.classList.add('activo');
+                            hiddenInput.value = sabor.nombre;
+                        };
+                    }
+                    grid.appendChild(btn);
+                });
+                contVariantes.appendChild(grid);
+
+                // Un solo sabor real: queda auto-seleccionado al abrir el modal
+                if (realesModal.length === 1 && realesModal[0].disponible !== false && !hiddenInput.value) {
+                    const chipUnico = grid.querySelector('.chip-variante');
+                    if (chipUnico) {
+                        chipUnico.classList.add('activo');
+                        hiddenInput.value = realesModal[0].nombre;
+                    }
+                }
+            } else {
+                document.getElementById('titulo-variantes').innerText = "Especificación:";
+                // Recuperar valor
+                const itemEnCarrito = carrito.find(i => i.id === productoActual.id);
+                let val = itemEnCarrito ? itemEnCarrito.variante : productoActual.modelo;
+                contVariantes.innerHTML = `<input type="text" id="input-variante-manual" value="${val}" readonly class="input-modal-texto">`;
+            }
+
+            // Botón siempre muestra "Agregar al carrito" para permitir múltiples sabores
+            const botonAgregar = document.getElementById('btn-agregar-carrito-modal');
+            
+            botonAgregar.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg> Agregar al carrito';
+            botonAgregar.classList.remove('btn-quitar-carrito');
+            botonAgregar.classList.add('boton-pedir');
+
+            // ── RECOMENDADOS CON SCROLL INFINITO Y SHUFFLE ────────────────
+            // Cada vez que se abre un producto, se baraja aleatoriamente
+            // la lista de vapes disponibles → sensación siempre fresca.
+            const gridRecom = document.getElementById('grid-recomendados');
+            const wrapper   = document.querySelector('.grid-recomendados-wrapper');
+
+            // 1. Pool: todos los vapes activos, no agotados, excepto el actual
+            const pool = listaProductos.filter(
+                p => p.categoria === 'vapes' && p.id !== productoActual.id && p.activo && !p.agotado
+            );
+
+            // 2. Shuffle Fisher-Yates
+            function shuffleArray(arr) {
+                const a = [...arr];
+                for (let i = a.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [a[i], a[j]] = [a[j], a[i]];
+                }
+                return a;
+            }
+
+            // 3. Construir el carrusel infinito:
+            //    duplicamos la lista barajada 3 veces para que el loop
+            //    tenga siempre tarjetas a izquierda y derecha del punto medio.
+            const shuffled = shuffleArray(pool);
+            const infiniteList = pool.length > 0
+                ? [...shuffled, ...shuffleArray(pool), ...shuffleArray(pool)]
+                : [];
+
+            // 4. Renderizar tarjetas
+            gridRecom.innerHTML = '';
+            infiniteList.forEach(rec => {
+                const card = document.createElement('div');
+                card.className = 'card-recomendada';
+                card.onclick = function() {
+                    // Al hacer click: abrir el modal del producto recomendado
+                    // El scroll al top queda dentro de abrirModal
+                    const modalBody = document.querySelector('.modal-body');
+                    if (modalBody) modalBody.scrollTop = 0;
+                    abrirModal(rec.id);
+                };
+                card.innerHTML = `
+                    <div class="rec-img" style="--img-bg:url('${rec.img}')"><img src="${rec.img}" loading="lazy" decoding="async"
+                         onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'"
+                         alt="${rec.nombre}"></div>
+                    <div>
+                        <p class="rec-nombre">${rec.nombre}</p>
+                        <p class="rec-precio">${formatearDinero(rec.precio)}</p>
+                    </div>`;
+                gridRecom.appendChild(card);
+            });
+
+            // 5. Arrancar en el tercio central (bloque 2 de 3) para poder
+            //    scrollear hacia ambos lados sin llegar a un extremo rápido
+            if (pool.length > 0) {
+                const cardW = 150 + 15; // min-width + gap
+                const startOffset = Math.floor(shuffled.length) * cardW;
+                // Sin animación para que el usuario no note el reposicionamiento
+                gridRecom.scrollLeft = startOffset;
+            }
+
+            // 6. Lógica de scroll infinito: cuando se acerca al borde,
+            //    saltar silenciosamente al bloque central equivalente
+            function setupInfiniteScroll(grid, totalItems) {
+                if (totalItems === 0) return;
+                const cardW = 150 + 15;
+                const blockW = totalItems * cardW;
+
+                // Limpiar listener anterior si existe
+                if (grid._infiniteHandler) {
+                    grid.removeEventListener('scroll', grid._infiniteHandler);
+                }
+
+                grid._infiniteHandler = function() {
+                    const sl = grid.scrollLeft;
+                    // Si se pasa del bloque 3 → volver al bloque 2
+                    if (sl >= blockW * 2 - 10) {
+                        grid.scrollLeft = sl - blockW;
+                    }
+                    // Si sube por encima del bloque 1 → avanzar al bloque 2
+                    if (sl <= 10) {
+                        grid.scrollLeft = sl + blockW;
+                    }
+                };
+                grid.addEventListener('scroll', grid._infiniteHandler, { passive: true });
+            }
+
+            setupInfiniteScroll(gridRecom, shuffled.length);
+
+            // 7. Flechas flotantes (quitar las viejas primero)
+            ['.recom-arrow-left', '.recom-arrow-right'].forEach(sel => {
+                const el = wrapper.querySelector(sel);
+                if (el) el.remove();
+            });
+
+            const SCROLL_STEP = 165; // px por click de flecha
+
+            const left = document.createElement('button');
+            left.className = 'recom-arrow recom-arrow-left';
+            left.setAttribute('aria-label', 'Anterior');
+            left.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-caret-left"></use></svg>';
+            left.onclick = (e) => {
+                e.preventDefault(); e.stopPropagation();
+                gridRecom.scrollBy({ left: -SCROLL_STEP, behavior: 'smooth' });
+            };
+
+            const right = document.createElement('button');
+            right.className = 'recom-arrow recom-arrow-right';
+            right.setAttribute('aria-label', 'Siguiente');
+            right.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-caret-right"></use></svg>';
+            right.onclick = (e) => {
+                e.preventDefault(); e.stopPropagation();
+                gridRecom.scrollBy({ left: SCROLL_STEP, behavior: 'smooth' });
+            };
+
+            wrapper.appendChild(left);
+            wrapper.appendChild(right);
+            // ── FIN RECOMENDADOS ───────────────────────────────────────────
+
+            const modalEl = document.getElementById('modal-pedido');
+            modalEl.style.display = 'flex';
+            document.body.classList.add('modal-open');
+            // Asegurar que el modal está completamente visible
+            setTimeout(() => {
+                const modalBody = modalEl.querySelector('.modal-body');
+                if (modalBody) { modalBody.scrollTop = 0; }
+                const closeBtn = modalEl.querySelector('.cerrar-modal');
+                if (closeBtn) { closeBtn.focus(); }
+                // Asegurar que el modal está visible sin scroll
+                modalEl.style.position = 'fixed';
+                modalEl.style.top = '0';
+                modalEl.style.left = '0';
+            }, 50);
+            // attach keyboard handlers for accessibility (ESC to close, focus trap)
+            attachModalKeyHandlers();
+        }
+
+        function actualizarOrdenProductoActual(nuevoOrden) {
+            if (!productoActual) return;
+            if (isNaN(nuevoOrden)) { mostrarToast('Orden inválido'); return; }
+            productoActual.orden = Number(nuevoOrden);
+            const idx = listaProductos.findIndex(p => p.id === productoActual.id);
+            if (idx !== -1) listaProductos[idx].orden = productoActual.orden;
+            // Reordenar vistas: menú de inicio y grid actual si hay uno
+            renderizarMenuInicio();
+            if (document.getElementById('seccion-grid').style.display === 'block') {
+                // Intentar deducir el filtro actual a partir del título en grid
+                const tituloEl = document.querySelector('#grid-productos h2');
+                    if (tituloEl) {
+                    const filtro = tituloEl.innerText.toLowerCase();
+                    cargarCatalogo(filtro, true);
+                }
+            }
+            mostrarToast('Orden actualizado');
+        }
+        
+        function scrollRecomendados(direction) {
+            const container = document.getElementById('grid-recomendados');
+            container.scrollBy({ left: direction * 165, behavior: 'smooth' });
+        }
+
+        // --- UTILS ---
+        function cerrarModal() { document.getElementById('modal-pedido').style.display = 'none'; document.body.classList.remove('modal-open'); }
+
+        // --- Accessibility: focus trap and ESC handler for modal ---
+        let _lastFocusedBeforeModal = null;
+        function attachModalKeyHandlers() {
+            const modal = document.getElementById('modal-pedido');
+            if (!modal) return;
+            _lastFocusedBeforeModal = document.activeElement;
+            function onKey(e) {
+                if (e.key === 'Escape') {
+                    cerrarModal();
+                    removeHandlers();
+                    return;
+                }
+                if (e.key === 'Tab') {
+                    // simple focus trap
+                    const focusable = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+                    if (!focusable.length) return;
+                    const first = focusable[0];
+                    const last = focusable[focusable.length -1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+            }
+            function removeHandlers() {
+                document.removeEventListener('keydown', onKey);
+            }
+            document.addEventListener('keydown', onKey);
+            // ensure on close we restore focus
+            const origClose = window.cerrarModal;
+            window.cerrarModal = function() {
+                try { removeHandlers(); } catch(e){}
+                if (_lastFocusedBeforeModal) try { _lastFocusedBeforeModal.focus(); } catch(e){}
+                modal.style.display = 'none'; document.body.classList.remove('modal-open');
+            };
+        }
+        
+        function limpiarYValidarCantidad() {
+            if(!productoActual) return;
+            let input = document.getElementById('cantidad-seleccionada');
+            // Eliminar cualquier carácter que no sea número
+            input.value = input.value.replace(/[^0-9]/g, '');
+            let val = parseInt(input.value, 10) || 0;
+            
+            // Si está vacío, dejar que el usuario siga escribiendo
+            if (input.value === '') return;
+            
+            // Validar límites
+            if (val < 1) {
+                input.value = 1;
+                val = 1;
+            }
+            if (val > 1000) {
+                input.value = 1000;
+                val = 1000;
+            }
+            document.getElementById('total-precio').innerText = formatearDinero(val * productoActual.precio);
+        }
+        
+        function cambiarCantidad(cambio) {
+            if(!productoActual) return;
+            let input = document.getElementById('cantidad-seleccionada');
+            let val = parseInt(input.value, 10) || 0;
+            val += cambio;
+            if (val < 1) val = 1;
+            if (val > 1000) val = 1000;
+            input.value = val;
+            document.getElementById('total-precio').innerText = formatearDinero(val * productoActual.precio);
+        }
+        
+        function validarCantidadModal() {
+            if(!productoActual) return;
+            let input = document.getElementById('cantidad-seleccionada');
+            let val = parseInt(input.value, 10);
+            if (isNaN(val) || input.value === '' || val < 1) {
+                input.value = 1;
+                val = 1;
+            }
+            if (val > 1000) {
+                input.value = 1000;
+                val = 1000;
+            }
+            document.getElementById('total-precio').innerText = formatearDinero(val * productoActual.precio);
+        }
+        
+        function soloNumeros(event) {
+            const char = String.fromCharCode(event.which);
+            if (!/[0-9]/.test(char)) {
+                event.preventDefault();
+                return false;
+            }
+            return true;
+        }
+        
+        function enviarWhatsapp() {
+            if(!productoActual) return;
+
+            let variante = "Estándar";
+            const inputManualElem = document.getElementById('input-variante-manual');
+            const hv = document.getElementById('variante-seleccionada-valor');
+            if (inputManualElem) variante = inputManualElem.value;
+            if (hv && hv.value) variante = hv.value;
+
+            if (modalRequiereSabor() && (!hv || !hv.value)) { mostrarAlertaModal("⚠️ Elige un sabor"); return; }
+
+            // Guardar en carrito para que la factura incluya el producto actual
+            guardarEnCarrito(true);
+
+            // Cerrar el modal antes de abrir el prompt de correo
+            cerrarModal();
+
+            // Lanzar el flujo de factura + WhatsApp
+            setTimeout(() => {
+                abrirPromptCorreo('modal');
+            }, 100);
+        }
+
+        // Toggle favorite (heart) for current modal product
+        function toggleFavorito() {
+            if (!productoActual) return;
+            const hv = document.getElementById('variante-seleccionada-valor');
+            const inputManualElem = document.getElementById('input-variante-manual');
+            const variante = (hv && hv.value) ? hv.value : (inputManualElem ? inputManualElem.value : productoActual.modelo);
+            const icono = document.getElementById('icono-corazon-modal');
+            const existeIndex = carrito.findIndex(item => item.id === productoActual.id && item.variante === variante);
+
+            if (existeIndex === -1) {
+                carrito.push({ id: productoActual.id, cantidad: 1, variante: variante, nombre: productoActual.nombre, precio: productoActual.precio, img: productoActual.img });
+                if (icono) { icono.classList.add('en-carrito'); icono.style.color = 'var(--blue)'; }
+            } else {
+                carrito.splice(existeIndex, 1);
+                if (icono) { icono.classList.remove('en-carrito'); icono.style.color = 'white'; }
+            }
+            localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+            actualizarBadgeCarrito();
+            renderFloatingCart();
+            // Mantener sincronía si la vista de carrito está abierta
+            syncCarritoViewIfOpen();
+        }
+
+        // ============ Animación y sincronía del carrito ============
+        // Clave única de una línea del carrito (producto + variante)
+        function claveItem(it) { return it.id + '|' + encodeURIComponent(it.variante || ''); }
+        // Estado del pintado anterior (panel y vista de carrito) para
+        // animar SOLO lo que cambia: líneas que entran y cantidades
+        // que hacen «pop»; nada de parpadeos en cada re-render
+        let _fcClavesPrev = new Set();
+        let _fcCantPrev = {};
+        let _gridCantPrev = {};
+
+        // Cadenita de eslabones metálicos (SVG) que cuelga de la barra
+        // de navegación hasta la barra del carrito cuando queda pegada
+        function svgCadena() {
+            return `<svg width="15" height="32" viewBox="0 0 14 30" fill="none" aria-hidden="true" focusable="false"><ellipse cx="7" cy="5.5" rx="4" ry="5" fill="#CFCBC0" stroke="#161513" stroke-width="2"/><ellipse cx="7" cy="15" rx="5" ry="4" fill="#E3E0D5" stroke="#161513" stroke-width="2"/><ellipse cx="7" cy="24.5" rx="4" ry="5" fill="#CFCBC0" stroke="#161513" stroke-width="2"/></svg>`;
+        }
+
+        // Marca la barra del carrito con .is-stuck cuando queda pegada
+        // arriba (sticky): solo entonces se ven las cadenitas y el
+        // balanceo sutil. El límite coincide con el top del CSS.
+        let _barraScrollActivo = false;
+        function vigilarBarraCarrito() {
+            const revisar = () => {
+                const barra = document.querySelector('.carrito-header-sticky');
+                if (!barra) return;
+                const limite = window.innerWidth <= 640 ? 118 : 124;
+                barra.classList.toggle('is-stuck', barra.getBoundingClientRect().top <= limite + 1);
+            };
+            revisar();
+            if (!_barraScrollActivo) {
+                _barraScrollActivo = true;
+                let ticking = false;
+                window.addEventListener('scroll', () => {
+                    if (ticking) return;
+                    ticking = true;
+                    requestAnimationFrame(() => { ticking = false; revisar(); });
+                }, { passive: true });
+                window.addEventListener('resize', revisar);
+            }
+        }
+
+        // Salida suave al quitar una línea: la tarjeta/renglón visible
+        // (panel y/o vista de carrito) se desvanece, se desliza y se
+        // encoge ANTES de re-renderizar, para que el layout no salte.
+        // Con movimiento reducido (o si la línea no está en pantalla)
+        // el cambio se aplica al instante.
+        function animarSalidaItem(id, variante, alTerminar) {
+            const clave = id + '|' + encodeURIComponent(variante || '');
+            const panel = document.getElementById('floating-cart-panel');
+            const gridEl = document.getElementById('seccion-grid');
+            const selector = '[data-clave="' + clave + '"]';
+            const visibles = [];
+            if (panel && panel.classList.contains('open')) {
+                visibles.push(...panel.querySelectorAll(selector));
+            }
+            if (gridEl && gridEl.style.display === 'block') {
+                visibles.push(...document.querySelectorAll('#grid-productos ' + selector));
+            }
+            const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!visibles.length || sinMovimiento) { alTerminar(); return; }
+            visibles.forEach(el => {
+                el.style.height = el.offsetHeight + 'px';
+                el.classList.add('item-saliendo');
+                requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('item-saliendo-go')));
+            });
+            setTimeout(alTerminar, 310);
+        }
+
+        // Floating cart UI
+        function renderFloatingCart() {
+            const list = document.getElementById('floating-cart-list');
+            if (!list) return;
+            try {
+                list.innerHTML = '';
+                if (carrito.length === 0) {
+                    list.innerHTML = '<div class="fc-empty"><div class="empty-icon"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg></div><strong>Tu carrito está vacío</strong><p>Agrega productos del catálogo y aparecerán aquí.</p><button class="fc-empty-btn" onclick="closeFloatingCart(); mostrarCatalogoCompleto();">Ver catálogo</button></div>';
+                    document.getElementById('floating-total').innerText = formatearDinero(0);
+                    _fcClavesPrev = new Set();
+                    _fcCantPrev = {};
+                    return;
+                }
+                let total = 0;
+                carrito.forEach(it => {
+                    // Validar que el item tenga datos completos
+                    if (!it || !it.nombre || it.precio === undefined) {
+                        console.warn('Item inválido en carrito:', it);
+                        return; // Saltar este item
+                    }
+                    
+                    // Verificar si es producto wax
+                    const esWax = esCotizar(listaProductos.find(p => p.id === it.id));
+                    
+                    const cantidad = parseInt(it.cantidad, 10) || 1;
+                    const precio = parseFloat(it.precio) || 0;
+                    // Wax no suma al total
+                    if (!esWax) {
+                        total += cantidad * precio;
+                    }
+                    
+                    // Wax muestra COTIZAR PRECIO
+                    const precioMostrar = esWax ? '<span class="cotizar-precio">COTIZAR PRECIO</span>' : formatearDinero(precio * cantidad);
+                    
+                    const row = document.createElement('div');
+                    row.className = 'floating-cart-item';
+                    // data-clave identifica la línea para su animación de salida
+                    const clave = claveItem(it);
+                    row.dataset.clave = clave;
+                    // Entrada suave SOLO si la línea es nueva y el panel
+                    // está abierto; «pop» del número si cambió su cantidad
+                    const panelEl2 = document.getElementById('floating-cart-panel');
+                    if (panelEl2 && panelEl2.classList.contains('open') && !_fcClavesPrev.has(clave)) {
+                        row.classList.add('fci-enter');
+                    }
+                    const qtyCambio = _fcCantPrev[clave] !== undefined && _fcCantPrev[clave] !== cantidad;
+                    row.innerHTML = `
+                        <img src="${it.img || 'img/iconos/wakavapes_icono.webp'}" onerror="this.onerror=null;this.src='img/iconos/wakavapes_icono.webp'" alt="${it.nombre || 'Producto'}">
+                        <div class="fci-info">
+                            <div class="fci-name">${it.nombre || 'Producto'}</div>
+                            ${varianteVisible(it.variante) ? `<div class="fci-variant">${varianteVisible(it.variante)}</div>` : ''}
+                            <div class="fci-controls">
+                                <button class="btn-cant" type="button" onclick="event.stopPropagation(); updateItemCantidad(${it.id}, '${encodeURIComponent(it.variante || '')}', -1)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-minus"></use></svg></button>
+                                <span class="fci-qty">${cantidad}</span>
+                                <button class="btn-cant" type="button" onclick="event.stopPropagation(); updateItemCantidad(${it.id}, '${encodeURIComponent(it.variante || '')}', 1)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-plus"></use></svg></button>
+                            </div>
+                        </div>
+                        <div class="fci-right">
+                            <div class="fci-price">${precioMostrar}</div>
+                            <button class="btn-eliminar" onclick="event.stopPropagation(); removeItem(${it.id}, '${encodeURIComponent(it.variante || '')}')" title="Eliminar">
+                                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#i-trash"></use></svg>
+                            </button>
+                        </div>
+                    `;
+                    if (qtyCambio) {
+                        const qtyEl = row.querySelector('.fci-qty');
+                        if (qtyEl) qtyEl.classList.add('qty-pop');
+                    }
+                    list.appendChild(row);
+                });
+                document.getElementById('floating-total').innerText = formatearDinero(total);
+                // Recordar lo pintado para animar solo cambios futuros
+                _fcClavesPrev = new Set(carrito.map(claveItem));
+                _fcCantPrev = {};
+                carrito.forEach(it => { _fcCantPrev[claveItem(it)] = parseInt(it.cantidad, 10) || 0; });
+
+                // If panel was open, ensure it's visible (in case a render caused it to be hidden)
+                // OJO: el panel es columna flex (display:flex); ponerlo en
+                // 'block' rompía el alto máximo y el pie quedaba fuera
+                const panelEl = document.getElementById('floating-cart-panel');
+                if (panelEl && panelEl.classList.contains('open')) {
+                    panelEl.style.display = 'flex';
+                    panelEl.setAttribute('aria-hidden','false');
+                }
+            } catch (e) {
+                console.error('Error renderizando carrito flotante:', e);
+                list.innerHTML = '<p style="padding:12px; color:#f2b84b">Ha ocurrido un error mostrando el carrito. Intenta abrirlo de nuevo.</p>';
+                document.getElementById('floating-total').innerText = formatearDinero(0);
+            }
+        }
+
+        // Re-pinta la vista de carrito en grid si está abierta (su barra
+        // «Carrito (n) Total» se actualiza sola vía actualizarBadgeCarrito,
+        // pero las tarjetas se re-renderizan para reflejar cantidades)
+        function refrescarVistaCarrito() {
+            const gridEl = document.getElementById('seccion-grid');
+            if (gridEl && gridEl.style.display === 'block') {
+                const contenedor = document.getElementById('grid-productos');
+                if (contenedor && contenedor.querySelector('.carrito-header-sticky')) {
+                    abrirCarrito(); // Re-renderizar la vista completa del carrito
+                }
+            }
+        }
+
+        function updateItemCantidad(id, varianteEnc, cambio) {
+            const variante = decodeURIComponent(varianteEnc);
+            const idx = carrito.findIndex(it => it.id === id && it.variante === variante);
+            if (idx === -1) return;
+            let nueva = Number(carrito[idx].cantidad) + Number(cambio);
+
+            // Si la cantidad llega a 0 o menos, eliminar el producto del
+            // carrito: primero sale su línea con animación y al terminar
+            // se aplica el cambio (sin animación si no se ve en pantalla)
+            if (nueva <= 0) {
+                animarSalidaItem(id, variante, () => {
+                    const idx2 = carrito.findIndex(it => it.id === id && it.variante === variante);
+                    if (idx2 !== -1) carrito.splice(idx2, 1);
+                    localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                    actualizarBadgeCarrito();
+
+                    // Si el carrito quedó vacío, recargar la página para reiniciar todo
+                    if (carrito.length === 0) {
+                        mostrarToast('Producto eliminado');
+                        setTimeout(() => {
+                            location.reload();
+                        }, 500);
+                        return;
+                    }
+
+                    renderFloatingCart();
+                    refrescarVistaCarrito();
+
+                    // Actualizar el botón del modal si está abierto con este producto
+                    if (productoActual && productoActual.id === id) {
+                        actualizarBotonModal();
+                    }
+
+                    mostrarToast('Producto eliminado');
+                });
+            } else {
+                carrito[idx].cantidad = nueva;
+                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                actualizarBadgeCarrito();
+                renderFloatingCart();
+                refrescarVistaCarrito();
+            }
+        }
+
+        function removeItem(id, varianteEnc) {
+            const variante = decodeURIComponent(varianteEnc);
+            // Salida animada de la línea y, al terminar, el cambio real
+            animarSalidaItem(id, variante, () => {
+                carrito = carrito.filter(it => !(it.id === id && it.variante === variante));
+                localStorage.setItem('vp_carrito', JSON.stringify(carrito));
+                actualizarBadgeCarrito();
+
+                // Si el carrito quedó vacío
+                if (carrito.length === 0) {
+                    mostrarToast('Producto eliminado');
+                    renderFloatingCart();
+                    // Cerrar panel flotante y volver al inicio
+                    closeFloatingCart();
+                    irAlInicio();
+                    return;
+                }
+
+                renderFloatingCart();
+
+                // Actualizar el botón del modal si está abierto con este producto
+                if (productoActual && productoActual.id === id) {
+                    actualizarBotonModal();
+                }
+
+                refrescarVistaCarrito();
+
+                mostrarToast('Producto eliminado');
+            });
+        }
+
+        function openFloatingCart() {
+            const panel = document.getElementById('floating-cart-panel');
+            if (!panel) return;
+            // El panel es columna flex: con display:flex conserva su alto
+            // máximo, la lista scrollea por dentro y el pie (total + botón
+            // de pedido) queda fijo y siempre visible. Se pinta DESPUÉS de
+            // abrir para que las líneas nuevas entren con su animación.
+            panel.style.display = 'flex';
+            void panel.offsetWidth; // aplica el estado inicial antes de animar
+            panel.classList.add('open');
+            panel.setAttribute('aria-hidden','false');
+            renderFloatingCart();
+            // focus en el input nombre si existe
+            setTimeout(() => {
+                const nombre = document.getElementById('fc-name');
+                if (nombre) nombre.focus();
+            }, 150);
+        }
+
+        function toggleFloatingCart() {
+            if(carrito.length === 0) {
+                mostrarAlertaModal("Tu carrito está vacío. ¡Agrega productos!");
+                return;
+            }
+            const panel = document.getElementById('floating-cart-panel');
+            if (!panel) return;
+            
+            // Si está visible, cerrarlo
+            if (panel.style.display === 'flex' || panel.classList.contains('open')) {
+                closeFloatingCart();
+            } else {
+                // Si está oculto, abrirlo
+                openFloatingCart();
+            }
+        }
+
+        function closeFloatingCart() {
+            const panel = document.getElementById('floating-cart-panel');
+            if (!panel) return;
+            panel.classList.remove('open');
+            panel.setAttribute('aria-hidden','true');
+            // esperar la animación y ocultar
+            setTimeout(() => { panel.style.display = 'none'; }, 220);
+            // devolver foco al botón de carrito flotante
+            const btn = document.getElementById('btn-carrito-flotante');
+            if (btn) btn.focus();
+        }
+
+        // Flujo principal: capturar correo y luego enviar pedido completo por WhatsApp
+        function sendWholeOrderWhatsApp() {
+            if (carrito.length === 0) { mostrarAlertaModal('El carrito está vacío'); return; }
+            abrirPromptCorreo('carrito');
+        }
+
+        // Construye mensaje de WhatsApp para el carrito completo
+        function construirMensajeCarrito() {
+            if (carrito.length === 0) { mostrarAlertaModal('El carrito está vacío'); return null; }
+
+            const folio = Math.floor(1000 + Math.random() * 9000);
+            let lines = [];
+            lines.push(`📝 *PEDIDO #${folio}*`);
+            lines.push('');
+
+            let total = 0;
+
+            carrito.forEach((it) => {
+                try {
+                    // Verificar si es producto wax
+                    const esWax = esCotizar(listaProductos.find(p => p.id === it.id));
+                    
+                    const subtotal = (parseInt(it.cantidad,10) || 0) * it.precio;
+                    // Wax no suma al total
+                    if (!esWax) {
+                        total += subtotal;
+                    }
+                    // Wax muestra COTIZAR PRECIO en WhatsApp
+                    const precioTexto = esWax ? '_COTIZAR PRECIO_' : formatearDinero(subtotal);
+                    lines.push(`┌─────────────────┐`);
+                    lines.push(`│ ${it.nombre}`);
+                    const varianteTxt = varianteVisible(it.variante);
+                    if (varianteTxt) lines.push(`│ Variante: ${varianteTxt}`);
+                    lines.push(`│ Cantidad: x${it.cantidad}`);
+                    lines.push(`│ Precio: ${precioTexto}`);
+                    lines.push(`└─────────────────┘`);
+                } catch (e) {
+                    console.warn('Item inválido en carrito:', e, it);
+                }
+            });
+
+            lines.push('');
+            lines.push('───────────────');
+            lines.push(`💰 *TOTAL: ${formatearDinero(total)}*`);
+            lines.push('');
+            lines.push('━━━━━━━━━━━━━━━━━━━━━');
+            lines.push('🏦 *CUENTA PARA TRANSFERENCIA*');
+            lines.push('');
+            lines.push('⚠️ *IMPORTANTE*');
+            lines.push('• Se puede por transferencia o depósito en OXXO, 7-ELEVEN u otras tiendas');
+            lines.push('• Concepto: solo *PAGO*');
+            lines.push('• NO poner nombres');
+            lines.push('• Si pones otra cosa NO será válido');
+            lines.push('• Depósito en efectivo como oxxo válido');
+            lines.push('');
+            lines.push('🏦 *NÚMERO DE TARJETA BBVA*');
+            lines.push('MARIA GPE PÉREZ');
+            lines.push('CLABE: *4152314187656064*');
+            lines.push('━━━━━━━━━━━━━━━━━━━━━');
+
+            return { mensaje: lines.join('\n'), folio };
+        }
+
+        // Construye mensaje de WhatsApp para el producto del modal
+        function construirMensajeModal() {
+            if (!productoActual) { mostrarAlertaModal('Selecciona un producto.'); return null; }
+
+            const hv = document.getElementById('variante-seleccionada-valor');
+            let variante = varianteModalActual();
+
+            if (modalRequiereSabor() && (!hv || !hv.value)) { mostrarAlertaModal('⚠️ Elige un sabor'); return null; }
+
+            const cantidad = parseInt(document.getElementById('cantidad-seleccionada').value, 10) || 1;
+            const pago = document.querySelector('input[name="pago"]:checked').value;
+            const total = cantidad * productoActual.precio;
+            const folio = Math.floor(1000 + Math.random() * 9000);
+
+            let mensaje = `*PEDIDO #${folio}*\n\n`;
+            const varianteTxtModal = varianteVisible(variante);
+            mensaje += varianteTxtModal ? `${productoActual.nombre} (${varianteTxtModal}) x${cantidad} - ${formatearDinero(total)}\n` : `${productoActual.nombre} x${cantidad} - ${formatearDinero(total)}\n`;
+            mensaje += `\n💳 Pago: ${pago}\n`;
+            
+            // Si es transferencia, agregar datos bancarios
+            if (pago === 'Transferencia') {
+                mensaje += `\n━━━━━━━━━━━━━━━━━━━━━`;
+                mensaje += `\n🏦 *CUENTA PARA TRANSFERENCIA O DEPÓSITO*\n`;
+                mensaje += `\n SE PUEDE DEPOSITAR EN OXXO, 7-ELEVEN U OTRAS TIENDAS\n`;
+                mensaje += `\n⚠️ *IMPORTANTE*\n`;
+                mensaje += `• Únicamente\n`;
+                mensaje += `• Concepto: solo *PAGO*\n`;
+                mensaje += `• NO poner nombres\n`;
+                mensaje += `• Si pones otra cosa NO será válido\n`;
+                mensaje += `• Depósito en efectivo en oxxo u otras tiendas\n`;
+                mensaje += `\n🏦 *BBVA*\n`;
+                mensaje += `María Gpe Pérez\n`;
+                mensaje += `No. Tarjeta: *4152314187656064*\n`;
+                mensaje += `━━━━━━━━━━━━━━━━━━━━━`;
+            }
+            
+            mensaje += `\n*Total: ${formatearDinero(total)}*`;
+
+            return { mensaje, folio };
+        }
+
+        // Construye HTML para la factura del modal (un solo producto)
+        function generarFacturaModalHTML(folio) {
+            if (!productoActual) return { html: '', total: 0 };
+
+            const hv = document.getElementById('variante-seleccionada-valor');
+            const inputManualElem = document.getElementById('input-variante-manual');
+            let variante = varianteModalActual();
+
+            const cantidad = parseInt(document.getElementById('cantidad-seleccionada').value, 10) || 1;
+            const total = cantidad * productoActual.precio;
+
+            const html = `
+                <div style="font-family: Arial, sans-serif; color:#222;">
+                    <h2 style="margin:0 0 12px 0;">Factura / Pedido #${folio}</h2>
+                    <div style="margin-bottom:12px;"><h4 style="margin:0 0 6px 0;">Productos</h4><ul style="padding-left:18px;"><li><strong>${productoActual.nombre}</strong>${varianteVisible(variante) ? ` (${varianteVisible(variante)})` : ''} x${cantidad}: ${formatearDinero(total)}</li></ul></div>
+                    <hr style="border:none; border-top:1px solid #ddd; margin:12px 0;">
+                    <p style="margin:0; font-size:1.05rem;">Total: <strong>${formatearDinero(total)}</strong></p>
+                    <div style="background:#fff3cd; border:2px solid #ffc107; border-radius:8px; padding:16px; margin-top:20px;">
+                        <h3 style="margin:0 0 10px 0; color:#856404; font-size:1.1rem;">🏦 Cuenta para Transferencia</h3>
+                        <div style="background:#fff8e1; border-radius:6px; padding:12px; margin-bottom:12px;">
+                            <p style="margin:0 0 8px 0; color:#d32f2f; font-weight:bold; font-size:0.95rem;">⚠️ IMPORTANTE:</p>
+                            <ul style="margin:0; padding-left:18px; font-size:0.9rem; color:#555;">
+                                <li>Únicamente TRANSFERENCIA</li>
+                                <li>Concepto: solo <strong>PAGO</strong></li>
+                                <li>NO poner nombres</li>
+                                <li>Si pones otra cosa NO será válido el pago</li>
+                                <li style="color:#d32f2f;">Depósito en efectivo NO SE HARÁ VÁLIDO</li>
+                            </ul>
+                        </div>
+                        <p style="margin:6px 0; font-size:1rem;"><strong>🏦 BANAMEX</strong></p>
+                        <p style="margin:6px 0; font-size:0.95rem;"><strong>Titular:</strong> DIEGO JEDIAEL ARRIAGA GUTIERREZ</p>
+                        <p style="margin:6px 0; font-size:0.95rem;"><strong>CLABE:</strong> <span style="font-family:monospace; background:#f5f5f5; padding:2px 6px; border-radius:4px;">002180701940824181</span></p>
+                    </div>
+                </div>`;
+
+            return { html, total };
+        }
+
+        // Construye HTML para la factura a enviar por email
+        function generarFacturaHTML(folio) {
+            let total = 0;
+            let productosHTML = [];
+
+            carrito.forEach((it) => {
+                // Verificar si es producto wax
+                const esWax = esCotizar(listaProductos.find(p => p.id === it.id));
+                
+                const subtotal = (parseInt(it.cantidad,10) || 0) * it.precio;
+                // Wax no suma al total
+                if (!esWax) {
+                    total += subtotal;
+                }
+                // Mostrar COTIZAR PRECIO para wax, precio normal para otros
+                const precioTexto = esWax ? '<strong style="color:#f57c00;">COTIZAR PRECIO</strong>' : formatearDinero(subtotal);
+                const varianteTxtF = varianteVisible(it.variante);
+                productosHTML.push(`<li><strong>${it.nombre}</strong>${varianteTxtF ? ` (${varianteTxtF})` : ''} x${it.cantidad}: ${precioTexto}</li>`);
+            });
+
+            const html = `
+                <div style="font-family: Arial, sans-serif; color:#222;">
+                    <h2 style="margin:0 0 12px 0;">Factura / Pedido #${folio}</h2>
+                    <div style="margin-bottom:12px;"><h4 style="margin:0 0 6px 0;">Productos</h4><ul style="padding-left:18px;">${productosHTML.join('')}</ul></div>
+                    <hr style="border:none; border-top:1px solid #ddd; margin:12px 0;">
+                    <p style="margin:0; font-size:1.05rem;">Total: <strong>${formatearDinero(total)}</strong></p>
+                    <div style="background:#fff3cd; border:2px solid #ffc107; border-radius:8px; padding:16px; margin-top:20px;">
+                        <h3 style="margin:0 0 10px 0; color:#856404; font-size:1.1rem;">🏦 Cuenta para Transferencia</h3>
+                        <div style="background:#fff8e1; border-radius:6px; padding:12px; margin-bottom:12px;">
+                            <p style="margin:0 0 8px 0; color:#d32f2f; font-weight:bold; font-size:0.95rem;">⚠️ IMPORTANTE:</p>
+                            <ul style="margin:0; padding-left:18px; font-size:0.9rem; color:#555;">
+                                <li>Únicamente TRANSFERENCIA</li>
+                                <li>Concepto: solo <strong>PAGO</strong></li>
+                                <li>NO poner nombres</li>
+                                <li>Si pones otra cosa NO será válido el pago</li>
+                                <li style="color:#d32f2f;">Depósito en efectivo NO SE HARÁ VÁLIDO</li>
+                            </ul>
+                        </div>
+                        <p style="margin:6px 0; font-size:1rem;"><strong>🏦 BANAMEX</strong></p>
+                        <p style="margin:6px 0; font-size:0.95rem;"><strong>Titular:</strong> DIEGO JEDIAEL ARRIAGA GUTIERREZ</p>
+                        <p style="margin:6px 0; font-size:0.95rem;"><strong>CLABE:</strong> <span style="font-family:monospace; background:#f5f5f5; padding:2px 6px; border-radius:4px;">002180701940824181</span></p>
+                    </div>
+                </div>`;
+
+            return { html, total };
+        }
+
+        // Envía la factura por email usando Apps Script
+        async function enviarFacturaPorCorreo(correoCliente, folio, action) {
+            if (!correoCliente) throw new Error('EMAIL_REQUERIDO');
+            if (carrito.length === 0) throw new Error('CARRITO_VACIO');
+
+            const ahora = Date.now();
+            if (ahora < _emailCooldownUntil) throw new Error('COOLDOWN');
+
+            const { html } = action === 'modal' ? generarFacturaModalHTML(folio) : generarFacturaHTML(folio);
+            const payload = {
+                to: correoCliente,
+                cc: EMAIL_CC,
+                subject: `Factura pedido #${folio}`,
+                body: html
+            };
+
+            console.log('📧 Enviando factura al endpoint:', EMAIL_ENDPOINT);
+            console.log('📦 Payload:', payload);
+
+            try {
+                const resp = await fetch(EMAIL_ENDPOINT, {
+                    method: 'POST',
+                    mode: 'no-cors', // Importante para Apps Script
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                console.log('✅ Respuesta recibida:', resp);
+                
+                // Con no-cors no podemos leer la respuesta, asumimos éxito si no hay error
+                _emailCooldownUntil = ahora + EMAIL_COOLDOWN_MS;
+                return true;
+            } catch (error) {
+                console.error('❌ Error al enviar factura:', error);
+                throw new Error('ENVIO_FALLIDO');
+            }
+        }
+
+        // Orquesta el flujo: factura -> WhatsApp
+        async function procesarAccionConCorreo(correoCliente, action) {
+            if (!action) { mostrarAlertaModal('No se pudo iniciar el envío. Intenta de nuevo.'); return; }
+
+            const build = action === 'carrito' ? construirMensajeCarrito() : construirMensajeModal();
+            if (!build) { return; }
+
+            const { mensaje, folio } = build;
+
+            try {
+                mostrarToast('Enviando factura...');
+                await enviarFacturaPorCorreo(correoCliente, folio, action);
+                mostrarToast('Factura enviada. Abriendo WhatsApp...');
+                const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensaje)}`;
+                // Usar location.href para mejor compatibilidad con móviles
+                setTimeout(() => { window.location.href = url; }, 500);
+            } catch (err) {
+                console.error('procesarAccionConCorreo', err);
+                if (err && err.message === 'COOLDOWN') {
+                    mostrarToast('Espera unos segundos antes de reenviar la factura.');
+                } else if (err && err.message === 'CARRITO_VACIO') {
+                    mostrarAlertaModal('Tu carrito está vacío.');
+                    return;
+                } else {
+                    mostrarToast('No pudimos confirmar el envío de la factura. Abriremos WhatsApp igual.');
+                }
+
+                // Fallback: abrir WhatsApp aunque el correo falle, para no bloquear la compra
+                try {
+                    const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(mensaje)}`;
+                    setTimeout(() => { window.location.href = url; }, 500);
+                } catch (openErr) {
+                    console.error('No se pudo abrir WhatsApp tras error de factura', openErr);
+                    mostrarAlertaModal('No se pudo abrir WhatsApp. Intenta nuevamente.');
+                }
+            } finally {
+                _pendingAction = null;
+            }
+        }
+
+        // ── CONTACTO DIRECTO POR WHATSAPP ──────────────────────────────
+        // El botón verde (abajo) no abre el carrito, solo redirige al proveedor
+        // con un mensaje de contacto. Edita el mensaje aquí si lo necesitas.
+        function contactarWhatsApp() {
+            const mensaje = 'Hola, quiero mas informacion, me gustaria contactar a alguien.';
+            window.open('https://wa.me/' + WHATSAPP_PHONE + '?text=' + encodeURIComponent(mensaje), '_blank');
+        }
+
+        // ── VISOR DE ZOOM ─────────────────────────────────────────────
+        // Al tocar la foto del producto (o su botón "Ampliar") la imagen
+        // se abre a pantalla completa AL 100%: completa, sin recorte.
+        // El zoom lo elige el usuario poco a poco — pellizco en celular,
+        // rueda del mouse o botones +/− y deslizador en PC — y se
+        // arrastra la foto para moverse dentro de ella. Nada de lupa
+        // que siga al cursor ni de saltos automáticos a un zoom fijo.
+        // Al cerrar, el zoom se reinicia para el siguiente producto.
+        let visorAbierto = false;
+        let visorScale = 1, visorTX = 0, visorTY = 0;
+        const VISOR_MIN = 1, VISOR_MAX = 5;
+
+        function abrirVisor() {
+            if (!productoActual) return;
+            const visor = document.getElementById('visor-zoom');
+            const img = document.getElementById('visor-img');
+            img.onerror = function() { this.onerror = null; this.src = 'img/iconos/wakavapes_icono.webp'; };
+            img.src = productoActual.img;
+            img.alt = productoActual.nombre;
+            document.getElementById('visor-nombre').innerText = productoActual.nombre;
+            resetVisor();
+            visor.style.display = 'flex';
+            visorAbierto = true;
+            const btnCerrar = visor.querySelector('.visor-cerrar');
+            if (btnCerrar) btnCerrar.focus();
+        }
+
+        function cerrarVisor() {
+            document.getElementById('visor-zoom').style.display = 'none';
+            visorAbierto = false;
+            resetVisor();
+            const escenarioModal = document.querySelector('.producto-imagen-grande');
+            if (escenarioModal) escenarioModal.focus();
+        }
+
+        function limitarDesplazamientoVisor() {
+            const escenario = document.getElementById('visor-escenario');
+            const img = document.getElementById('visor-img');
+            if (!escenario || !img) return;
+            const maxX = Math.max(0, (img.clientWidth * visorScale - escenario.clientWidth) / 2) + 48;
+            const maxY = Math.max(0, (img.clientHeight * visorScale - escenario.clientHeight) / 2) + 48;
+            visorTX = Math.min(maxX, Math.max(-maxX, visorTX));
+            visorTY = Math.min(maxY, Math.max(-maxY, visorTY));
+        }
+
+        function aplicarVisor() {
+            const img = document.getElementById('visor-img');
+            const escenario = document.getElementById('visor-escenario');
+            if (!img || !escenario) return;
+            if (visorScale <= 1.01) { visorTX = 0; visorTY = 0; }
+            limitarDesplazamientoVisor();
+            img.style.transform = 'translate(' + visorTX + 'px, ' + visorTY + 'px) scale(' + visorScale + ')';
+            document.getElementById('visor-nivel').innerText = Math.round(visorScale * 100) + '%';
+            const slider = document.getElementById('visor-slider');
+            if (slider) slider.value = visorScale;
+            escenario.classList.toggle('zoomed', visorScale > 1.01);
+        }
+
+        // Zoom hacia un punto (cursor o centro de los dedos): el punto de
+        // la foto que está bajo el gesto se queda fijo mientras el nivel
+        // cambia de forma gradual, al ritmo que el usuario pida.
+        function zoomVisorHacia(nuevoScale, cx, cy) {
+            const escenario = document.getElementById('visor-escenario');
+            if (!escenario) return;
+            const rect = escenario.getBoundingClientRect();
+            const centroX = rect.left + rect.width / 2;
+            const centroY = rect.top + rect.height / 2;
+            const ox = (cx !== undefined ? cx : centroX) - centroX;
+            const oy = (cy !== undefined ? cy : centroY) - centroY;
+            nuevoScale = Math.min(VISOR_MAX, Math.max(VISOR_MIN, nuevoScale));
+            const qx = (ox - visorTX) / visorScale;
+            const qy = (oy - visorTY) / visorScale;
+            visorTX = ox - nuevoScale * qx;
+            visorTY = oy - nuevoScale * qy;
+            visorScale = nuevoScale;
+            aplicarVisor();
+        }
+
+        function zoomVisor(dir) { zoomVisorHacia(visorScale * (dir > 0 ? 1.4 : 1 / 1.4)); }
+        function resetVisor() { visorScale = 1; visorTX = 0; visorTY = 0; aplicarVisor(); }
+
+        (function iniciarVisor() {
+            const escenario = document.getElementById('visor-escenario');
+            if (!escenario) return;
+            const punteros = new Map();
+            let distanciaAnterior = 0;
+
+            // Deslizador: el usuario pone el nivel exacto que quiere
+            const slider = document.getElementById('visor-slider');
+            if (slider) slider.addEventListener('input', function() { zoomVisorHacia(parseFloat(this.value)); });
+
+            // Rueda del mouse: zoom gradual, al ritmo del giro
+            escenario.addEventListener('wheel', function(e) {
+                if (!visorAbierto) return;
+                e.preventDefault();
+                zoomVisorHacia(visorScale * Math.exp(-e.deltaY * 0.0016), e.clientX, e.clientY);
+            }, { passive: false });
+
+            // Un dedo/mouse: arrastrar para moverse dentro de la foto.
+            // Dos dedos: pellizco para elegir el nivel de zoom.
+            escenario.addEventListener('pointerdown', function(e) {
+                try { escenario.setPointerCapture(e.pointerId); } catch (err) {}
+                punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                if (punteros.size === 2) {
+                    const pts = Array.from(punteros.values());
+                    distanciaAnterior = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                }
+                if (visorScale > 1.01) escenario.classList.add('dragging');
+            });
+            escenario.addEventListener('pointermove', function(e) {
+                if (!punteros.has(e.pointerId)) return;
+                const anterior = punteros.get(e.pointerId);
+                const dx = e.clientX - anterior.x, dy = e.clientY - anterior.y;
+                punteros.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                if (punteros.size === 1) {
+                    if (visorScale > 1.01) { visorTX += dx; visorTY += dy; aplicarVisor(); }
+                } else if (punteros.size === 2) {
+                    const pts = Array.from(punteros.values());
+                    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                    const midX = (pts[0].x + pts[1].x) / 2, midY = (pts[0].y + pts[1].y) / 2;
+                    if (distanciaAnterior > 0) zoomVisorHacia(visorScale * (dist / distanciaAnterior), midX, midY);
+                    distanciaAnterior = dist;
+                }
+            });
+            function soltarPuntero(e) {
+                punteros.delete(e.pointerId);
+                if (punteros.size < 2) distanciaAnterior = 0;
+                if (punteros.size === 0) escenario.classList.remove('dragging');
+            }
+            escenario.addEventListener('pointerup', soltarPuntero);
+            escenario.addEventListener('pointercancel', soltarPuntero);
+
+            // Doble clic/toque: un paso más de zoom (no un salto fijo);
+            // si ya está muy cerca, vuelve al 100%.
+            escenario.addEventListener('dblclick', function(e) {
+                if (visorScale >= 3.2) resetVisor();
+                else zoomVisorHacia(Math.min(visorScale * 1.7, 3.2), e.clientX, e.clientY);
+            });
+
+            // Teclado con el visor abierto: ESC lo cierra a él primero
+            // (sin cerrar el modal de abajo), +/− ajustan poco a poco
+            // y 0 restablece. Va en captura para ganarle al ESC del modal.
+            document.addEventListener('keydown', function(e) {
+                if (!visorAbierto) return;
+                if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cerrarVisor(); }
+                else if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomVisor(1); }
+                else if (e.key === '-') { e.preventDefault(); zoomVisor(-1); }
+                else if (e.key === '0') { resetVisor(); }
+            }, true);
+
+            // Enter/Espacio sobre la foto del modal también abren el visor
+            const escenarioModal = document.querySelector('.producto-imagen-grande');
+            if (escenarioModal) {
+                escenarioModal.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirVisor(); }
+                });
+            }
+        })();
+
+        window.onload = function() { cargarCarritoDelStorage(); iniciarTicker(); renderizarMenuInicio(); actualizarBadgeCarrito(); };
+    </script>
+
 </body>
 </html>
-
