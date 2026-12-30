@@ -1025,4 +1025,7 @@ let listaProductos = [
         { nombre: "Artic", disponible: true },
         { nombre: "Blue Lemium", disponible: true }
     ]},
+    { id: 9001, categoria: 'vapes', activo: true, orden: 9001, agotado: false, nombre: "Producto Desechable QA v002", modelo: "QA", precio: 1, img: "img/iconos/wakavapes_icono.webp", sabores: [
+        { nombre: "QA Test", disponible: true }
+    ]},
 ];
