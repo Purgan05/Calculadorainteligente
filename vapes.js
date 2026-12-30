@@ -230,8 +230,7 @@ let listaProductos = [
         { nombre: "Juicy Peach Ice", disponible: true }
     ]},
 
-    { id: 16, categoria: 'vapes', activo: true, orden: 15, agotado: false, nombre: "Geek Bar Somax", modelo: "80000 Puffs", precio: 250, img: "img/vapes/geek_somax_80k.webp", sabores: [
-        { nombre: "Miami Mint", disponible: true },
+    { id: 16, categoria: 'vapes', activo: true, orden: 15, agotado: true, nombre: "Geek Bar Somax", modelo: "80000 Puffs", precio: 250, img: "img/vapes/geek_somax_80k.webp", sabores: [
         { nombre: "México Mango", disponible: true },
         { nombre: "Fcuking Fab", disponible: true },
         { nombre: "Strawberry Watermelon", disponible: true },
