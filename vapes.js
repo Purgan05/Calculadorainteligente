@@ -12,7 +12,7 @@ let listaProductos = [
     //  WAKA — ids 2 al 14, en su orden (de mayor a menor puffs)
     // ══════════════════════════════════════════════════
 
-    { id: 2, categoria: 'vapes', activo: true, orden: 1, agotado: true, nombre: "Waka Optimus 100k", modelo: "100000 Puffs", precio: 299, img: "img/vapes/waka_100k.webp", sabores: [
+    { id: 2, categoria: 'vapes', activo: true, orden: 1, agotado: true, nombre: "Waka Optimus 100k", modelo: "100000 Puffs", precio: 295, img: "img/vapes/waka_100k.webp", sabores: [
         { nombre: "Cool Mint", disponible: true },
         { nombre: "Strawberry Kiwi", disponible: true },
         { nombre: "Mr Peach", disponible: true },
