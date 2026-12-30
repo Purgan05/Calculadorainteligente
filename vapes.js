@@ -230,15 +230,6 @@ let listaProductos = [
         { nombre: "Juicy Peach Ice", disponible: true }
     ]},
 
-    { id: 16, categoria: 'vapes', activo: true, orden: 15, agotado: true, nombre: "Geek Bar Somax", modelo: "80000 Puffs", precio: 250, img: "img/vapes/geek_somax_80k.webp", sabores: [
-        { nombre: "México Mango", disponible: true },
-        { nombre: "Fcuking Fab", disponible: true },
-        { nombre: "Strawberry Watermelon", disponible: true },
-        { nombre: "Pina Colada Ice", disponible: true },
-        { nombre: "Watermelon Ice", disponible: true },
-        { nombre: "Mixed Berry", disponible: true },
-        { nombre: "Blue Razz Ice", disponible: true }
-    ]},
 
     { id: 17, categoria: 'vapes', activo: true, orden: 16, agotado: false, nombre: "METEOR 70k", modelo: "70000 Puffs", precio: 115, img: "img/vapes/meteor_70k.jpeg", sabores: [
         { nombre: "Sour Apple", disponible: true },
