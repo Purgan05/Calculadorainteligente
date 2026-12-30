@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mi Tienda — Panel</title>
+<style>
+  :root{
+    --bg:#0c0f14; --card:#161b23; --card2:#1d242f; --line:#262f3d;
+    --txt:#eef2f7; --mut:#8b96a5; --acc:#22c55e; --acc2:#16a34a;
+    --red:#ef4444; --amber:#f59e0b;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; background:var(--bg); color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding-bottom:env(safe-area-inset-bottom)}
+  header{position:sticky; top:0; z-index:10; background:rgba(12,15,20,.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    padding:12px 16px; display:flex; align-items:center; gap:10px}
+  header h1{font-size:18px; margin:0; flex:1; letter-spacing:.2px}
+  header .ver{font-size:11px; color:var(--mut); display:block; font-weight:400}
+  .hbtn{background:var(--card2); color:var(--txt); border:1px solid var(--line);
+    border-radius:10px; padding:8px 12px; font-size:13px; cursor:pointer}
+  .hbtn.acc{background:var(--acc); border-color:var(--acc); color:#04150a; font-weight:700}
+  main{max-width:640px; margin:0 auto; padding:14px 14px 90px}
+  .tabs{display:flex; gap:8px; margin-bottom:12px}
+  .tab{flex:1; padding:10px; text-align:center; border-radius:12px; background:var(--card);
+    border:1px solid var(--line); color:var(--mut); font-weight:600; cursor:pointer; font-size:14px}
+  .tab.on{color:var(--txt); border-color:var(--acc); background:var(--card2)}
+  .search{width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+    background:var(--card); color:var(--txt); font-size:15px; margin-bottom:14px; outline:none}
+  .search:focus{border-color:var(--acc)}
+  .prod{display:flex; gap:12px; background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:12px; margin-bottom:10px; align-items:center}
+  .prod img{width:64px; height:64px; border-radius:12px; object-fit:cover; background:var(--card2); flex:none}
+  .prod .info{flex:1; min-width:0}
+  .prod .name{font-weight:700; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .prod .model{color:var(--mut); font-size:12.5px; margin-top:1px}
+  .prod .price{color:var(--acc); font-weight:800; font-size:16px; margin-top:3px}
+  .prod .price.cot{color:var(--amber)}
+  .badge{display:inline-block; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:99px; margin-left:6px; vertical-align:2px}
+  .badge.out{background:rgba(239,68,68,.15); color:var(--red); border:1px solid rgba(239,68,68,.4)}
+  .badge.off{background:rgba(139,150,165,.12); color:var(--mut); border:1px solid var(--line)}
+  .pbtns{display:flex; flex-direction:column; gap:8px; flex:none}
+  .ebtn{background:var(--card2); border:1px solid var(--line); color:var(--txt);
+    border-radius:10px; padding:9px 14px; font-size:13.5px; font-weight:600; cursor:pointer}
+  .switch{position:relative; width:46px; height:26px; flex:none; cursor:pointer; align-self:center}
+  .switch input{opacity:0; width:0; height:0}
+  .track{position:absolute; inset:0; background:#39424f; border-radius:99px; transition:.2s}
+  .track:before{content:""; position:absolute; width:20px; height:20px; left:3px; top:3px;
+    background:#fff; border-radius:50%; transition:.2s}
+  .switch input:checked + .track{background:var(--red)}
+  .switch input:checked + .track:before{transform:translateX(20px)}
+  .switchlbl{font-size:10px; color:var(--mut); text-align:center; margin-top:3px}
+  /* editor */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px}
+  .card img.big{width:100%; max-height:230px; object-fit:contain; border-radius:12px; background:var(--card2)}
+  label{display:block; font-size:12.5px; color:var(--mut); margin:14px 0 6px; font-weight:600}
+  label:first-of-type{margin-top:4px}
+  input[type=text], input[type=number], input[type=password]{
+    width:100%; padding:12px; border-radius:11px; border:1px solid var(--line);
+    background:var(--bg); color:var(--txt); font-size:16px; outline:none}
+  input:focus{border-color:var(--acc)}
+  .row{display:flex; align-items:center; justify-content:space-between; padding:13px 0; border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:none}
+  .row .t{font-size:15px; font-weight:600}
+  .row .s{font-size:12px; color:var(--mut)}
+  .flav{display:flex; align-items:center; justify-content:space-between; padding:9px 0; border-top:1px solid var(--line)}
+  .flav:first-of-type{border-top:none}
+  .flav .fn{font-size:14px}
+  .flav.off .fn{color:var(--mut); text-decoration:line-through}
+  .bigbtn{width:100%; padding:16px; border:none; border-radius:14px; font-size:16.5px;
+    font-weight:800; cursor:pointer; margin-top:10px}
+  .save{background:var(--acc); color:#04150a}
+  .save:disabled{opacity:.5}
+  .ghost{background:var(--card2); color:var(--txt); border:1px solid var(--line)}
+  .danger{background:transparent; color:var(--red); border:1px solid rgba(239,68,68,.45)}
+  #toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(80px);
+    background:#1f2733; color:var(--txt); border:1px solid var(--line); padding:13px 18px;
+    border-radius:13px; font-size:14.5px; font-weight:600; z-index:50; transition:.3s;
+    max-width:88vw; text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  #toast.ok{border-color:var(--acc)}
+  #toast.err{border-color:var(--red)}
+  .empty{color:var(--mut); text-align:center; padding:34px 10px; font-size:14.5px}
+  .note{font-size:12.5px; color:var(--mut); line-height:1.5}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mi Tienda <span class="ver">Panel de control · Beta v0.0.1</span></h1>
+  <button class="hbtn" id="btnVer">Ver mi página</button>
+  <button class="hbtn" id="btnCfg" title="Configuración">⚙️</button>
+</header>
+
+<main>
+  <!-- CONFIG -->
+  <section id="viewCfg" hidden>
+    <div class="card">
+      <div style="font-size:17px; font-weight:800; margin-bottom:6px">Conectar con GitHub</div>
+      <p class="note">Pega tu token de GitHub (fine-grained). Se guarda <b>solo en este teléfono</b>,
+      nunca en la página ni en el código. Sin token el panel no puede guardar cambios.</p>
+      <label>Token de GitHub</label>
+      <input type="password" id="cfgToken" placeholder="github_pat_..." autocomplete="off">
+      <label>Usuario</label>
+      <input type="text" id="cfgOwner" value="Purgan05">
+      <label>Repositorio</label>
+      <input type="text" id="cfgRepo" value="Calculadorainteligente">
+      <button class="bigbtn save" id="btnSaveCfg">Guardar y conectar</button>
+      <button class="bigbtn ghost" id="btnBackCfg">Volver</button>
+    </div>
+  </section>
+
+  <!-- LISTA -->
+  <section id="viewList" hidden>
+    <div class="tabs">
+      <div class="tab on" data-tab="todos">Todos</div>
+      <div class="tab" data-tab="vapes">Vapes</div>
+      <div class="tab" data-tab="wax">Wax</div>
+    </div>
+    <input class="search" id="q" type="text" placeholder="Buscar producto...">
+    <div id="list"></div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="viewEdit" hidden>
+    <div class="card">
+      <img class="big" id="eImg" alt="">
+      <label>Nombre</label>
+      <input type="text" id="eNombre">
+      <label>Modelo / descripción corta</label>
+      <input type="text" id="eModelo">
+      <label>Precio (MXN)</label>
+      <input type="number" id="ePrecio" inputmode="numeric" min="0">
+      <div class="row">
+        <div><div class="t">Agotado</div><div class="s">Se muestra como agotado en tu página</div></div>
+        <label class="switch"><input type="checkbox" id="eAgotado"><span class="track"></span></label>
+      </div>
+      <div class="row" id="rowActivo">
+        <div><div class="t">Visible en la página</div><div class="s">Si lo apagas, el producto se oculta</div></div>
+        <label class="switch"><input type="checkbox" id="eActivo"><span class="track"></span></label>
+      </div>
+      <div class="row" id="rowCotizar" hidden>
+        <div><div class="t">Cotizar precio</div><div class="s">Muestra "COTIZAR PRECIO" en vez del precio</div></div>
+        <label class="switch"><input type="checkbox" id="eCotizar"><span class="track"></span></label>
+      </div>
+    </div>
+    <div class="card" id="cardFlav" hidden>
+      <div style="font-weight:800; font-size:15px; margin-bottom:4px">Sabores</div>
+      <div id="flavList"></div>
+    </div>
+    <button class="bigbtn save" id="btnSave">Guardar cambios</button>
+    <button class="bigbtn ghost" id="btnCancel">Cancelar</button>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const cfg = JSON.parse(localStorage.getItem('tienda_cfg') || 'null');
+let productos = [];   // {file, data}
+let tab = 'todos';
+let editando = null;  // producto actual
+
+function toast(msg, kind){
+  const t = $('#toast'); t.textContent = msg; t.className = 'show ' + (kind||'');
+  clearTimeout(t._h); t._h = setTimeout(()=> t.className = '', 3400);
+}
+function show(view){
+  ['viewCfg','viewList','viewEdit'].forEach(v => $('#'+v).hidden = v !== view);
+  window.scrollTo(0,0);
+}
+function b64decodeUtf8(b64){
+  const bin = atob(b64.replace(/\n/g,''));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder('utf-8').decode(bytes);
+}
+function b64encodeUtf8(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function ghHeaders(){
+  return { 'Authorization': 'Bearer ' + cfg.token,
+           'Accept': 'application/vnd.github+json',
+           'X-GitHub-Api-Version': '2022-11-28' };
+}
+async function ghGetFile(path){
+  const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`,
+                        { headers: ghHeaders() });
+  if (r.status === 401 || r.status === 403) throw new Error('Token inválido o sin permiso. Revisa la configuración ⚙️');
+  if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+  const j = await r.json();
+  return { text: b64decodeUtf8(j.content), sha: j.sha };
+}
+async function ghPutFile(path, text, sha, message){
+  const r = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${path}`, {
+    method: 'PUT', headers: { ...ghHeaders(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: b64encodeUtf8(text), sha })
+  });
+  if (!r.ok) throw new Error('No se pudo guardar (GitHub ' + r.status + ')');
+  return r.json();
+}
+
+/* ---------- carga de productos ---------- */
+function parseFile(text, varName){
+  const fn = new Function(text + '\nreturn ' + varName + ';');
+  return fn();
+}
+async function cargar(){
+  $('#list').innerHTML = '<div class="empty">Cargando productos...</div>';
+  try {
+    const [v, w] = await Promise.all([ ghGetFile('vapes.js'), ghGetFile('wax.js') ]);
+    const pv = parseFile(v.text, 'listaProductos').map(p => ({ file:'vapes.js', data:p }));
+    const pw = parseFile(w.text, 'listaProductosWax').map(p => ({ file:'wax.js', data:p }));
+    productos = pv.concat(pw).sort((a,b) => (a.data.orden||0) - (b.data.orden||0));
+    render();
+  } catch(e){ $('#list').innerHTML = '<div class="empty">' + e.message + '</div>'; }
+}
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const items = productos.filter(({data:p}) =>
+    (tab === 'todos' || p.categoria === tab) &&
+    (!q || (p.nombre + ' ' + p.modelo).toLowerCase().includes(q)));
+  if (!items.length){ $('#list').innerHTML = '<div class="empty">Sin productos aquí.</div>'; return; }
+  $('#list').innerHTML = items.map(({data:p}) => `
+    <div class="prod">
+      <img src="../${p.img}" onerror="this.src='../img/iconos/wakavapes_icono.webp'" alt="">
+      <div class="info">
+        <div class="name">${p.nombre}${p.agotado ? '<span class="badge out">AGOTADO</span>' : ''}${p.activo === false ? '<span class="badge off">OCULTO</span>' : ''}</div>
+        <div class="model">${p.modelo || ''}</div>
+        <div class="price ${p.cotizar ? 'cot' : ''}">${p.cotizar ? 'COTIZAR PRECIO' : '$' + p.precio}</div>
+      </div>
+      <div class="pbtns">
+        <button class="ebtn" onclick="abrirEditor(${p.id})">Editar</button>
+      </div>
+    </div>`).join('');
+}
+
+/* ---------- edición a nivel texto (no rompe el formato del archivo) ---------- */
+function bloqueDe(text, id){
+  const marca = 'id: ' + id + ',';
+  const i = text.indexOf(marca);
+  if (i < 0) throw new Error('No encontré el producto id ' + id);
+  return i;
+}
+function editarCampo(text, id, regex, nuevo){
+  const i = bloqueDe(text, id);
+  const ventana = text.slice(i, i + 4000);
+  const m = ventana.match(regex);
+  if (!m) throw new Error('No encontré el campo a editar');
+  const pos = i + m.index;
+  return text.slice(0, pos) + m[0].replace(regex, nuevo) + text.slice(pos + m[0].length);
+}
+function editarSabor(text, id, sabor, disponible){
+  const i = bloqueDe(text, id);
+  const ventana = text.slice(i, i + 6000);
+  const re = new RegExp('(\\{\\s*nombre:\\s*"' + sabor.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '"\\s*,\\s*disponible:\\s*)(true|false)');
+  const m = ventana.match(re);
+  if (!m) throw new Error('No encontré el sabor ' + sabor);
+  const pos = i + m.index;
+  return text.slice(0, pos) + m[0].replace(re, '$1' + disponible) + text.slice(pos + m[0].length);
+}
+const limpio = s => String(s).replace(/"/g, "'").trim();
+
+/* ---------- editor ---------- */
+function abrirEditor(id){
+  const item = productos.find(x => x.data.id === id);
+  if (!item) return;
+  editando = item;
+  const p = item.data;
+  $('#eImg').src = '../' + p.img;
+  $('#eNombre').value = p.nombre;
+  $('#eModelo').value = p.modelo || '';
+  $('#ePrecio').value = p.precio;
+  $('#eAgotado').checked = !!p.agotado;
+  $('#eActivo').checked = p.activo !== false;
+  $('#rowCotizar').hidden = !('cotizar' in p);
+  $('#eCotizar').checked = !!p.cotizar;
+  const sab = p.sabores || [];
+  $('#cardFlav').hidden = !sab.length;
+  $('#flavList').innerHTML = sab.map((s, ix) => `
+    <div class="flav ${s.disponible ? '' : 'off'}">
+      <span class="fn">${s.nombre}</span>
+      <label class="switch"><input type="checkbox" data-flav="${ix}" ${s.disponible ? '' : 'checked'}><span class="track"></span></label>
+    </div>`).join('') + '<p class="note">Interruptor encendido = sabor agotado.</p>';
+  show('viewEdit');
+}
+
+async function guardar(){
+  const p = editando.data;
+  const btn = $('#btnSave'); btn.disabled = true; btn.textContent = 'Guardando...';
+  try {
+    const { text, sha } = await ghGetFile(editando.file);
+    let t = text;
+    const nNombre = limpio($('#eNombre').value), nModelo = limpio($('#eModelo').value);
+    const nPrecio = parseInt($('#ePrecio').value, 10);
+    if (nNombre !== p.nombre) t = editarCampo(t, p.id, /nombre: "[^"]*"/, 'nombre: "' + nNombre + '"');
+    if (nModelo !== (p.modelo || '')) t = editarCampo(t, p.id, /modelo: "[^"]*"/, 'modelo: "' + nModelo + '"');
+    if (!isNaN(nPrecio) && nPrecio !== p.precio) t = editarCampo(t, p.id, /precio: \d+/, 'precio: ' + nPrecio);
+    if ($('#eAgotado').checked !== !!p.agotado) t = editarCampo(t, p.id, /agotado: (true|false)/, 'agotado: ' + $('#eAgotado').checked);
+    if ($('#eActivo').checked !== (p.activo !== false)) t = editarCampo(t, p.id, /activo: (true|false)/, 'activo: ' + $('#eActivo').checked);
+    if ('cotizar' in p && $('#eCotizar').checked !== !!p.cotizar) t = editarCampo(t, p.id, /cotizar: (true|false)/, 'cotizar: ' + $('#eCotizar').checked);
+    document.querySelectorAll('[data-flav]').forEach(chk => {
+      const s = p.sabores[+chk.dataset.flav];
+      const disp = !chk.checked;
+      if (disp !== s.disponible) t = editarSabor(t, p.id, s.nombre, disp);
+    });
+    if (t === text){ toast('No cambiaste nada'); return; }
+    await ghPutFile(editando.file, t, sha, 'Panel Mi Tienda: ' + nNombre + ' → $' + (isNaN(nPrecio) ? p.precio : nPrecio));
+    toast('✅ Guardado. Tu página se actualiza en ~1 minuto.', 'ok');
+    await cargar(); show('viewList');
+  } catch(e){ toast(e.message, 'err'); }
+  finally { btn.disabled = false; btn.textContent = 'Guardar cambios'; }
+}
+
+/* ---------- eventos ---------- */
+document.querySelectorAll('.tab').forEach(el => el.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  el.classList.add('on'); tab = el.dataset.tab; render();
+});
+$('#q').oninput = render;
+$('#btnSave').onclick = guardar;
+$('#btnCancel').onclick = () => show('viewList');
+$('#btnVer').onclick = () => window.open('../index.html', '_blank');
+$('#btnCfg').onclick = () => {
+  if (cfg){ $('#cfgToken').value = cfg.token; $('#cfgOwner').value = cfg.owner; $('#cfgRepo').value = cfg.repo; }
+  show('viewCfg');
+};
+$('#btnBackCfg').onclick = () => cfg ? (show('viewList')) : show('viewCfg');
+$('#btnSaveCfg').onclick = () => {
+  const token = $('#cfgToken').value.trim();
+  const owner = $('#cfgOwner').value.trim(), repo = $('#cfgRepo').value.trim();
+  if (!token){ toast('Pega tu token primero', 'err'); return; }
+  localStorage.setItem('tienda_cfg', JSON.stringify({ token, owner, repo }));
+  location.reload();
+};
+
+/* ---------- arranque ---------- */
+if (!cfg){ show('viewCfg'); }
+else { show('viewList'); cargar(); }
+</script>
+</body>
+</html>
